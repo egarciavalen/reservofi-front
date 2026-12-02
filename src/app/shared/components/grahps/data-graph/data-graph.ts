@@ -47,7 +47,7 @@ export class DataGraph {
     }
     
     // Reservas
-    const reservaList = await firstValueFrom(this.reservaService.findAll());
+    const reservaList = await firstValueFrom(this.reservaService.findAllReservaVigente());
     if (reservaList != null) {
       this.numeroReservas = reservaList.length;
     }

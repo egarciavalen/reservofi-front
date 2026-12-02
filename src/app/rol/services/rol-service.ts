@@ -13,7 +13,4 @@ export class RolService {
   private readonly controller = 'api';
   private readonly urlApi = environment.url + `${this.controller}`;
 
-  findAll(): Observable<RolConsultaDTO[]> {
-    return this.http.get<RolConsultaDTO[]>(this.urlApi + '/rol');
-  }
 }

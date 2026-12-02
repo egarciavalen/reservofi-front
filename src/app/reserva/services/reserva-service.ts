@@ -26,10 +26,6 @@ export class ReservaService {
     return this.http.get<ReservaConsultaDTO[]>(this.urlApi + '/reserva/vigente/usuario/' + idUsuario);
   }
 
-  findAll(): Observable<ReservaConsultaDTO[]> {
-    return this.http.get<ReservaConsultaDTO[]>(this.urlApi + '/reserva');
-  }
-
   findAllReservaVigente(): Observable<ReservaConsultaDTO[]> {
     return this.http.get<ReservaConsultaDTO[]>(this.urlApi + '/reserva/vigente');
   }
