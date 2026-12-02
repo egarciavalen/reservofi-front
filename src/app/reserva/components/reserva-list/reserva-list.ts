@@ -67,7 +67,7 @@ export class ReservaList {
         if (idUsuario != null) {
           try {
             this.reservaConsultaDTOList.set(
-              await firstValueFrom(this.reservaService.findByUsuarioId(idUsuario)),
+              await firstValueFrom(this.reservaService.findReservaVigenteByUsuarioId(idUsuario)),
             );
             this.actualizarRutasSalas();
             // Asignación de las reservas
@@ -82,7 +82,7 @@ export class ReservaList {
         }
     } else {
       try {
-        this.reservaConsultaDTOList.set(await firstValueFrom(this.reservaService.findAll()));
+        this.reservaConsultaDTOList.set(await firstValueFrom(this.reservaService.findAllReservaVigente()));
         this.actualizarRutasSalas();
         // Asignación de las reservas
         this.reservaVistaDTOList.set(this.reservaConsultaDTOList());
