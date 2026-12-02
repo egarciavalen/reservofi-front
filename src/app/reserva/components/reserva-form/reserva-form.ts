@@ -59,22 +59,22 @@ export class ReservaForm implements OnInit {
   readonly data = inject<string>(MAT_DIALOG_DATA);
   readonly dialogRef = inject(MatDialogRef<ReservaForm>);
 
-  fechaInicio = new FormControl(new Date(), {
+  fechaInicio = new FormControl(new Date(new Date().setHours(0, 0, 0)), {
     nonNullable: true,
     validators: [Validators.required],
   });
 
-  horaInicio = new FormControl(new Date(), {
+  horaInicio = new FormControl(new Date(new Date().setHours(0, 0, 0)), {
     nonNullable: true,
     validators: [Validators.required],
   });
 
-  fechaFin = new FormControl(new Date(), {
+  fechaFin = new FormControl(new Date(new Date().setHours(23, 30, 0)), {
     nonNullable: true,
     validators: [Validators.required],
   });
 
-  horaFin = new FormControl(new Date(), {
+  horaFin = new FormControl(new Date(new Date().setHours(23, 30, 0)), {
     nonNullable: true,
     validators: [Validators.required],
   });
