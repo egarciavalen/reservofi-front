@@ -1,1 +1,107 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$magenta-palette,
+        tertiary: mat.$violet-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  // Sobreescribir el estilo de los botones
+  // Los atributos vienen de la guía de estilo del elemento en Angular Material
+  @include mat.button-overrides((
+    filled-container-color: var(--mat-sys-primary-container),
+    filled-label-text-color: var(--mat-sys-on-primary-container)
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+
+  // Cambio a dark para un mayor contraste de colores
+  color-scheme: dark; 
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
 /* You can add global styles to this file, and also import other style files */
+
+/* Contenedor global para los contenidos CSS */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around; 
+  margin-top: 1rem;
+  margin-inline: 5rem;
+}
+
+/* CSS relativo a los formularios */
+
+form {
+  /* Alineación de los campos */
+  display: flex;
+  flex-direction: column;
+}
+
+mat-form-field {
+  /* Margen entre los campos de un formulario*/
+  margin-top: 1.5rem;
+}
+
+.form-button-section {
+  /* Se aplica un display flex al contenedor del botón para poder centrarlo */
+  display: flex;
+  justify-content: center;
+}
+
+.form-button-section button {
+  /* CSS relativo al botón que envía la información del formulario */
+  margin-top: 2rem;
+  background-color: var(--mat-sys-primary-container);
+  padding: 1.5rem;
+}
+
+.mdc-button__label {
+  /* Cambio de color de fondo de los botones; principalmente para aquellos del formulario */
+  color: white;
+}
+
+.mat-mdc-form-field-icon-suffix {
+  /* Para que haya separación entre el icono del ojo con el borde del campo contraseña */
+  /* En el CSS propio del input-password no funciona bien */
+  margin-right: 1rem;
+}
+
+.mat-mdc-button > .mat-icon {
+  // Para que el icono sea de color blanco
+  color: white;
+  // Para centrarlo dentro del botón
+  padding-left: 0.7rem;
+}
+
+
+p {
+  font-size: 1.2rem;
+}

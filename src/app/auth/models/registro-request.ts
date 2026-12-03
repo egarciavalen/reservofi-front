@@ -1,4 +1,4 @@
-export class UsuarioRegistroRequestDTO {
+export class RegistroRequestDTO {
 
   constructor(
     public nombre: string,

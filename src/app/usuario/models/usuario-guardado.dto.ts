@@ -1,13 +1,12 @@
-export class UsuarioDTO {
+export class UsuarioGuardadoDTO {
 
   constructor(
-    public id: string,
     public nombre: string,
     public primerApellido: string,
     public segundoApellido: string,
+    public contrasenia: string,
     public correoCorporativo: string,
     public activo: boolean,
-    public idsRoles: string[],
   ) {}
 
 }

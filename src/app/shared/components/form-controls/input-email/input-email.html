@@ -1,0 +1,19 @@
+<mat-form-field appearance="fill">
+  <!-- La label aparece internamente en el campo -->
+  <mat-label>{{ label }}: </mat-label>
+  <input
+    matInput
+    aria-label="{{ label }}"
+    type="email"
+    [formControl]="control"
+    [placeholder]="placeholder || ''"
+    autocomplete="email"
+  />
+  
+  @if(control.invalid && (control.dirty || control.touched)) {
+    <mat-error>
+      {{ errorMessageToShow || errorMessage }}
+    </mat-error>
+  }
+
+</mat-form-field>

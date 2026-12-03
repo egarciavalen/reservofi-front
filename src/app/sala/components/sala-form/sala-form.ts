@@ -9,8 +9,16 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { SalaGuardadoDTO } from '../../models/sala.guardado.dto';
+import { SalaGuardadoDTO } from '../../models/sala-guardado.dto';
 import { SalaService } from '../../services/sala-service';
+import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
+import { HttpErrorResponse } from '@angular/common/http';
+import { environment } from '../../../../environment/environment';
 
 type SalaFormModel = {
   nombre: FormControl<string>;
@@ -18,7 +26,7 @@ type SalaFormModel = {
 };
 @Component({
   selector: 'app-sala-form',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, InputText, MatButtonModule, MatIconModule],
   templateUrl: './sala-form.html',
   styleUrl: './sala-form.scss',
 })
@@ -28,6 +36,9 @@ export class SalaForm implements OnInit {
   private readonly salaService = inject(SalaService);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  // Inyección de los diálogos para mostrar mensajes al usuario
+  readonly dialog = inject(MatDialog);
 
   private readonly salaGuardadoDTO: SalaGuardadoDTO = new SalaGuardadoDTO('', null);
   isValidForm: boolean | null = null;
@@ -65,14 +76,22 @@ export class SalaForm implements OnInit {
     // Si es una actualización, se rellenan los campos correspondientes
     if (this.idSala) {
       const salaCreada = await firstValueFrom(this.salaService.findById(this.idSala));
-      // Debug
-      console.log(salaCreada);
       this.salaForm.controls.nombre.setValue(salaCreada.nombre);
       this.nombreImagen = salaCreada.nombreImagen;
-      // TODO: CAMBIAR POR PARÁMETRO CUANDO NO ESTÉS EN LOCAL
-      this.rutaMostrarImagen = "http://localhost:3000/" + salaCreada.rutaImagen;
+      this.rutaMostrarImagen = environment.url + salaCreada.rutaImagen;
     }
   }
+
+  mostrarNombreFichero(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file: File | undefined = input.files?.[0];
+
+    if (file) {
+      this.nombreImagen = file.name; // Marcar el nombre del fichero para aportar feedback
+      this.imagen.setValue(file); // Desde formControl da problemas; se guarda el fichero en el evento
+    }
+  }
+
 
   async guardar(): Promise<void> {
     // Validación de los campos
@@ -88,44 +107,29 @@ export class SalaForm implements OnInit {
     if (this.idSala) {
       // Actualización
       try {
-        const salaResponse = await firstValueFrom(this.salaService.update(this.idSala, formData));
-        // Debug
-        console.log(salaResponse);
+        await firstValueFrom(this.salaService.update(this.idSala, formData));
+        this.abrirDialogoMensaje("¡Sala actualizada correctamente!", true);
       } catch (error: any) {
-        console.log(error);
+        if (error instanceof HttpErrorResponse) {
+          this.abrirDialogoMensaje(error.error, false);
+        }
       }
     } else {
       // Creación
       try {
-        const salaResponse = await firstValueFrom(this.salaService.create(formData));
-        // Debug
-        console.log(salaResponse);
+        await firstValueFrom(this.salaService.create(formData));
+        this.abrirDialogoMensaje("¡Sala creada correctamente!", true);
       } catch (error: any) {
-        console.log(error);
+        if (error instanceof HttpErrorResponse) {
+          this.abrirDialogoMensaje(error.error, false);
+        }      
       }
-    }
-
-    // Regreso al listado de salas
-    this.router.navigateByUrl('sala/list');
-  }
-
-  mostrarNombreFichero(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file: File | undefined = input.files?.[0];
-
-    if (file) {
-      this.nombreImagen = file.name; // Marcar el nombre del fichero para aportar feedback
-      this.imagen.setValue(file); // Desde formControl da problemas; se guarda el fichero en el evento
     }
   }
 
   async borrarSala(): Promise<void> {
-    if (this.idSala) {
-      await firstValueFrom(this.salaService.delete(this.idSala));
-      // Debug
-      console.log('Sala borrada!');
-      this.router.navigateByUrl('/sala/list');
-    }
+    // El resultado del mensaje de aviso determina la acción a realizar
+    this.abrirDialogoAviso("¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.");
   }
 
   private getFormData(): FormData {
@@ -141,5 +145,33 @@ export class SalaForm implements OnInit {
       formData.append('imagen', this.salaGuardadoDTO.imagen);
     }
     return formData;
+  }
+
+  // *** GESTIÓN DE DIÁLOGOS ***
+
+  abrirDialogoMensaje(message: string, redirection: boolean): void {
+    const dialogRef = this.dialog.open(MessageDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe((result) => {
+      if (redirection) {
+        this.router.navigateByUrl('sala/list');
+      }
+    });
+  }
+
+  async abrirDialogoAviso(message: string) {
+    const dialogRef = this.dialog.open(ChooseDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe(async (result) => {
+        // En el caso que se tenga un resultado con éxito y se haya seleccionado un ID
+        if (result && this.idSala) {
+          await firstValueFrom(this.salaService.delete(this.idSala));
+          this.router.navigateByUrl('/sala/list');
+        }  
+      });
   }
 }

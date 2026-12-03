@@ -1,18 +1,27 @@
 @if(!autenticado()) {
-  <div>
-    <button (click)="home()">Home</button>
-    <button (click)="login()">Login</button>
-    <button (click)="register()">Registro</button>
-  </div>
+  <mat-toolbar>
+    <button matButton="filled" (click)="home()">Inicio</button>
+    <button matButton="filled" (click)="login()">Iniciar sesión</button>
+    <button matButton="filled" (click)="register()">Registro</button>
+  </mat-toolbar>
 }
 
 @if(autenticado()) {
-  <div>
-    <button (click)="home()">Home</button>
-    <button (click)="map()">Ver mapa</button>
-    <button (click)="salaList()">Ver listado de salas</button>
-    <button (click)="reservaList()">Ver reservas propias</button>
-    <button (click)="debug()">Debug</button>
-    <button (click)="logout()">Logout</button>
-  </div>
+  <mat-toolbar>
+    <button matButton="filled" (click)="home()">Inicio</button>
+    <button matButton="filled" (click)="map()">Mapa</button>
+    <button matButton="filled" (click)="reservaList()">Reservas</button>    
+
+    <!-- Opciones de menú exclusivas para administradores -->
+    @if (administrador()) {
+      <button matButton="filled" (click)="puestoList()">Puestos</button>
+      <button matButton="filled" (click)="salaList()">Salas</button>
+      <button matButton="filled" (click)="usuarioList()">Usuarios</button>
+    }
+
+    <div class="logout">
+      <button matButton="filled" (click)="profile()">Perfil</button>
+      <button matButton="filled"  (click)="logout()">Cerrar sesión</button>
+    </div>
+  </mat-toolbar>
 }

@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { Login } from './auth/components/login/login';
 import { Register } from './auth/components/register/register';
 import { Home } from './home/components/home';
-import { Debug } from './shared/components/debug/debug';
 import { authGuard } from './shared/guards/auth-guard';
 import { SalaForm } from './sala/components/sala-form/sala-form';
 import { SalaList } from './sala/components/sala-list/sala-list';
@@ -10,6 +9,10 @@ import { MapaVisor } from './mapa/components/mapa-visor/mapa-visor';
 import { PuestoForm } from './puesto/components/puesto-form/puesto-form';
 import { ReservaForm } from './reserva/components/reserva-form/reserva-form';
 import { ReservaList } from './reserva/components/reserva-list/reserva-list';
+import { Profile } from './usuario/components/profile/profile';
+import { PuestoList } from './puesto/components/puesto-list/puesto-list';
+import { UsuarioList } from './usuario/components/usuario-list/usuario-list';
+import { adminGuard } from './shared/guards/admin-guard';
 
 export const routes: Routes = [
   {
@@ -29,34 +32,34 @@ export const routes: Routes = [
     component: Register,
   },
   {
-    path: 'debug',
-    component: Debug,
-    canActivate: [authGuard],
-  },
-  {
     path: 'sala/form',
     component: SalaForm,
-    canActivate: [authGuard],
+    canActivate: [adminGuard],
   },
   {
     path: 'sala/form/:id',
     component: SalaForm,
-    canActivate: [authGuard],
+    canActivate: [adminGuard],
   },
   {
     path: 'sala/list',
     component: SalaList,
-    canActivate: [authGuard],
+    canActivate: [adminGuard],
   },
   {
-    path: 'mapa/visor',
+    path: 'mapa',
     component: MapaVisor,
     canActivate: [authGuard],
   },
   {
     path: 'puesto/form',
     component: PuestoForm,
-    canActivate: [authGuard],
+    canActivate: [adminGuard],
+  },
+  {
+    path: 'puesto/list',
+    component: PuestoList,
+    canActivate: [adminGuard],
   },
   {
     path: 'reserva/form',
@@ -72,5 +75,15 @@ export const routes: Routes = [
     path: 'reserva/list',
     component: ReservaList,
     canActivate: [authGuard],
+  },
+  {
+    path: 'usuario/profile',
+    component: Profile,
+    canActivate: [authGuard],
+  },  
+  {
+    path: 'usuario/list',
+    component: UsuarioList,
+    canActivate: [adminGuard],
   },
 ];

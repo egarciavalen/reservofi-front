@@ -1,4 +1,4 @@
-export class PuestoDTO {
+export class PuestoConsultaDTO {
 
   constructor(
     public id: string,
@@ -7,7 +7,9 @@ export class PuestoDTO {
     public coordenadaX: number,
     public coordenadaY: number,
     public ancho: number,
-    public alto: number
+    public alto: number,
+    public nombreSala: string,
+    public rutaImagen: string
   ) {}
 
 }

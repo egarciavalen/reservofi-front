@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Debug } from './debug';
+import { MessageDialog } from './message-dialog';
 
-describe('Debug', () => {
-  let component: Debug;
-  let fixture: ComponentFixture<Debug>;
+describe('MessageDialog', () => {
+  let component: MessageDialog;
+  let fixture: ComponentFixture<MessageDialog>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Debug],
+      imports: [MessageDialog],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Debug);
+    fixture = TestBed.createComponent(MessageDialog);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

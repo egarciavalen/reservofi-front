@@ -1,10 +1,20 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PuestoService } from '../../services/puesto-service';
-import { Router } from '@angular/router';
-import { PuestoDTO } from '../../models/puesto.dto';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
+import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
+import { PuestoService } from '../../services/puesto-service';
+import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
+import { HttpErrorResponse } from '@angular/common/http';
 
 type PuestoFormModel = {
   nombre: FormControl<string>;
@@ -12,22 +22,27 @@ type PuestoFormModel = {
 
 @Component({
   selector: 'app-puesto-form',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [MatButtonModule, ReactiveFormsModule, CommonModule, MatDialogModule, InputText],
   templateUrl: './puesto-form.html',
   styleUrl: './puesto-form.scss',
 })
-export class PuestoForm {
-
+export class PuestoForm implements OnInit {
   private readonly formBuilder = inject(FormBuilder);
   private readonly puestoService = inject(PuestoService);
-  private readonly router = inject(Router);
 
-  private puestoDTO: PuestoDTO = new PuestoDTO('', '', '', 0, 0, 0, 0);
+  // Referente a los diálogos
+  readonly data = inject<PuestoGuardadoDTO>(MAT_DIALOG_DATA);
+  readonly dialogRef = inject(MatDialogRef<PuestoForm>);
+
+  // Inyección de los diálogos para mostrar mensajes al usuario
+  readonly dialog = inject(MatDialog);
+
+  private puestoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0, 0, 0, 0);
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
-  readonly nombreMin = 5;
-  readonly nombreMax = 30;
+  readonly nombreMin = 2;
+  readonly nombreMax = 5;
 
   nombre = new FormControl(this.puestoDTO.nombre, {
     nonNullable: true,
@@ -39,18 +54,11 @@ export class PuestoForm {
   });
 
   readonly puestoForm: FormGroup<PuestoFormModel> = this.formBuilder.group({
-    nombre: this.nombre
+    nombre: this.nombre,
   });
 
-  constructor() {
-    // En OnInit currentNavigation pierde el valor
-     // Recuperación de la información enviada por parámetros
-    const state = this.router.currentNavigation()?.extras.state?.['puesto'] as PuestoDTO;
-    this.puestoDTO.idSala = state.idSala === null ?  '' : state.idSala;
-    this.puestoDTO.coordenadaX = state.coordenadaX;
-    this.puestoDTO.coordenadaY = state.coordenadaY;
-    this.puestoDTO.ancho = state.ancho;
-    this.puestoDTO.alto = state.alto; 
+  ngOnInit(): void {
+    this.puestoDTO = this.data;
   }
 
   async guardar(): Promise<void> {
@@ -63,15 +71,40 @@ export class PuestoForm {
 
     const { nombre } = this.puestoForm.getRawValue();
     this.puestoDTO.nombre = nombre;
+
     try {
-      const puestoResponse = await firstValueFrom(this.puestoService.create(this.puestoDTO));
-      // Debug 
-      console.log(puestoResponse);
-      // Redirección al mapa
-      this.router.navigateByUrl('mapa/visor');
+      await firstValueFrom(this.puestoService.create(this.puestoDTO));
+      this.abrirDialogoMensaje("¡Puesto creado correctamente!");
     } catch (error: any) {
-      console.log(error);
+      if (error instanceof HttpErrorResponse) {
+        this.abrirDialogoMensaje(error.error);
+      }    
     }
+
+    this.cerrarDialogo();
+  }
+
+
+  // *** GESTIÓN DE DIÁLOGOS ***
+
+  cerrarDialogo(): void {
+    // Si se registra que se guarda el nombre, entonces se entiende que se crea el puesto correctamente
+    if (this.puestoDTO.nombre.length > 0) {
+      this.dialogRef.close(true);
+    } else {
+      // En caso contrario, indicamos false y NO se guardaría el puesto
+      this.dialogRef.close(false);
+    }
+  }
+
+  abrirDialogoMensaje(message: string): void {
+    const dialogRef = this.dialog.open(MessageDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe((result) => {
+      this.cerrarDialogo();
+    });
   }
 
 }

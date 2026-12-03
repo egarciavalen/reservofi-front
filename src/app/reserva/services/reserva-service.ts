@@ -1,32 +1,33 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ReservaDTO } from '../models/reserva.dto';
+import { ReservaConsultaDTO } from '../models/reserva-consulta.dto';
+import { ReservaGuardadoDTO } from '../models/reserva-guardado.dto';
+import { environment } from '../../../environment/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ReservaService {
-
   private readonly http = inject(HttpClient);
 
   private readonly controller = 'api';
-  private readonly urlApi = `http://localhost:3000/${this.controller}`;
+  private readonly urlApi = environment.url + `${this.controller}`;
 
-  create(reserva: ReservaDTO): Observable<ReservaDTO> {
-    return this.http.post<ReservaDTO>(this.urlApi + '/reserva', reserva);
+  create(reserva: ReservaGuardadoDTO): Observable<ReservaConsultaDTO> {
+    return this.http.post<ReservaConsultaDTO>(this.urlApi + '/reserva', reserva);
   }
 
-  findById(id: string): Observable<ReservaDTO> {
-    return this.http.get<ReservaDTO>(this.urlApi + '/reserva/' + id);
+  findById(id: string): Observable<ReservaConsultaDTO> {
+    return this.http.get<ReservaConsultaDTO>(this.urlApi + '/reserva/' + id);
   }
 
-  findByUsuarioId(idUsuario: string): Observable<ReservaDTO[]> {
-    return this.http.get<ReservaDTO[]>(this.urlApi + '/reserva/usuario/' + idUsuario);
+  findReservaVigenteByUsuarioId(idUsuario: string): Observable<ReservaConsultaDTO[]> {
+    return this.http.get<ReservaConsultaDTO[]>(this.urlApi + '/reserva/vigente/usuario/' + idUsuario);
   }
 
-  findAll(): Observable<ReservaDTO[]> {
-    return this.http.get<ReservaDTO[]>(this.urlApi + "/reserva");
+  findAllReservaVigente(): Observable<ReservaConsultaDTO[]> {
+    return this.http.get<ReservaConsultaDTO[]>(this.urlApi + '/reserva/vigente');
   }
 
   delete(id: string): Observable<void> {

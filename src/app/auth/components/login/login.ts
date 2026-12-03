@@ -7,6 +7,13 @@ import { firstValueFrom } from 'rxjs';
 import { LocalStorageService } from '../../services/local-storage-service';
 import { Router } from '@angular/router';
 import { Header } from '../../../shared/components/header/header';
+import { InputEmail } from '../../../shared/components/form-controls/input-email/input-email';
+import { InputPassword } from '../../../shared/components/form-controls/input-password/input-password';
+import {MatButtonModule} from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
+import { UsuarioService } from '../../../usuario/services/usuario-service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 type LoginFormModel = {
   correoCorporativo: FormControl<string>;
@@ -15,7 +22,7 @@ type LoginFormModel = {
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, InputEmail, InputPassword, MatButtonModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
@@ -25,8 +32,13 @@ export class Login {
   // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly usuarioService = inject(UsuarioService);
   private readonly localStorageService = inject(LocalStorageService);
   private readonly router = inject(Router);
+
+  // Inyección de los diálogos para mostrar mensajes al usuario
+  readonly dialog = inject(MatDialog);
+
 
   private readonly loginUser: LoginRequestDTO = new LoginRequestDTO('', '');
   isValidForm: boolean | null = null;
@@ -73,22 +85,38 @@ export class Login {
 
       const loginResponse = await firstValueFrom(this.authService.login(this.loginUser));
       
-      // Debug 
-      console.log(loginResponse);
-
       // Se guarda en el local storage el token de autenticación
       this.localStorageService.set('idUsuario', loginResponse.idUsuario);
       this.localStorageService.set('token', loginResponse.token);
 
-      // Opciones de menú para el usuario autenticado 
-      Header.usuarioAutenticado.set(true);
+      this.abrirDialogoMensaje("¡Inicio de sesión correcto!", true);
 
-      // Redirección
-      this.router.navigateByUrl('home');
 
     } catch (error: any) {
-      console.log(error);
+      if (error instanceof HttpErrorResponse) {
+        this.abrirDialogoMensaje(error.error, false);
+      }
     }
   }
 
+  // *** GESTIÓN DE DIÁLOGOS ***
+
+  abrirDialogoMensaje(message: string, redirection: boolean): void {
+    const dialogRef = this.dialog.open(MessageDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe(async (result) => {
+      if (redirection) {
+        // Opciones de menú para el usuario autenticado 
+        Header.usuarioAutenticado.set(true);
+        // Opciones de menú para el usuario administrador
+        const admin = await firstValueFrom(this.usuarioService.checkAdmin(this.localStorageService.get("idUsuario")!))
+        Header.usuarioAdministrador.set(admin);
+
+        // Redirección
+        this.router.navigateByUrl('mapa');
+      }
+    });
+  }
 }

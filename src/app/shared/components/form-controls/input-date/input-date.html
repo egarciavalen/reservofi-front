@@ -1,0 +1,21 @@
+<mat-form-field appearance="fill">
+  <mat-label>{{ label }}: </mat-label>
+  <input
+    matInput
+    aria-label="{{ label }}"
+    [matDatepicker]="datepicker"
+    [formControl]="control"
+    [placeholder]="placeholder || ''"
+  />
+
+  <!-- datepicker para el año, mes y día -->
+  <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+  <mat-datepicker #datepicker></mat-datepicker>
+
+  @if (control.invalid && (control.dirty || control.touched)) {
+    <mat-error>
+        {{ errorMessageToShow || errorMessage }}
+    </mat-error>
+  }
+
+</mat-form-field>
