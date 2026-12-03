@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UsuarioConsultaDTO } from '../models/usuario-consulta.dto';
 import { UsuarioGuardadoDTO } from '../models/usuario-guardado.dto';
-import { environment } from '../../../environment/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',

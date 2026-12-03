@@ -12,7 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-puesto-list',

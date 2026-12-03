@@ -15,7 +15,7 @@ import { MessageDialog } from '../../../shared/components/dialogs/message-dialog
 import { UsuarioService } from '../../../usuario/services/usuario-service';
 import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-mapa-visor',

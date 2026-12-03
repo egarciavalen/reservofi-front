@@ -18,7 +18,7 @@ import { MessageDialog } from '../../../shared/components/dialogs/message-dialog
 import { MatDialog } from '@angular/material/dialog';
 import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environments/environment';
 
 type SalaFormModel = {
   nombre: FormControl<string>;

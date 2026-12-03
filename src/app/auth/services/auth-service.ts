@@ -5,7 +5,7 @@ import { LoginRequestDTO } from '../models/login-request.dto';
 import { LoginResponseDTO } from '../models/login-response.dto';
 import { RegistroRequestDTO } from '../models/registro-request';
 import { RegistroResponseDTO } from '../models/registro-response';
-import { environment } from '../../../environment/environment';
+import { environment } from '../../../environments/environment';
 @Injectable({
   providedIn: 'root',
 })
