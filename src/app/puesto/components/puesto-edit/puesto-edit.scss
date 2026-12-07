@@ -1,0 +1,42 @@
+.validacion {
+  // Display flex para centrar el elemento
+  display: flex;
+  justify-content: center;
+  // Color de validación igual que en Material para que haya coherencia
+  color: var(--mat-sys-error);
+}
+
+div {
+  // Establecer el tamaño de letra de los textos
+  font-size: 1.2rem;
+}
+
+form {
+  // Para centrar los elementos CSS
+  align-items: center;
+}
+
+
+button {
+  // Color de fondo de los botones
+  background-color: var(--mat-sys-primary-container);
+}
+
+.btn-container {
+  // Display flex para establecer gap entre elementos
+  display: flex;
+  gap: 2rem;
+}
+
+.btn-save, .btn-delete {
+  // Margen superior con el formulario
+  margin-top: 2rem;
+  // Tamaños relativos al botón de creación de sala
+  font-size: 1.3rem;
+  padding:1.8rem;
+}
+
+.btn-delete {
+  // Color de fondo para indicar que es la eliminación de un elemento
+  background-color: #860404;
+}

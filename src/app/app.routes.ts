@@ -57,6 +57,11 @@ export const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
+    path: 'puesto/form/:id',
+    component: PuestoForm,
+    canActivate: [adminGuard],
+  },
+  {
     path: 'puesto/list',
     component: PuestoList,
     canActivate: [adminGuard],

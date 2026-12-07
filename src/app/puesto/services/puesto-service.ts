@@ -22,6 +22,14 @@ export class PuestoService {
     return this.http.get<PuestoConsultaDTO[]>(this.urlApi + '/puesto');
   }
 
+  findById(id: string): Observable<PuestoConsultaDTO> {
+    return this.http.get<PuestoConsultaDTO>(this.urlApi + '/puesto/' + id);
+  }
+
+  update(idPuesto: string, puesto: PuestoGuardadoDTO): Observable<PuestoConsultaDTO> {
+    return this.http.put<PuestoConsultaDTO>(this.urlApi + '/puesto/' + idPuesto, PuestoGuardadoDTO);
+  }
+
   delete(id: string): Observable<void> {
     // TODO: ¿MANEJO DE EXCEPCIONES?
     return this.http.delete<void>(this.urlApi + '/puesto/' + id);

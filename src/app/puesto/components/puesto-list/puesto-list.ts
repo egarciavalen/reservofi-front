@@ -66,9 +66,8 @@ export class PuestoList {
     }
   }
 
-  async borrarReserva(idPuesto: string) {
-    // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso("¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.", idPuesto);
+  editarPuesto(id: string): void {
+    this.router.navigateByUrl('/puesto/form/' + id);
   }
 
   filter() {

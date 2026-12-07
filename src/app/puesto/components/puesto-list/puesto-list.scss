@@ -34,8 +34,8 @@ mat-card-title {
 mat-card-actions button {
   margin:1rem;
   padding-inline:2rem;
-  // Color rojo para indicar que es un borrado
-  background-color: #ff0000;
+  // Color de fondo de los botones
+  background-color: var(--mat-sys-primary-container);
 }
 
 .filtros {

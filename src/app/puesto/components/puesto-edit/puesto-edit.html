@@ -1,0 +1,26 @@
+<div class="container">
+  <h1>Edición de puestos</h1>
+
+  @if (idPuesto) {
+    <form [formGroup]="puestoForm" (ngSubmit)="guardar()">
+      <!-- Nombre -->
+      <section>
+        <app-input-text
+          label="Nombre"
+          [control]="nombre"
+          type="text"
+          errorMessage="Nombre no es válido">
+        </app-input-text>
+      </section>
+      
+      <div class="btn-container">
+        <button class="btn-save" matButton type="submit">Guardar puesto</button>
+        <button class="btn-delete" aria-label="Borrar sala" matButton type="button" (click)="borrarPuesto()">Borrar puesto</button>
+      </div>
+    </form>
+
+  } @else {
+    <p>Ha ocurrido un error interno; es necesario indicar el identificador del puesto que editar.</p>
+  }
+
+  </div>
