@@ -4,10 +4,20 @@
 
   @if (administrador()) {
     <!-- Filtros para las reservas -->
-     <div>
+     <div class="filtrosReservas">
+      <mat-form-field>
+        <mat-label>Sala</mat-label>
+        <input aria-label="Buscador de salas" matInput [formControl]="searchSalaValue" type="text">
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Puesto</mat-label>
+        <input aria-label="Buscador de puestos" matInput [formControl]="searchPuestoValue" type="text">
+      </mat-form-field>
+
       <mat-form-field>
         <mat-label>Correo corporativo</mat-label>
-        <input aria-label="Buscador de reservas" matInput [formControl]="searchValue" type="text">
+        <input aria-label="Buscador de reservas" matInput [formControl]="searchCorreoCorporativoValue" type="text">
       </mat-form-field>
     </div>
   }

@@ -41,9 +41,10 @@ export class ReservaList {
   // Lista de reservas a mostrar al usuario
   reservaVistaDTOList: WritableSignal<ReservaConsultaDTO[]> = signal([]);
 
-  // Para el filtrado en función del correo corporativo
-  readonly searchValue = new FormControl("");
-
+  // Para el filtrado
+  readonly searchSalaValue = new FormControl("");
+  readonly searchPuestoValue = new FormControl("");
+  readonly searchCorreoCorporativoValue = new FormControl("");
 
   async ngOnInit(): Promise<void> {
     try {
@@ -56,7 +57,10 @@ export class ReservaList {
     } 
 
     // Configuración del searchValue
-    this.searchValue.valueChanges.subscribe(value => this.filter(value))
+    this.searchSalaValue.valueChanges.subscribe(value => this.filter())
+    this.searchPuestoValue.valueChanges.subscribe(value => this.filter())
+    this.searchCorreoCorporativoValue.valueChanges.subscribe(value => this.filter())
+
   }
 
   private async cargarReservas(): Promise<void> {
@@ -105,12 +109,25 @@ export class ReservaList {
     this.abrirDialogoAviso("¿Seguro que desea borrar la reserva?", idReserva);
   }
 
-  filter(value: string | null) {
-    if (value != null) {
-      const reservasFiltradas = this.reservaConsultaDTOList().filter(reserva => reserva.correoCorporativo.toLowerCase().includes(value.trim().toLowerCase()))
+
+    private filter() {
+      let reservasFiltradas = this.reservaConsultaDTOList()
+
+      if (this.searchSalaValue.value != null && this.searchSalaValue.value.trim().length > 0) {
+        reservasFiltradas = reservasFiltradas.filter(reserva => reserva.nombreSala.toLowerCase().includes(this.searchSalaValue.value!.trim().toLowerCase()))
+      }
+
+      if (this.searchPuestoValue.value != null && this.searchPuestoValue.value.trim().length > 0) {
+        reservasFiltradas = reservasFiltradas.filter(reserva => reserva.nombrePuesto.toLowerCase().includes(this.searchPuestoValue.value!.trim().toLowerCase()))
+      }
+
+      if (this.searchCorreoCorporativoValue.value != null && this.searchCorreoCorporativoValue.value.trim().length > 0) {
+        reservasFiltradas = reservasFiltradas.filter(reserva => reserva.correoCorporativo.toLowerCase().includes(this.searchCorreoCorporativoValue.value!.trim().toLowerCase()))
+      }
+
       this.reservaVistaDTOList.set(reservasFiltradas);
-    }
   }
+
 
   // *** GESTIÓN DE DIÁLOGOS ***
 
