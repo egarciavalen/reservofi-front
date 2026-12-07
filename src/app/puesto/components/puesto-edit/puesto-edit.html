@@ -3,6 +3,11 @@
 
   @if (idPuesto) {
     <form [formGroup]="puestoForm" (ngSubmit)="guardar()">
+
+      <p>
+        Sala asociada: {{nombreSala}}
+      </p>
+
       <!-- Nombre -->
       <section>
         <app-input-text
@@ -12,7 +17,7 @@
           errorMessage="Nombre no es válido">
         </app-input-text>
       </section>
-      
+
       <div class="btn-container">
         <button class="btn-save" matButton type="submit">Guardar puesto</button>
         <button class="btn-delete" aria-label="Borrar sala" matButton type="button" (click)="borrarPuesto()">Borrar puesto</button>

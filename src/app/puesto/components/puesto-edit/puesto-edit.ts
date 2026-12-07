@@ -11,6 +11,7 @@ import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
+import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
 
 type PuestoFormModel = {
   nombre: FormControl<string>;
@@ -33,7 +34,10 @@ export class PuestoEdit implements OnInit {
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
 
+  public nombreSala: string = "";
+  private puestoConsultaDTO!: PuestoConsultaDTO;
   private readonly puestoGuardadoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0 ,0 ,0 ,0);
+  
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
@@ -58,10 +62,23 @@ export class PuestoEdit implements OnInit {
 
   async ngOnInit(): Promise<void> {
     if (this.idPuesto) {
-      const puestoGuardado = await firstValueFrom(this.puestoService.findById(this.idPuesto));
+      this.puestoConsultaDTO = await firstValueFrom(this.puestoService.findById(this.idPuesto));
       
       // Guardar los valores del formulario
-      this.puestoForm.controls.nombre.setValue(puestoGuardado.nombre);
+      this.puestoForm.controls.nombre.setValue(this.puestoConsultaDTO.nombre);
+
+      // Valor de la sala a mostrar
+      this.nombreSala = this.puestoConsultaDTO.nombreSala;
+
+      // Guardar los valores en el DTO que se manda al backend
+      this.puestoGuardadoDTO.id = this.puestoConsultaDTO.id;
+      this.puestoGuardadoDTO.idSala = this.puestoConsultaDTO.idSala;
+      this.puestoGuardadoDTO.nombre = this.puestoConsultaDTO.nombre;
+      this.puestoGuardadoDTO.coordenadaX = this.puestoConsultaDTO.coordenadaX;
+      this.puestoGuardadoDTO.coordenadaY = this.puestoConsultaDTO.coordenadaY;
+      this.puestoGuardadoDTO.ancho = this.puestoConsultaDTO.ancho;
+      this.puestoGuardadoDTO.alto = this.puestoConsultaDTO.alto;
+
     }
   }
 
