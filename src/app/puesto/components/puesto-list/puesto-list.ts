@@ -34,14 +34,16 @@ export class PuestoList {
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
   
-  // Para el filtrado en función de la sala
-  readonly searchValue = new FormControl("");
+  // Para el filtrado
+  readonly searchSalaValue = new FormControl("");
+  readonly searchPuestoValue = new FormControl("");
 
   ngOnInit(): void {
     this.cargarPuestos();
 
     // Configuración del searchValue
-    this.searchValue.valueChanges.subscribe(value => this.filter(value))
+    this.searchSalaValue.valueChanges.subscribe(value => this.filter())
+    this.searchPuestoValue.valueChanges.subscribe(value => this.filter())
   }
 
   private async cargarPuestos(): Promise<void> {
@@ -69,11 +71,18 @@ export class PuestoList {
     this.abrirDialogoAviso("¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.", idPuesto);
   }
 
-  filter(value: string | null) {
-    if (value != null) {
-      const puestosFiltrados = this.puestoConsultaDTOList().filter(puesto => puesto.nombreSala.toLowerCase().includes(value.trim().toLowerCase()))
+  filter() {
+      let puestosFiltrados = this.puestoConsultaDTOList()
+
+      if (this.searchSalaValue.value != null && this.searchSalaValue.value.trim().length > 0) {
+        puestosFiltrados = puestosFiltrados.filter(puesto => puesto.nombreSala.toLowerCase().includes(this.searchSalaValue.value!.trim().toLowerCase()))
+      }
+
+      if (this.searchPuestoValue.value != null && this.searchPuestoValue.value.trim().length > 0) {
+        puestosFiltrados = puestosFiltrados.filter(puesto => puesto.nombre.toLowerCase().includes(this.searchPuestoValue.value!.trim().toLowerCase()))
+      }
+
       this.puestoVistaDTOList.set(puestosFiltrados);
-    }
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***

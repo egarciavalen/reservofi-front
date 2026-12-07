@@ -3,10 +3,15 @@
   <h1>Lista de puestos</h1>
 
   <!-- Filtros para los puestos -->
-  <div>
+  <div class="filtros">
     <mat-form-field>
       <mat-label>Sala</mat-label>
-      <input aria-label="Buscador de puestos" matInput [formControl]="searchValue" type="text">
+      <input aria-label="Buscador de salas" matInput [formControl]="searchSalaValue" type="text">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Puesto</mat-label>
+      <input aria-label="Buscador de puestos" matInput [formControl]="searchPuestoValue" type="text">
     </mat-form-field>
   </div>
 
