@@ -27,7 +27,7 @@ export class PuestoService {
   }
 
   update(idPuesto: string, puesto: PuestoGuardadoDTO): Observable<PuestoConsultaDTO> {
-    return this.http.put<PuestoConsultaDTO>(this.urlApi + '/puesto/' + idPuesto, PuestoGuardadoDTO);
+    return this.http.put<PuestoConsultaDTO>(this.urlApi + '/puesto/' + idPuesto, puesto);
   }
 
   delete(id: string): Observable<void> {
