@@ -46,6 +46,15 @@
         ></app-input-password>
       </section>
 
+      <!-- Repetir contraseña -->
+      <section>
+        <app-input-password
+          label="Repetir contraseña"
+          [control]="contraseniaRepetida"
+          errorMessage="La contraseña no tiene un formato válido"
+        ></app-input-password>
+      </section>
+
       <!-- Botón para enviar la información -->
       <section class="form-button-section">
         <button matButton type="submit">Actualizar</button>

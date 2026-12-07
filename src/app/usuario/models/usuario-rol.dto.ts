@@ -1,4 +1,4 @@
-export class UsuarioRolConsultaDTO {
+export class UsuarioRolDTO {
 
   constructor(
     public id: string,

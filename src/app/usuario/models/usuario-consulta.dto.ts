@@ -1,4 +1,4 @@
-import { UsuarioRolConsultaDTO } from "./usuario-rol-consulta.dto";
+import { UsuarioRolDTO } from "./usuario-rol.dto";
 
 export class UsuarioConsultaDTO {
 
@@ -9,7 +9,7 @@ export class UsuarioConsultaDTO {
     public segundoApellido: string,
     public correoCorporativo: string,
     public activo: boolean,
-    public roles: UsuarioRolConsultaDTO[],
+    public roles: UsuarioRolDTO[],
   ) {}
 
 }

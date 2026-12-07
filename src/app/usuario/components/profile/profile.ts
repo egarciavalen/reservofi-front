@@ -25,6 +25,7 @@ type ProfileFormModel = {
   primerApellido: FormControl<string>;
   segundoApellido: FormControl<string>;
   contrasenia: FormControl<string>;
+  contraseniaRepetida: FormControl<string>;
 };
 
 @Component({
@@ -46,7 +47,7 @@ export class Profile implements OnInit {
   readonly dialog = inject(MatDialog);
 
   // Datos iniciales
-  profileValue: UsuarioGuardadoDTO = new UsuarioGuardadoDTO('', '', '', '', '', false);
+  profileValue: UsuarioGuardadoDTO = new UsuarioGuardadoDTO('', '', '', '', '', false, []);
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
@@ -95,7 +96,7 @@ export class Profile implements OnInit {
     ],
   });
 
-  readonly contrasenia = new FormControl(this.profileValue.contrasenia, {
+  readonly contrasenia = new FormControl("", {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -103,6 +104,17 @@ export class Profile implements OnInit {
       Validators.maxLength(this.contraseniaMax),
     ],
   });
+
+
+  readonly contraseniaRepetida = new FormControl("", {
+    nonNullable: true,
+    validators: [
+      Validators.required,
+      Validators.minLength(this.contraseniaMin),
+      Validators.maxLength(this.contraseniaMax),
+    ],
+  });
+
 
   // Identificador del usuario
   private usuarioId: string | null = null;
@@ -115,6 +127,7 @@ export class Profile implements OnInit {
     primerApellido: this.primerApellido,
     segundoApellido: this.segundoApellido,
     contrasenia: this.contrasenia,
+    contraseniaRepetida: this.contraseniaRepetida,
   });
 
   ngOnInit(): void {
@@ -134,6 +147,7 @@ export class Profile implements OnInit {
         // Campos adicionales no incluidos en el formulario
         this.profileValue.correoCorporativo = usuarioData.correoCorporativo;
         this.profileValue.activo = usuarioData.activo;
+        this.profileValue.roles = usuarioData.roles;
       },
       error: (error: HttpErrorResponse) => {
         this.abrirDialogoMensaje(error.error);
@@ -154,6 +168,11 @@ export class Profile implements OnInit {
 
     const formValue = this.profileForm.getRawValue();
 
+    if (formValue.contrasenia !== formValue.contraseniaRepetida) {
+      this.abrirDialogoMensaje("La nueva contraseña no coincide en los dos campos.");
+      return;
+    }
+
     // Por defecto, se mandará el usuario marcado como activo
     this.profileValue = new UsuarioGuardadoDTO(
       formValue.nombre,
@@ -162,6 +181,7 @@ export class Profile implements OnInit {
       formValue.contrasenia,
       this.profileValue.correoCorporativo,
       this.profileValue.activo,
+      this.profileValue.roles
     );
 
     try {
