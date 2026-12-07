@@ -8,8 +8,9 @@ export class ReservaConsultaDTO {
     public fechaInicio: string,
     public fechaFin: string,
     public nombrePuesto: string,
-    public nombreSala: string,
-    public rutaImagen: string
+    public nombreSala: string, 
+    public rutaImagen: string,
+    public reservaActiva: boolean
   ) {}
 
 }

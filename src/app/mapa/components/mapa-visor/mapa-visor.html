@@ -29,7 +29,7 @@
           <!-- Visualización de los puestos ya introducidos -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @for (puestoDTO of puestoDTOFiltradoList(); track puestoDTO.coordenadaX) {
-            <button (click)="abrirDialogoReserva(puestoDTO.id)" class="puesto" aria-label="Abrir diálogo de reserva" [style.left.%]="puestoDTO.coordenadaX" [style.top.%]="puestoDTO.coordenadaY"
+            <button (click)="abrirDialogoReserva(puestoDTO.id)" [class]="asignarPuestoClass(puestoDTO)" aria-label="Abrir diálogo de reserva" [style.left.%]="puestoDTO.coordenadaX" [style.top.%]="puestoDTO.coordenadaY"
             [style.width.%]="puestoDTO.ancho" [style.height.%]="puestoDTO.alto">{{puestoDTO.nombre}}</button>
           }
         
@@ -42,7 +42,6 @@
 
         </div>
 
-
         @if(administrador()) {
           <div class="btn-container">
             <!-- Botón para establecer el modo edición -->
@@ -54,6 +53,12 @@
           </div>
         }
       }
+    </div>
+
+    <!-- Leyenda referente a los puestos-->
+    <div class="leyenda">
+      <p>Puestos ocupados actualmente: <span class="mostrarPuestoReservado"></span></p>
+      <p>Puestos libres actualmente: <span class="mostrarPuestoNoReservado"></span></p>
     </div>
   </div>
 

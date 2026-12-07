@@ -16,6 +16,7 @@ import { UsuarioService } from '../../../usuario/services/usuario-service';
 import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { ReservaConsultaDTO } from '../../../reserva/models/reserva-consulta.dto';
 
 @Component({
   selector: 'app-mapa-visor',
@@ -128,6 +129,18 @@ export class MapaVisor implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       this.modoEdicion = !this.modoEdicion;
     });
+  }
+
+  asignarPuestoClass(puestoDTO: PuestoConsultaDTO) {
+
+    let puestoClass: string = "puesto";
+
+    for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
+      if (reservaDTO.reservaActiva) {
+        puestoClass += " reservaActiva";
+      }
+    }
+    return puestoClass;
   }
 
   // *** EVENTOS ASOCIADOS AL RATÓN ***

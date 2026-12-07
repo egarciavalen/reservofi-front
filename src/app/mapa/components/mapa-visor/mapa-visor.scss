@@ -56,3 +56,26 @@ img {
 .btn-edition {
   background-color: #ff0000;
 }
+
+.reservaActiva, .mostrarPuestoReservado {
+  background-color: #940016;
+}
+
+.mostrarPuestoReservado, .mostrarPuestoNoReservado {
+ display: inline-block;
+ width: 1.5rem;
+ height: 1.5rem;
+ border: 0.1rem solid white; 
+ margin-left: 0.2rem;
+}
+
+.mostrarPuestoNoReservado {
+  background-color: var(--mat-sys-primary-container);
+}
+
+.leyenda {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
+}

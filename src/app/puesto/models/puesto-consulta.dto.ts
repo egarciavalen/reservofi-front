@@ -1,3 +1,5 @@
+import { ReservaConsultaDTO } from "../../reserva/models/reserva-consulta.dto";
+
 export class PuestoConsultaDTO {
 
   constructor(
@@ -9,7 +11,8 @@ export class PuestoConsultaDTO {
     public ancho: number,
     public alto: number,
     public nombreSala: string,
-    public rutaImagen: string
+    public rutaImagen: string,
+    public reservaConsultaDTOList: ReservaConsultaDTO[]
   ) {}
 
 }
