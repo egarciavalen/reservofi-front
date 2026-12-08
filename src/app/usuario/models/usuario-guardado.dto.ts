@@ -7,9 +7,14 @@ export class UsuarioGuardadoDTO {
     public primerApellido: string,
     public segundoApellido: string,
     public contrasenia: string,
+    // Campos adicionales perfil
+    public contraseniaNueva: string | null,
+    public contraseniaNuevaRepetida: string | null,
+    //
     public correoCorporativo: string,
     public activo: boolean,
-    public roles: UsuarioRolDTO[],
+    public roles: UsuarioRolDTO[]
+ 
   ) {}
 
 }

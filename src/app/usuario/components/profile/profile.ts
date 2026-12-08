@@ -25,7 +25,8 @@ type ProfileFormModel = {
   primerApellido: FormControl<string>;
   segundoApellido: FormControl<string>;
   contrasenia: FormControl<string>;
-  contraseniaRepetida: FormControl<string>;
+  contraseniaNueva: FormControl<string | null>;
+  contraseniaNuevaRepetida: FormControl<string | null>;
 };
 
 @Component({
@@ -47,7 +48,7 @@ export class Profile implements OnInit {
   readonly dialog = inject(MatDialog);
 
   // Datos iniciales
-  profileValue: UsuarioGuardadoDTO = new UsuarioGuardadoDTO('', '', '', '', '', false, []);
+  profileValue: UsuarioGuardadoDTO = new UsuarioGuardadoDTO('', '', '', '', '', '', '', false, []);
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
@@ -105,11 +106,18 @@ export class Profile implements OnInit {
     ],
   });
 
-
-  readonly contraseniaRepetida = new FormControl("", {
-    nonNullable: true,
+  readonly contraseniaNueva = new FormControl("", {
+    nonNullable: false,
     validators: [
-      Validators.required,
+      Validators.minLength(this.contraseniaMin),
+      Validators.maxLength(this.contraseniaMax),
+    ],
+  });
+
+
+  readonly contraseniaNuevaRepetida = new FormControl("", {
+    nonNullable: false,
+    validators: [
       Validators.minLength(this.contraseniaMin),
       Validators.maxLength(this.contraseniaMax),
     ],
@@ -127,7 +135,8 @@ export class Profile implements OnInit {
     primerApellido: this.primerApellido,
     segundoApellido: this.segundoApellido,
     contrasenia: this.contrasenia,
-    contraseniaRepetida: this.contraseniaRepetida,
+    contraseniaNueva: this.contraseniaNueva,
+    contraseniaNuevaRepetida: this.contraseniaNuevaRepetida,
   });
 
   ngOnInit(): void {
@@ -150,7 +159,7 @@ export class Profile implements OnInit {
         this.profileValue.roles = usuarioData.roles;
       },
       error: (error: HttpErrorResponse) => {
-        this.abrirDialogoMensaje(error.error);
+        this.abrirDialogoMensaje(error.error, false);
       }
     });
   }
@@ -168,17 +177,14 @@ export class Profile implements OnInit {
 
     const formValue = this.profileForm.getRawValue();
 
-    if (formValue.contrasenia !== formValue.contraseniaRepetida) {
-      this.abrirDialogoMensaje("La nueva contraseña no coincide en los dos campos.");
-      return;
-    }
-
     // Por defecto, se mandará el usuario marcado como activo
     this.profileValue = new UsuarioGuardadoDTO(
       formValue.nombre,
       formValue.primerApellido,
       formValue.segundoApellido,
       formValue.contrasenia,
+      formValue.contraseniaNueva,
+      formValue.contraseniaNuevaRepetida,
       this.profileValue.correoCorporativo,
       this.profileValue.activo,
       this.profileValue.roles
@@ -189,23 +195,25 @@ export class Profile implements OnInit {
         this.userService.update(this.usuarioId!, this.profileValue),
       );
 
-      this.abrirDialogoMensaje("Perfil actualizado correctamente!");
+      this.abrirDialogoMensaje("Perfil actualizado correctamente!", true);
     } catch (error: any) {
       if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
+        this.abrirDialogoMensaje(error.error, false);
       }     
     }
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
   
-  abrirDialogoMensaje(message: string): void {
+  abrirDialogoMensaje(message: string, redireccion: boolean): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,
     });
   
     dialogRef.afterClosed().subscribe((result) => {
-      this.router.navigateByUrl('mapa');
+      if (redireccion) {
+        this.router.navigateByUrl('mapa');
+      }
     });
   }
 }

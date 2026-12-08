@@ -37,7 +37,7 @@
         </app-input-text>
       </section>
 
-      <!-- Contraseña -->
+      <!-- Contraseña original-->
       <section>
         <app-input-password
           label="Contraseña"
@@ -46,11 +46,21 @@
         ></app-input-password>
       </section>
 
-      <!-- Repetir contraseña -->
+      <!-- Contraseña nueva-->
+      <section>
+        <app-input-password
+          label="Nueva contraseña"
+          [control]="contraseniaNueva"
+          errorMessage="La contraseña no tiene un formato válido"
+        ></app-input-password>
+      </section>
+
+      <!-- Estos dos últimos campos son opcionales; el usuario puede no cambiar la contraseña si no lo desea -->
+      <!-- Repetir contraseña nueva -->
       <section>
         <app-input-password
           label="Repetir contraseña"
-          [control]="contraseniaRepetida"
+          [control]="contraseniaNuevaRepetida"
           errorMessage="La contraseña no tiene un formato válido"
         ></app-input-password>
       </section>
