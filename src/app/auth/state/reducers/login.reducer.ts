@@ -43,6 +43,7 @@ const _loginReducer = createReducer(
     ...state,
     loading: false,
     loaded: true,
+    error: null,
     response: {
       idUsuario: idUsuario,
       token: token,
@@ -67,6 +68,7 @@ const _loginReducer = createReducer(
     ...state,
     loading: false,
     loaded: false,
+    error: null,
     request: {
       correoCorporativo: '',
       contrasenia: '',
