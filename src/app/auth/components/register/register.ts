@@ -15,7 +15,6 @@ import { InputPassword } from '../../../shared/components/form-controls/input-pa
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { RegistroRequestDTO } from '../../models/registro-request';
 import { AuthService } from '../../services/auth-service';
-import { LocalStorageService } from '../../services/local-storage-service';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -48,7 +47,6 @@ export class Register {
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly localStorageService = inject(LocalStorageService);
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -160,11 +158,6 @@ export class Register {
     );
 
     try {
-      // Se elimina el contenido de localStorageService antes de registrar al usuario
-      // Esto se hace para evitar casos de tokens antiguos almacenados que puedan provocar errores
-      this.localStorageService.remove('idUsuario');
-      this.localStorageService.remove('token');
-
       await firstValueFrom(this.authService.register(this.registerValue));
       this.abrirDialogoMensaje("¡Usuario creado correctamente!", true);
 

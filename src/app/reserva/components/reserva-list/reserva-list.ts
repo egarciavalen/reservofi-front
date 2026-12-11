@@ -4,7 +4,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
 import { ReservaConsultaDTO } from '../../models/reserva-consulta.dto';
 import { ReservaService } from '../../services/reserva-service';
@@ -16,6 +15,7 @@ import { MatInputModule } from '@angular/material/input';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { environment } from '../../../../environments/environment';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-reserva-list',
@@ -27,8 +27,9 @@ export class ReservaList {
   // Inyección de servicios
   private readonly router = inject(Router);
   private readonly reservaService = inject(ReservaService);
-  private readonly localStorageService = inject(LocalStorageService);
   private readonly usuarioService = inject(UsuarioService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -47,8 +48,13 @@ export class ReservaList {
   readonly searchCorreoCorporativoValue = new FormControl("");
 
   async ngOnInit(): Promise<void> {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.localStorageService.get("idUsuario")!)));
+      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
       this.cargarReservas();
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
@@ -67,7 +73,7 @@ export class ReservaList {
 
     // Si NO es un administrador, recupera la lista entera de reservas
     if (!this.administrador()) {
-        const idUsuario = this.localStorageService.get('idUsuario');
+        const idUsuario = this.idUsuario;
         if (idUsuario != null) {
           try {
             this.reservaConsultaDTOList.set(

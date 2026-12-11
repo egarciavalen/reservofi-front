@@ -1,18 +1,21 @@
-import { inject, Injectable } from '@angular/core';
+import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, CanActivateFn, GuardResult, MaybeAsync, Router, RouterStateSnapshot } from '@angular/router';
-import { LocalStorageService } from '../../auth/services/local-storage-service';
+import { Store } from '@ngrx/store';
+import { map, take } from 'rxjs';
 
 
 export const authGuard: CanActivateFn = (route: ActivatedRouteSnapshot, RouterStateSnapshot) => {
   // Inyección de dependencias
-  const localStorageService = inject(LocalStorageService);
   const router = inject(Router);
+  const store = inject(Store);
 
-  // Búsqueda del token
-  const token = localStorageService.get('token');
-  if (token) {
-    return true;
-  } else {
-    router.navigate(['/login']);
-    return false; 
-  }};
+  return store.select('loginApp').pipe(
+    map((loginResponse) => {
+      const access_token = loginResponse.response.token;
+      if (access_token) {
+        return true;
+      } else {
+        router.navigate(['/login']);
+        return false; 
+      }}));
+};

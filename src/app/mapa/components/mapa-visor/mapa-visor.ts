@@ -13,10 +13,9 @@ import { MapaDTO } from '../../models/mapa.dto';
 import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { UsuarioService } from '../../../usuario/services/usuario-service';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import { ReservaConsultaDTO } from '../../../reserva/models/reserva-consulta.dto';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-mapa-visor',
@@ -30,7 +29,8 @@ export class MapaVisor implements OnInit {
   private readonly salaService = inject(SalaService);
   private readonly puestoService = inject(PuestoService);
   private readonly usuarioService = inject(UsuarioService);
-  private readonly localStorageService = inject(LocalStorageService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -57,6 +57,11 @@ export class MapaVisor implements OnInit {
 
 
   ngOnInit(): void {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
     this.cargarAdministrador();
     this.cargarSalas();
     this.cargarPuestos();
@@ -64,7 +69,7 @@ export class MapaVisor implements OnInit {
 
   private async cargarAdministrador() {
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.localStorageService.get("idUsuario")!)));
+      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.abrirDialogoMensaje(error.error);

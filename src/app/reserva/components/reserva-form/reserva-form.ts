@@ -9,9 +9,7 @@ import {
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { InputDate } from '../../../shared/components/form-controls/input-date/input-date';
 import { ReservaGuardadoDTO } from '../../models/reserva-guardado.dto';
 import { ReservaService } from '../../services/reserva-service';
@@ -22,6 +20,7 @@ import { UsuarioConsultaDTO } from '../../../usuario/models/usuario-consulta.dto
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { InputDateTime } from '../../../shared/components/form-controls/input-date-time/input-date-time';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Store } from '@ngrx/store';
 
 type ReservaFormModel = {
   fechaInicio: FormControl<Date>;
@@ -40,8 +39,9 @@ export class ReservaForm implements OnInit {
   // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly reservaService = inject(ReservaService);
-  private readonly localStorageService = inject(LocalStorageService);
   private readonly usuarioService = inject(UsuarioService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
 
   // Determina si el formulario tendrá campos adicionales
   administrador: WritableSignal<boolean> = signal(false);
@@ -93,12 +93,17 @@ export class ReservaForm implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
     // Cargar lista de usuarios en el sistema
     this.cargarListaUsuarios();
 
     // Gestión del administrador
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.localStorageService.get("idUsuario")!)));
+      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.abrirDialogoMensaje(error.error);
@@ -149,7 +154,7 @@ export class ReservaForm implements OnInit {
     this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
 
     // Recuperación y gestión del identificador del usuario
-    const idUsuario = this.localStorageService.get('idUsuario');
+    const idUsuario = this.idUsuario;
     // Si NO es el administrador y tiene ID de usuario
     if (idUsuario && !this.administrador()) {
         const usuario = this.usuarioConsultaDTOList().find(usuario => usuario.id == idUsuario);

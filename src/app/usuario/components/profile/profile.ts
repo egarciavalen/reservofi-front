@@ -11,7 +11,6 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { InputPassword } from '../../../shared/components/form-controls/input-password/input-password';
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { UsuarioConsultaDTO } from '../../models/usuario-consulta.dto';
@@ -19,6 +18,7 @@ import { UsuarioGuardadoDTO } from '../../models/usuario-guardado.dto';
 import { UsuarioService } from '../../services/usuario-service';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
+import { Store } from '@ngrx/store';
 
 type ProfileFormModel = {
   nombre: FormControl<string>;
@@ -42,7 +42,8 @@ export class Profile implements OnInit {
   private readonly formBuilder = inject(FormBuilder);
   private readonly userService = inject(UsuarioService);
   private readonly router = inject(Router);
-  private readonly localStorageService = inject(LocalStorageService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -140,8 +141,14 @@ export class Profile implements OnInit {
   });
 
   ngOnInit(): void {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
+    
     // Recuperación del identificador del usuario
-    this.usuarioId = this.localStorageService.get('idUsuario');
+    this.usuarioId = this.idUsuario;
 
     // OBSERVABLE
     this.userService.findById(this.usuarioId!).subscribe({

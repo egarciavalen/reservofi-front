@@ -8,8 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Store } from '@ngrx/store';
 @Component({
   selector: 'app-usuario-list',
   imports: [MatTableModule, MatCheckboxModule, MatIconModule, MatButtonModule],
@@ -19,7 +19,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class UsuarioList implements OnInit {
 
   private readonly usuarioService = inject(UsuarioService);
-  private readonly localStorageService = inject(LocalStorageService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -32,6 +33,11 @@ export class UsuarioList implements OnInit {
 
 
   async ngOnInit() {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
     this.cargarListaUsuarios();
   }
 
@@ -42,7 +48,7 @@ export class UsuarioList implements OnInit {
 
   async toggleActivo(usuario: UsuarioConsultaDTO) {
 
-    if (usuario.id == this.localStorageService.get("idUsuario")) {
+    if (usuario.id == this.idUsuario) {
       this.abrirDialogoMensaje("El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");   
     } else {
     
@@ -66,7 +72,7 @@ export class UsuarioList implements OnInit {
 
   async toggleAdmin(usuario: UsuarioConsultaDTO) {
 
-    if (usuario.id == this.localStorageService.get("idUsuario")) {
+    if (usuario.id == this.idUsuario) {
       this.abrirDialogoMensaje("El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");   
     } else {
       let message = "";

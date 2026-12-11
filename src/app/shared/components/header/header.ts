@@ -1,8 +1,9 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
-import { LocalStorageService } from '../../../auth/services/local-storage-service';
 import { Router } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
+import { Store } from '@ngrx/store';
+import { logout } from '../../../auth/state/actions';
 
 @Component({
   selector: 'app-header',
@@ -12,7 +13,7 @@ import {MatButtonModule} from '@angular/material/button';
 })
 export class Header {
 
-  private readonly localStorageService = inject(LocalStorageService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
 
   // De forma estática para que puedan cambiarlo otros componentes
@@ -60,8 +61,9 @@ export class Header {
   }
 
   logout(): void {
-    this.localStorageService.remove('idUsuario');
-    this.localStorageService.remove('token');
+  
+    // Se borran las credenciales guardadas
+    this.store.dispatch(logout());
     
     // Se cambian las opciones del menú
     Header.usuarioAutenticado.set(false);

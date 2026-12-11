@@ -1,11 +1,11 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { DataGraph } from '../../shared/components/grahps/data-graph/data-graph';
-import { LocalStorageService } from '../../auth/services/local-storage-service';
 import { firstValueFrom } from 'rxjs';
 import { UsuarioService } from '../../usuario/services/usuario-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageDialog } from '../../shared/components/dialogs/message-dialog/message-dialog';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-home',
@@ -15,8 +15,10 @@ import { MessageDialog } from '../../shared/components/dialogs/message-dialog/me
 })
 export class Home implements OnInit {
   
-  private readonly localStorageService = inject(LocalStorageService);
   private readonly usuarioService = inject(UsuarioService);
+  private readonly store = inject(Store);
+  private idUsuario: string | null = null;
+ 
 
   administrador: WritableSignal<boolean> = signal(false);
 
@@ -24,8 +26,13 @@ export class Home implements OnInit {
   readonly dialog = inject(MatDialog);
 
   async ngOnInit(): Promise<void> {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.idUsuario = loginResponse.response.idUsuario;
+    });
+
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.localStorageService.get("idUsuario")!)));
+      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
     } catch (error) {
         if (error instanceof HttpErrorResponse) {
           // TODO: queda pendiente hasta refactorización con REDUX
