@@ -30,6 +30,7 @@ export class ReservaList {
   private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
   private idUsuario: string | null = null;
+  private isAdmin: boolean = false;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -51,10 +52,11 @@ export class ReservaList {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
+      this.isAdmin = loginResponse.response.isAdmin;
     });
 
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
+      this.administrador.set(this.isAdmin);
       this.cargarReservas();
     } catch (error) {
       if (error instanceof HttpErrorResponse) {

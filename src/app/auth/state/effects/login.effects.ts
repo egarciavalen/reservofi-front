@@ -59,6 +59,7 @@ export class LoginEffects {
             return Action.loginSuccess({
               idUsuario: responseHttp.idUsuario,
               token: responseHttp.token,
+              isAdmin: responseHttp.isAdmin
             });
           }),
 
@@ -72,7 +73,6 @@ export class LoginEffects {
 
             return of(Action.loginError({ errorResponse: err }));
           }),
-
 
           // Al finalizar las operaciones la petición se gestiona la respuesta obtenida
           finalize(async () => {
@@ -97,14 +97,6 @@ export class LoginEffects {
   
     dialogRef.afterClosed().subscribe(async (result) => {
       if (redirection) {
-        // Opciones de menú para el usuario autenticado 
-        Header.usuarioAutenticado.set(true);
-        // Opciones de menú para el usuario administrador
-
-        if (idUsuario) {
-          const admin = await firstValueFrom(this.usuarioService.checkAdmin(idUsuario!))
-          Header.usuarioAdministrador.set(admin);
-        }
         // Redirección
         this.router.navigateByUrl('mapa');
       }

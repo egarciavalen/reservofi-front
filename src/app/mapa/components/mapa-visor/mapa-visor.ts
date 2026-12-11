@@ -30,7 +30,7 @@ export class MapaVisor implements OnInit {
   private readonly puestoService = inject(PuestoService);
   private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
-  private idUsuario: string | null = null;
+  private isAdmin: boolean = false;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -59,7 +59,7 @@ export class MapaVisor implements OnInit {
   ngOnInit(): void {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
-      this.idUsuario = loginResponse.response.idUsuario;
+      this.isAdmin = loginResponse.response.isAdmin;
     });
 
     this.cargarAdministrador();
@@ -69,7 +69,7 @@ export class MapaVisor implements OnInit {
 
   private async cargarAdministrador() {
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
+      this.administrador.set(this.isAdmin);
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.abrirDialogoMensaje(error.error);

@@ -1,14 +1,15 @@
 import { HttpHandlerFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { map } from 'rxjs';
+import { switchMap, take } from 'rxjs';
 
 export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   
   const store = inject(Store);
-
   return store.select('loginApp').pipe(
-    map((loginResponse) => {
+    take(1), // Por si el token cambia
+    // provideHttpClient requiere switchMap en vez de map para emitir los valores del observable
+    switchMap((loginResponse) => {
       // Si el token existe se intercepta la petición y se incluye en la cabecera
       if (loginResponse.response.token) {
         if (req.body instanceof FormData) {

@@ -9,7 +9,7 @@ export const login = createAction(
 );
 export const loginSuccess = createAction(
   'Login success',
-  props<{ idUsuario: string; token: string  }>(),
+  props<{ idUsuario: string; token: string, isAdmin: boolean }>(),
 );
 export const loginError = createAction(
   'Login error',

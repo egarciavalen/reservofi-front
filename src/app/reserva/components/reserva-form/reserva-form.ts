@@ -42,6 +42,7 @@ export class ReservaForm implements OnInit {
   private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
   private idUsuario: string | null = null;
+  private isAdmin: boolean = false;
 
   // Determina si el formulario tendrá campos adicionales
   administrador: WritableSignal<boolean> = signal(false);
@@ -96,6 +97,7 @@ export class ReservaForm implements OnInit {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
+      this.isAdmin = loginResponse.response.isAdmin;
     });
 
     // Cargar lista de usuarios en el sistema
@@ -103,7 +105,7 @@ export class ReservaForm implements OnInit {
 
     // Gestión del administrador
     try {
-      this.administrador.set(await firstValueFrom(this.usuarioService.checkAdmin(this.idUsuario!)));
+      this.administrador.set(this.isAdmin);
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.abrirDialogoMensaje(error.error);

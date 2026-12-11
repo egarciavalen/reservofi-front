@@ -1,4 +1,4 @@
-import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
@@ -11,18 +11,26 @@ import { logout } from '../../../auth/state/actions';
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
-export class Header {
+export class Header implements OnInit {
 
   private readonly store = inject(Store);
   private readonly router = inject(Router);
+  private isAdmin: boolean = false;
 
-  // De forma estática para que puedan cambiarlo otros componentes
-  // Esto cambiará con una implementación con Redux
-  static usuarioAutenticado: WritableSignal<boolean> = signal(false);
-  static usuarioAdministrador: WritableSignal<boolean> = signal(false);
+  autenticado: WritableSignal<boolean> = signal(false);;
+  administrador: WritableSignal<boolean> = signal(false);;
 
-  autenticado = Header.usuarioAutenticado;
-  administrador = Header.usuarioAdministrador;
+  async ngOnInit(): Promise<void> {
+
+    this.store.select('loginApp').subscribe((loginResponse) => {
+      this.isAdmin = loginResponse.response.isAdmin;
+
+      if (loginResponse.response.token) {
+        this.autenticado.set(true);
+        this.administrador.set(this.isAdmin);
+      }
+    });
+  }  
 
   home(): void {
     this.router.navigateByUrl('home');
@@ -65,8 +73,8 @@ export class Header {
     // Se borran las credenciales guardadas
     this.store.dispatch(logout());
     
-    // Se cambian las opciones del menú
-    Header.usuarioAutenticado.set(false);
+    this.autenticado.set(false);
+    this.administrador.set(false);
 
     // Navegación al login
     this.router.navigateByUrl('login');

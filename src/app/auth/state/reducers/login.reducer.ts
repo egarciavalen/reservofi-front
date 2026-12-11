@@ -17,7 +17,7 @@ export interface LoginState {
 // Estado base relacionado con el login
 export const loginState: LoginState = {
   request: new LoginRequestDTO('', ''),
-  response: new LoginResponseDTO('', ''),
+  response: new LoginResponseDTO('', '', false),
   loading: false,
   loaded: false,
   error: null,
@@ -39,13 +39,14 @@ const _loginReducer = createReducer(
   })),
 
   // Login con éxito -> guarda el id del usuario y el token
-  on(loginSuccess, (state, { idUsuario, token }) => ({
+  on(loginSuccess, (state, { idUsuario, token, isAdmin }) => ({
     ...state,
     loading: false,
     loaded: true,
     response: {
       idUsuario: idUsuario,
       token: token,
+      isAdmin: isAdmin
     },
   })),
 
@@ -73,6 +74,7 @@ const _loginReducer = createReducer(
     response: {
       idUsuario: '',
       token: '',
+      isAdmin: false
     },
   })),
 );
