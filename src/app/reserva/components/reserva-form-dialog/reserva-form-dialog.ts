@@ -156,9 +156,7 @@ export class ReservaFormDialog implements OnInit {
         if (idUsuario && !this.administrador()) {
             const usuario = this.usuarioConsultaDTOList().find(usuario => usuario.id == idUsuario);
             this.correoCorporativo.setValue(usuario!.correoCorporativo);
-        } else {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Ha ocurrido un error interno al recuperar el usuario.");
-        }      
+        }    
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
