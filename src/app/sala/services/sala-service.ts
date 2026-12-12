@@ -22,7 +22,6 @@ export class SalaService {
   }
 
   delete(id: string): Observable<void> {
-    // TODO: ¿MANEJO DE EXCEPCIONES?
     return this.http.delete<void>(this.urlApi + '/sala/' + id);
   }
 

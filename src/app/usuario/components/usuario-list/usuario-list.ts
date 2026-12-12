@@ -8,6 +8,7 @@ import {MatButtonModule} from '@angular/material/button';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
+import { finalize } from 'rxjs';
 @Component({
   selector: 'app-usuario-list',
   imports: [MatTableModule, MatCheckboxModule, MatIconModule, MatButtonModule],
@@ -38,7 +39,6 @@ export class UsuarioList implements OnInit {
   }
 
   private cargarListaUsuarios() {
-
     // OBSERVABLE
     this.usuarioService.findAll().subscribe({
       next: (usuarios) => {
@@ -54,6 +54,7 @@ export class UsuarioList implements OnInit {
 
     if (usuario.id == this.idUsuario) {
       this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
+      this.cargarListaUsuarios();
     } else {
       let message = "";
       if (usuario.activo) {
@@ -63,10 +64,15 @@ export class UsuarioList implements OnInit {
       }
 
       // OBSERVABLE
-      this.usuarioService.toggleActivo(usuario.id).subscribe({
+      this.usuarioService.toggleActivo(usuario.id)
+        .pipe(
+          finalize(() => {
+            this.cargarListaUsuarios();
+          }),
+      )
+      .subscribe({
         next: () => {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
-          this.cargarListaUsuarios();
         },
         error: (error: HttpErrorResponse) => {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -79,6 +85,7 @@ export class UsuarioList implements OnInit {
 
     if (usuario.id == this.idUsuario) {
       this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
+      this.cargarListaUsuarios();
     } else {
       let message = "";
       if (!this.isAdmin(usuario)) {
@@ -88,10 +95,15 @@ export class UsuarioList implements OnInit {
       }
 
       // OBSERVABLE
-      this.usuarioService.toggleAdmin(usuario.id).subscribe({
+      this.usuarioService.toggleAdmin(usuario.id)
+        .pipe(
+          finalize(() => {
+            this.cargarListaUsuarios();
+          }),
+      )
+      .subscribe({
         next: () => {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
-          this.cargarListaUsuarios();
         },
         error: (error: HttpErrorResponse) => {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

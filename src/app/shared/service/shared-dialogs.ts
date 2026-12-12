@@ -30,7 +30,6 @@ export class SharedDialogs {
   
     dialogRef.afterClosed().subscribe(() => {
       // Redirección a la URL suministrada por el usuario
-      console.log(url);
       this.router.navigateByUrl(url);
     });
   }
