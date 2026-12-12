@@ -13,9 +13,6 @@ export class SharedDialogs {
   readonly dialog = inject(MatDialog);
   readonly router = inject(Router);
 
-  // *** GESTIÓN DE DIÁLOGOS ***
-
-
     abrirDialogoMensajeSinRedireccion(message: string): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,

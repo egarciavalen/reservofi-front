@@ -5,7 +5,6 @@ import { UsuarioService } from '../../services/usuario-service';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
@@ -22,9 +21,6 @@ export class UsuarioList implements OnInit {
   private readonly sharedDialogs = inject(SharedDialogs);
 
   private idUsuario: string | null = null;
-
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
 
   usuarioConsultaDTOList: WritableSignal<UsuarioConsultaDTO[]> = signal([]);
   columnsToDisplay = ['nombre', 'primerApellido', 'segundoApellido', 'correoCorporativo', 'activo', 'button'];

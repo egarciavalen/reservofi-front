@@ -129,18 +129,18 @@ export class PuestoForm implements OnInit {
       data: message,
     });
   
-  dialogRef.afterClosed().subscribe((result) => {
-    // En el caso que se tenga un resultado con éxito y se haya seleccionado un ID
-    if (result && this.idPuesto) {
-      // OBSERVABLE
-      this.puestoService.delete(this.idPuesto).subscribe({
-        next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado correctamente!", "/puesto/list");
-        },
-        error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
-      }});
+    dialogRef.afterClosed().subscribe((result) => {
+      // En el caso que se tenga un resultado con éxito y se haya seleccionado un ID
+      if (result && this.idPuesto) {
+        // OBSERVABLE
+        this.puestoService.delete(this.idPuesto).subscribe({
+          next: () => {
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado correctamente!", "/puesto/list");
+          },
+          error: (error: HttpErrorResponse) => {
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        }});
+      }
     }
-  })
-}
+  )}
 }

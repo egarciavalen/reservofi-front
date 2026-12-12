@@ -8,7 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { InputDate } from '../../../shared/components/form-controls/input-date/input-date';
 import { ReservaGuardadoDTO } from '../../models/reserva-guardado.dto';
 import { ReservaService } from '../../services/reserva-service';
@@ -47,9 +47,6 @@ export class ReservaFormDialog implements OnInit {
 
   // Determina si el formulario tendrá campos adicionales
   administrador: WritableSignal<boolean> = signal(false);
-
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
 
   private readonly reservaDTO: ReservaGuardadoDTO = new ReservaGuardadoDTO('', '', '', '', '');
   isValidForm: boolean | null = null;
@@ -173,8 +170,6 @@ export class ReservaFormDialog implements OnInit {
     const value = this.correoCorporativo.value;
     return this.usuarioConsultaDTOList().filter(usuario => usuario.correoCorporativo.toLowerCase().includes(value));
   });
-
-  // *** GESTIÓN DE DIÁLOGOS ***
 
   cerrarDialogo(): void {
     this.dialogRef.close();

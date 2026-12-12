@@ -8,12 +8,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
 import { PuestoService } from '../../services/puesto-service';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
@@ -37,9 +35,6 @@ export class PuestoFormDialog implements OnInit {
   // Referente a los diálogos
   readonly data = inject<PuestoGuardadoDTO>(MAT_DIALOG_DATA);
   readonly dialogRef = inject(MatDialogRef<PuestoFormDialog>);
-
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
 
   private puestoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0, 0, 0, 0);
   isValidForm: boolean | null = null;
@@ -88,9 +83,6 @@ export class PuestoFormDialog implements OnInit {
       }}
     );
   }
-
-
-  // *** GESTIÓN DE DIÁLOGOS ***
 
   cerrarDialogo(): void {
     // Si se registra que se guarda el nombre, entonces se entiende que se crea el puesto correctamente
