@@ -22,6 +22,10 @@ export class DataGraph {
   private readonly reservaService = inject(ReservaService);
   private readonly sharedDialogs = inject(SharedDialogs);
 
+  salasCargadas: WritableSignal<boolean> = signal(false);
+  puestosCargados: WritableSignal<boolean> = signal(false);
+  reservasCargadas: WritableSignal<boolean> = signal(false);
+
   // Propiedades del gráfico
   type!: ChartType;
   chartData!: ChartData;
@@ -41,7 +45,9 @@ export class DataGraph {
     // OBSERVABLE
     this.salaService.findAll().subscribe({
       next: (salas) => {
-        this.numeroSalas = salas.length;      
+        this.numeroSalas = salas.length;    
+        this.salasCargadas.set(true);
+        this.revisarActivacionGrafico();  
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -51,7 +57,9 @@ export class DataGraph {
     // OBSERVABLE
     this.puestoService.findAll().subscribe({
       next: (puestos) => {
-        this.numeroPuestos = puestos.length;      
+        this.numeroPuestos = puestos.length;   
+        this.puestosCargados.set(true);
+        this.revisarActivacionGrafico();  
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -61,17 +69,22 @@ export class DataGraph {
     // OBSERVABLE
     this.reservaService.findAllReservaVigente().subscribe({
       next: (reservas) => {
-        this.numeroReservas = reservas.length;      
+        this.numeroReservas = reservas.length;    
+        this.reservasCargadas.set(true);
+        this.revisarActivacionGrafico();
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
       }}
     );
+  }
 
-    // Con todos los datos, se carga el gráfico
-    this.setChartProperties();
-    // Se muestra el gráfico
-    this.graficoActualizado.set(true);
+  private revisarActivacionGrafico() {
+    if(this.salasCargadas() && this.puestosCargados() && this.reservasCargadas()) {
+      this.setChartProperties();
+      // Se muestra el gráfico
+      this.graficoActualizado.set(true); 
+    }
   }
 
   private setChartProperties(): void {
