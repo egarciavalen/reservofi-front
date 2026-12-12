@@ -1,9 +1,6 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { DataGraph } from '../../shared/components/grahps/data-graph/data-graph';
-import { UsuarioService } from '../../usuario/services/usuario-service';
-import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
-import { MessageDialog } from '../../shared/components/dialogs/message-dialog/message-dialog';
 import { Store } from '@ngrx/store';
 
 @Component({
@@ -14,11 +11,9 @@ import { Store } from '@ngrx/store';
 })
 export class Home implements OnInit {
   
-  private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
   private isAdmin: boolean = false;
  
-
   administrador: WritableSignal<boolean> = signal(false);
 
   // Inyección de los diálogos para mostrar mensajes al usuario
