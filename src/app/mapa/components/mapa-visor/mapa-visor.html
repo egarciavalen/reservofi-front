@@ -16,7 +16,6 @@
       <!-- Si NO hay una sala seleccionada, no se muestra nada -->
       @if (mapaDTO.idSala) {
 
-
         <div class="image-container"
           (mousedown)="pulsarRaton($event)"
           (mousemove)="moverRaton($event)"
@@ -29,7 +28,7 @@
           <!-- Visualización de los puestos ya introducidos -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @for (puestoDTO of puestoDTOFiltradoList(); track puestoDTO.coordenadaX) {
-            <button (click)="abrirDialogoReserva(puestoDTO.id)" [class]="asignarPuestoClass(puestoDTO)" aria-label="Abrir diálogo de reserva" [style.left.%]="puestoDTO.coordenadaX" [style.top.%]="puestoDTO.coordenadaY"
+            <button (click)="abrirFormularioReserva(puestoDTO.id)" [class]="asignarPuestoClass(puestoDTO)" aria-label="Abrir diálogo de reserva" [style.left.%]="puestoDTO.coordenadaX" [style.top.%]="puestoDTO.coordenadaY"
             [style.width.%]="puestoDTO.ancho" [style.height.%]="puestoDTO.alto">{{puestoDTO.nombre}}</button>
           }
         

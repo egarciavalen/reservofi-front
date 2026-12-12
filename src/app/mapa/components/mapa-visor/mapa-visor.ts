@@ -12,10 +12,10 @@ import { MapaPuntoDTO } from '../../models/mapa-punto';
 import { MapaDTO } from '../../models/mapa.dto';
 import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
 import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
-import { UsuarioService } from '../../../usuario/services/usuario-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { Store } from '@ngrx/store';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 @Component({
   selector: 'app-mapa-visor',
@@ -28,8 +28,10 @@ export class MapaVisor implements OnInit {
   // Inyección de servicios
   private readonly salaService = inject(SalaService);
   private readonly puestoService = inject(PuestoService);
-  private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
+  private readonly sharedDialogs = inject(SharedDialogs);
+
+
   private isAdmin: boolean = false;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
@@ -67,41 +69,47 @@ export class MapaVisor implements OnInit {
     this.cargarPuestos();
   }
 
-  private async cargarAdministrador() {
+  private cargarAdministrador() {
     try {
       this.administrador.set(this.isAdmin);
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
       }    
     }
   }
 
-  private async cargarSalas() {
-    try {
-      this.salaDTOList.set(await firstValueFrom(this.salaService.findAll()));
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }  
-    }
+  private cargarSalas() {
+    // OBSERVABLE
+    this.salaService.findAll().subscribe({
+      next: (salas) => {
+        this.salaDTOList.set(salas);
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
-  private async cargarPuestos() {
-    try {
-      this.puestoDTOTotalList = await firstValueFrom(this.puestoService.findAll());
-      // Actualiza los puestos a mostrar
-      this.actualizarPuestosSala();
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }
-    }
+
+  private cargarPuestos() {
+    // OBSERVABLE
+    this.puestoService.findAll().subscribe({
+      next: (puestos) => {
+        this.puestoDTOTotalList = puestos;
+        // Actualiza los puestos a mostrar
+        this.actualizarPuestosSala();
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
+
 
   establecerSala(idSala: string): void {
     const salaDTO = this.salaDTOList().find((s) => s.id === idSala) ?? null;
     if (salaDTO === null) {
-      this.abrirDialogoMensaje("Hubo un error interno al seleccionar la sala"); 
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Hubo un error interno al seleccionar la sala");
     } else {
       this.mapaDTO.idSala = salaDTO.id;
       this.mapaDTO.rutaImagenSala = environment.url + salaDTO.rutaImagen;
@@ -117,8 +125,8 @@ export class MapaVisor implements OnInit {
     );
   }
 
+  
   alternarModoEdicion(): void {
-
     let message;
 
     if (this.modoEdicion) {
@@ -126,14 +134,8 @@ export class MapaVisor implements OnInit {
     } else {
       message = "¡El modo edición está activado!"
     }
-
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe((result) => {
-      this.modoEdicion = !this.modoEdicion;
-    });
+    this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡El modo edición está desactivado!");
+    this.modoEdicion = !this.modoEdicion;
   }
 
   asignarPuestoClass(puestoDTO: PuestoConsultaDTO) {
@@ -148,7 +150,7 @@ export class MapaVisor implements OnInit {
     return puestoClass;
   }
 
-  // *** EVENTOS ASOCIADOS AL RATÓN ***
+  // *** EVENTOS ASOCIADOS AL MAPA ***
 
   pulsarRaton(e: MouseEvent) {
     if (this.modoEdicion) {
@@ -202,7 +204,7 @@ export class MapaVisor implements OnInit {
       // Se desactiva el modo creación y se deja el elemento creado como está
       this.ratonPulsado = false;
       // Se abre el diálogo para crear un puesto
-      this.abrirDialogoPuesto();
+      this.abrirFormularioPuesto();
     }
   }
 
@@ -217,9 +219,11 @@ export class MapaVisor implements OnInit {
     return new MapaPuntoDTO(coordenadaX, coordenadaY);
   }
 
-  // *** GESTIÓN DE DIÁLOGOS ***
+  // *** GESTIÓN DE FORMULARIOS ***
 
-  private abrirDialogoPuesto(): void {
+  private abrirFormularioPuesto(): void {
+
+    // Se muestra como un diálogo independiente
 
     const dialogRef = this.dialog.open(PuestoForm, {
       data: this.puestoActualDTO(),
@@ -236,35 +240,24 @@ export class MapaVisor implements OnInit {
     });
   }
 
-  abrirDialogoReserva(idPuesto: string): void {
+  abrirFormularioReserva(idPuesto: string): void {
+
+    // Se muestra como un diálogo independiente
 
     // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
     if (this.modoEdicion) {
-      const dialogRef = this.dialog.open(MessageDialog, {
-        data: "Es necesario desactivar el modo edición antes de hacer una reserva",
-      });
-    
-      dialogRef.afterClosed().subscribe((result) => {
-        // No se hace nada, es un aviso
-      });
+
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Es necesario desactivar el modo edición antes de hacer una reserva");
     } else {
+
       const dialogRef = this.dialog.open(ReservaForm, {
         data: idPuesto,
       });
 
-      dialogRef.afterClosed().subscribe((result) => {
+      dialogRef.afterClosed().subscribe(() => {
         // No aplica ninguna acción adicional, se gestiona todo desde las reservas
       });
     }
   }
 
-  abrirDialogoMensaje(message: string,): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe(async (result) => {
-      // No aplican cambios
-    });
-  }
 }
