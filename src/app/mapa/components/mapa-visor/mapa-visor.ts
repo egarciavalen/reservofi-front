@@ -8,7 +8,7 @@ import { PuestoFormDialog } from '../../../puesto/components/puesto-form-dialog/
 import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
 import { PuestoGuardadoDTO } from '../../../puesto/models/puesto-guardado.dto';
 import { PuestoService } from '../../../puesto/services/puesto-service';
-import { ReservaForm } from '../../../reserva/components/reserva-form/reserva-form';
+import { ReservaFormDialog } from '../../../reserva/components/reserva-form-dialog/reserva-form-dialog';
 import { SalaConsultaDTO } from '../../../sala/models/sala-consulta.dto';
 import { SalaService } from '../../../sala/services/sala-service';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
@@ -241,7 +241,7 @@ export class MapaVisor implements OnInit {
         'Es necesario desactivar el modo edición antes de hacer una reserva',
       );
     } else {
-      const dialogRef = this.dialog.open(ReservaForm, {
+      const dialogRef = this.dialog.open(ReservaFormDialog, {
         data: idPuesto,
       });
 

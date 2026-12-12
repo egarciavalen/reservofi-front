@@ -31,7 +31,6 @@ export class ReservaService {
   }
 
   delete(id: string): Observable<void> {
-    // TODO: ¿MANEJO DE EXCEPCIONES?
     return this.http.delete<void>(this.urlApi + '/reserva/' + id);
   }
 }

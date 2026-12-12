@@ -6,7 +6,7 @@ import { MapaVisor } from './mapa/components/mapa-visor/mapa-visor';
 import { PuestoFormDialog } from './puesto/components/puesto-form-dialog/puesto-form-dialog';
 import { PuestoForm } from './puesto/components/puesto-form/puesto-form';
 import { PuestoList } from './puesto/components/puesto-list/puesto-list';
-import { ReservaForm } from './reserva/components/reserva-form/reserva-form';
+import { ReservaFormDialog } from './reserva/components/reserva-form-dialog/reserva-form-dialog';
 import { ReservaList } from './reserva/components/reserva-list/reserva-list';
 import { SalaForm } from './sala/components/sala-form/sala-form';
 import { SalaList } from './sala/components/sala-list/sala-list';
@@ -69,12 +69,7 @@ export const routes: Routes = [
   },
   {
     path: 'reserva/form',
-    component: ReservaForm,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'reserva/form/:id',
-    component: ReservaForm,
+    component: ReservaFormDialog,
     canActivate: [authGuard],
   },
   {

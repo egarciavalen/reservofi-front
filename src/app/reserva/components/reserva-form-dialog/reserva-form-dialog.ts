@@ -9,11 +9,9 @@ import {
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
 import { InputDate } from '../../../shared/components/form-controls/input-date/input-date';
 import { ReservaGuardadoDTO } from '../../models/reserva-guardado.dto';
 import { ReservaService } from '../../services/reserva-service';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { UsuarioService } from '../../../usuario/services/usuario-service';
 import { MatInputModule } from '@angular/material/input';
 import { UsuarioConsultaDTO } from '../../../usuario/models/usuario-consulta.dto';
@@ -21,6 +19,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { InputDateTime } from '../../../shared/components/form-controls/input-date-time/input-date-time';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 type ReservaFormModel = {
   fechaInicio: FormControl<Date>;
@@ -30,17 +29,19 @@ type ReservaFormModel = {
   correoCorporativo: FormControl<string>;
 };
 @Component({
-  selector: 'app-reserva-form',
+  selector: 'app-reserva-form-dialog',
   imports: [ReactiveFormsModule, CommonModule, MatDialogModule, InputDate, MatButtonModule, MatInputModule, ReactiveFormsModule, MatAutocompleteModule, InputDateTime],
-  templateUrl: './reserva-form.html',
-  styleUrl: './reserva-form.scss',
+  templateUrl: './reserva-form-dialog.html',
+  styleUrl: './reserva-form-dialog.scss',
 })
-export class ReservaForm implements OnInit {
+export class ReservaFormDialog implements OnInit {
   // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly reservaService = inject(ReservaService);
   private readonly usuarioService = inject(UsuarioService);
+  private readonly sharedDialogs = inject(SharedDialogs);
   private readonly store = inject(Store);
+
   private idUsuario: string | null = null;
   private isAdmin: boolean = false;
 
@@ -58,7 +59,7 @@ export class ReservaForm implements OnInit {
 
   // Referente a los diálogos
   readonly data = inject<string>(MAT_DIALOG_DATA);
-  readonly dialogRef = inject(MatDialogRef<ReservaForm>);
+  readonly dialogRef = inject(MatDialogRef<ReservaFormDialog>);
 
   fechaInicio = new FormControl(new Date(new Date().setHours(0, 0, 0)), {
     nonNullable: true,
@@ -93,7 +94,7 @@ export class ReservaForm implements OnInit {
     correoCorporativo: this.correoCorporativo
   });
 
-  async ngOnInit() {
+   ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
@@ -104,19 +105,13 @@ export class ReservaForm implements OnInit {
     this.cargarListaUsuarios();
 
     // Gestión del administrador
-    try {
-      this.administrador.set(this.isAdmin);
-    } catch (error) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }     
-    }
-
+    this.administrador.set(this.isAdmin);
+     
     // Recuperación del identificador de la sala
     this.reservaDTO.idPuesto = this.data;
   }
 
-  async guardar() {
+  guardar() {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
     if (this.reservaForm.invalid) {
@@ -136,35 +131,42 @@ export class ReservaForm implements OnInit {
     const usuarioReservado = this.usuarioConsultaDTOList().find(usuario => usuario.correoCorporativo == correoCorporativo);
     this.reservaDTO.idUsuario = usuarioReservado!.id;
 
-    // Primero, se comprueban las validaciones de backend
-    try {
-      await firstValueFrom(this.reservaService.create(this.reservaDTO));
-      this.abrirDialogoMensaje("¡Reserva creada correctamente!");
-
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }   
-    }
-    this.cerrarDialogo();
+    // OBSERVABLE
+    this.reservaService.create(this.reservaDTO).subscribe({
+      next: () => {
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Reserva creada correctamente!");
+        this.cerrarDialogo();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.cerrarDialogo();
+      }}
+    );
   }
 
+  
   // Gestión adicional de los usuarios
 
-  private async cargarListaUsuarios() {
-    const usuarios = await firstValueFrom(this.usuarioService.findAll());
-    this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
+  private cargarListaUsuarios() {
 
-    // Recuperación y gestión del identificador del usuario
-    const idUsuario = this.idUsuario;
-    // Si NO es el administrador y tiene ID de usuario
-    if (idUsuario && !this.administrador()) {
-        const usuario = this.usuarioConsultaDTOList().find(usuario => usuario.id == idUsuario);
-        this.correoCorporativo.setValue(usuario!.correoCorporativo);
-    } else {
-      // TODO: refactorizar con REDUX llegado el momento
-      //this.abrirDialogoMensaje("Ha ocurrido un error interno al recuperar el usuario.");
-    }
+    // OBSERVABLE
+    this.usuarioService.findAll().subscribe({
+      next: (usuarios) => {
+        this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
+        // Recuperación y gestión del identificador del usuario
+        const idUsuario = this.idUsuario;
+        // Si NO es el administrador y tiene ID de usuario
+        if (idUsuario && !this.administrador()) {
+            const usuario = this.usuarioConsultaDTOList().find(usuario => usuario.id == idUsuario);
+            this.correoCorporativo.setValue(usuario!.correoCorporativo);
+        } else {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Ha ocurrido un error interno al recuperar el usuario.");
+        }      
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
 
   protected usuariosFiltrados = computed<UsuarioConsultaDTO[]>(() => {
@@ -177,15 +179,4 @@ export class ReservaForm implements OnInit {
   cerrarDialogo(): void {
     this.dialogRef.close();
   }
-
-  abrirDialogoMensaje(message: string): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe((result) => {
-      this.cerrarDialogo();
-    });
-  }
-
 }

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ReservaForm } from './reserva-form';
+import { ReservaFormDialog } from './reserva-form-dialog';
 
-describe('ReservaForm', () => {
-  let component: ReservaForm;
-  let fixture: ComponentFixture<ReservaForm>;
+describe('ReservaFormDialog', () => {
+  let component: ReservaFormDialog;
+  let fixture: ComponentFixture<ReservaFormDialog>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReservaForm],
+      imports: [ReservaFormDialog],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ReservaForm);
+    fixture = TestBed.createComponent(ReservaFormDialog);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
