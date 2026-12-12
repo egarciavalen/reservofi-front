@@ -30,8 +30,6 @@
         <mat-card-title>{{reservaDTO.nombreSala}} - {{reservaDTO.nombrePuesto}}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
-        <!-- Imagen de la sala -->
-        <img mat-card-image src="{{reservaDTO.rutaImagen}}" alt="Fotografía de la sala {{reservaDTO.nombreSala}} asociada a la reserva">
         <p><strong>Fecha de inicio</strong></p>
         <p>{{reservaDTO.fechaInicio | formatDate}}</p>
         <p><strong>Fecha de fin</strong></p>
