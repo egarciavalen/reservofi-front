@@ -46,7 +46,7 @@ export class PuestoList {
     this.searchPuestoValue.valueChanges.subscribe(value => this.filter())
   }
 
-  private async cargarPuestos(): Promise<void> {
+  private async cargarPuestos() {
     try {
       this.puestoConsultaDTOList.set(
       await firstValueFrom(this.puestoService.findAll()));

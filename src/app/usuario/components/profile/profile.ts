@@ -171,7 +171,7 @@ export class Profile implements OnInit {
     });
   }
 
-  async save(): Promise<void> {
+  async save() {
     this.isValidForm = false;
 
     // Si el formulario es inválido, no continúa el proceso

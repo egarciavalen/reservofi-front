@@ -20,8 +20,11 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     // Manejo de intercaptores
     provideHttpClient(withInterceptors([authInterceptor])),
+    // Gestión de calendarios con Angular Material
     provideNativeDateAdapter(),
+    // Gestión de gráficos
     provideCharts(withDefaultRegisterables()),
+    // Configuraciones asociadas a Redux
     provideStore(appReducers),
     provideStoreDevtools({
       maxAge: 25,

@@ -77,7 +77,7 @@ export class MapaVisor implements OnInit {
     }
   }
 
-  private async cargarSalas(): Promise<void> {
+  private async cargarSalas() {
     try {
       this.salaDTOList.set(await firstValueFrom(this.salaService.findAll()));
     } catch (error: any) {
@@ -86,7 +86,7 @@ export class MapaVisor implements OnInit {
       }  
     }
   }
-  private async cargarPuestos(): Promise<void> {
+  private async cargarPuestos() {
     try {
       this.puestoDTOTotalList = await firstValueFrom(this.puestoService.findAll());
       // Actualiza los puestos a mostrar

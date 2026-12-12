@@ -60,7 +60,7 @@ export class PuestoEdit implements OnInit {
     nombre: this.nombre,
   });
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
     if (this.idPuesto) {
       this.puestoConsultaDTO = await firstValueFrom(this.puestoService.findById(this.idPuesto));
       
@@ -83,7 +83,7 @@ export class PuestoEdit implements OnInit {
   }
 
 
-  async guardar(): Promise<void> {
+  async guardar() {
     // Validación de los campos
     this.isValidForm = false;
     if (this.puestoForm.invalid) {
@@ -110,7 +110,7 @@ export class PuestoEdit implements OnInit {
     }
   }
 
-  async borrarPuesto(): Promise<void> {
+  async borrarPuesto() {
     // El resultado del mensaje de aviso determina la acción a realizar
     this.abrirDialogoAviso("¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.");
   }

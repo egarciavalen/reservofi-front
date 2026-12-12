@@ -134,7 +134,7 @@ export class Register {
     contrasenia: this.contrasenia,
   });
 
-  async register(): Promise<void> {
+  async register() {
     this.isValidForm = false;
 
     // Si el formulario es inválido, no continúa el proceso

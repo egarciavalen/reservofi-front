@@ -20,7 +20,7 @@ export class Header implements OnInit {
   autenticado: WritableSignal<boolean> = signal(false);;
   administrador: WritableSignal<boolean> = signal(false);;
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.isAdmin = loginResponse.response.isAdmin;

@@ -41,7 +41,7 @@ export class SalaList implements OnInit {
     this.searchValue.valueChanges.subscribe(value => this.filter(value))
   }
 
-  private async cargarSalas(): Promise<void> {
+  private async cargarSalas() {
     try {
       this.salaConsultaDTOList.set(await firstValueFrom(this.salaService.findAll()));
       this.actualizarRutasSalas();

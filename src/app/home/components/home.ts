@@ -24,7 +24,7 @@ export class Home implements OnInit {
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.isAdmin = loginResponse.response.isAdmin;

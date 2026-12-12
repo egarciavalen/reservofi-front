@@ -48,7 +48,7 @@ export class ReservaList {
   readonly searchPuestoValue = new FormControl("");
   readonly searchCorreoCorporativoValue = new FormControl("");
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
@@ -71,7 +71,7 @@ export class ReservaList {
 
   }
 
-  private async cargarReservas(): Promise<void> {
+  private async cargarReservas() {
 
     // Si NO es un administrador, recupera la lista entera de reservas
     if (!this.administrador()) {

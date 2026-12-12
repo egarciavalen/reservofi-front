@@ -72,7 +72,7 @@ export class SalaForm implements OnInit {
     imagen: this.imagen,
   });
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
     // Si es una actualización, se rellenan los campos correspondientes
     if (this.idSala) {
       const salaCreada = await firstValueFrom(this.salaService.findById(this.idSala));
@@ -93,7 +93,7 @@ export class SalaForm implements OnInit {
   }
 
 
-  async guardar(): Promise<void> {
+  async guardar() {
     // Validación de los campos
     this.isValidForm = false;
     if (this.salaForm.invalid) {
@@ -127,7 +127,7 @@ export class SalaForm implements OnInit {
     }
   }
 
-  async borrarSala(): Promise<void> {
+  async borrarSala() {
     // El resultado del mensaje de aviso determina la acción a realizar
     this.abrirDialogoAviso("¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.");
   }

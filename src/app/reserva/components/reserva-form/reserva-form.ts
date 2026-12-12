@@ -93,7 +93,7 @@ export class ReservaForm implements OnInit {
     correoCorporativo: this.correoCorporativo
   });
 
-  async ngOnInit(): Promise<void> {
+  async ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
@@ -116,7 +116,7 @@ export class ReservaForm implements OnInit {
     this.reservaDTO.idPuesto = this.data;
   }
 
-  async guardar(): Promise<void> {
+  async guardar() {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
     if (this.reservaForm.invalid) {
