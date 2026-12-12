@@ -50,7 +50,7 @@ export class Login {
     contrasenia: this.contrasenia,
   });
 
-  async login() {
+  login() {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
     if (this.loginForm.invalid) {

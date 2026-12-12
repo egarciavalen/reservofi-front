@@ -8,16 +8,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
 import { InputEmail } from '../../../shared/components/form-controls/input-email/input-email';
 import { InputPassword } from '../../../shared/components/form-controls/input-password/input-password';
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { RegistroRequestDTO } from '../../models/registro-request';
 import { AuthService } from '../../services/auth-service';
-import { MatDialog } from '@angular/material/dialog';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 type RegisterFormModel = {
   nombre: FormControl<string>;
@@ -46,11 +43,7 @@ export class Register {
   // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
-
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
-
+  private readonly sharedDialogs = inject(SharedDialogs);
 
   // Datos iniciales
   registerValue: RegistroRequestDTO = new RegistroRequestDTO(
@@ -134,7 +127,7 @@ export class Register {
     contrasenia: this.contrasenia,
   });
 
-  async register() {
+  register() {
     this.isValidForm = false;
 
     // Si el formulario es inválido, no continúa el proceso
@@ -156,29 +149,16 @@ export class Register {
       formValue.contrasenia,
       false,
     );
-
-    try {
-      await firstValueFrom(this.authService.register(this.registerValue));
-      this.abrirDialogoMensaje("¡Usuario creado correctamente!", true);
-
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error, false);
-      }
-    }
+   
+    // OBSERVABLE
+    this.authService.register(this.registerValue).subscribe({
+      next: () => {
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Usuario creado correctamente!", "login");
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
 
-  // *** GESTIÓN DE DIÁLOGOS ***
-
-  abrirDialogoMensaje(message: string, redirection: boolean): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe((result) => {
-      if (redirection) {
-        this.router.navigateByUrl('login');
-      }
-    });
-  }
 }
