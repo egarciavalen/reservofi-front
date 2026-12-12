@@ -1,20 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
-import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
+import { MatButtonModule } from '@angular/material/button';
 import { PuestoService } from '../../services/puesto-service';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
+import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 type PuestoFormModel = {
   nombre: FormControl<string>;
@@ -22,29 +18,36 @@ type PuestoFormModel = {
 
 @Component({
   selector: 'app-puesto-form',
-  imports: [MatButtonModule, ReactiveFormsModule, CommonModule, MatDialogModule, InputText],
+  imports: [ReactiveFormsModule, CommonModule, InputText, MatButtonModule],
   templateUrl: './puesto-form.html',
   styleUrl: './puesto-form.scss',
 })
 export class PuestoForm implements OnInit {
+
+ // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly puestoService = inject(PuestoService);
-
-  // Referente a los diálogos
-  readonly data = inject<PuestoGuardadoDTO>(MAT_DIALOG_DATA);
-  readonly dialogRef = inject(MatDialogRef<PuestoForm>);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly sharedDialogs = inject(SharedDialogs);
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
 
-  private puestoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0, 0, 0, 0);
+  public nombreSala: string = "";
+  private puestoConsultaDTO!: PuestoConsultaDTO;
+  private readonly puestoGuardadoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0 ,0 ,0 ,0);
+  
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
   readonly nombreMin = 2;
   readonly nombreMax = 5;
 
-  nombre = new FormControl(this.puestoDTO.nombre, {
+  // Identificador del puesto que editar
+  idPuesto = this.activatedRoute.snapshot.paramMap.get('id');
+
+  nombre = new FormControl(this.puestoGuardadoDTO.nombre, {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -57,54 +60,84 @@ export class PuestoForm implements OnInit {
     nombre: this.nombre,
   });
 
-  ngOnInit(): void {
-    this.puestoDTO = this.data;
+  ngOnInit() {
+    if (this.idPuesto) {
+
+      this.puestoService.findById(this.idPuesto).subscribe({
+        next: (puesto) => {
+          this.puestoConsultaDTO = puesto;
+            
+          // Valor de la sala a mostrar
+          this.nombreSala = this.puestoConsultaDTO.nombreSala;
+
+          // Guardar los valores en el DTO que se manda al backend
+          this.puestoGuardadoDTO.id = this.puestoConsultaDTO.id;
+          this.puestoGuardadoDTO.idSala = this.puestoConsultaDTO.idSala;
+          this.puestoGuardadoDTO.nombre = this.puestoConsultaDTO.nombre;
+          this.puestoGuardadoDTO.coordenadaX = this.puestoConsultaDTO.coordenadaX;
+          this.puestoGuardadoDTO.coordenadaY = this.puestoConsultaDTO.coordenadaY;
+          this.puestoGuardadoDTO.ancho = this.puestoConsultaDTO.ancho;
+          this.puestoGuardadoDTO.alto = this.puestoConsultaDTO.alto;
+        },
+        error: (error: HttpErrorResponse) => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        }}
+      );      
+    }
   }
 
-  async guardar() {
-    // Si el formulario NO es válido, finaliza el proceso
+
+  guardar() {
+    // Validación de los campos
     this.isValidForm = false;
+
     if (this.puestoForm.invalid) {
       return;
     }
     this.isValidForm = true;
 
+    // Asignación de los valores recibidos
     const { nombre } = this.puestoForm.getRawValue();
-    this.puestoDTO.nombre = nombre;
 
-    try {
-      await firstValueFrom(this.puestoService.create(this.puestoDTO));
-      this.abrirDialogoMensaje("¡Puesto creado correctamente!");
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }    
+    this.puestoGuardadoDTO.nombre = nombre;
+
+    if (this.idPuesto) {
+      // OBSERVABLE
+      this.puestoService.update(this.idPuesto, this.puestoGuardadoDTO).subscribe({
+        next: () => {
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Puesto actualizado correctamente!", "puesto/list");
+        },
+        error: (error: HttpErrorResponse) => {
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        }}
+      );
     }
+  }
 
-    this.cerrarDialogo();
+  borrarPuesto() {
+    // El resultado del mensaje de aviso determina la acción a realizar
+    this.abrirDialogoAviso("¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.");
   }
 
 
   // *** GESTIÓN DE DIÁLOGOS ***
 
-  cerrarDialogo(): void {
-    // Si se registra que se guarda el nombre, entonces se entiende que se crea el puesto correctamente
-    if (this.puestoDTO.nombre.length > 0) {
-      this.dialogRef.close(true);
-    } else {
-      // En caso contrario, indicamos false y NO se guardaría el puesto
-      this.dialogRef.close(false);
-    }
-  }
-
-  abrirDialogoMensaje(message: string): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
+  abrirDialogoAviso(message: string) {
+    const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
     });
   
-    dialogRef.afterClosed().subscribe((result) => {
-      this.cerrarDialogo();
-    });
-  }
-
+  dialogRef.afterClosed().subscribe((result) => {
+    // En el caso que se tenga un resultado con éxito y se haya seleccionado un ID
+    if (result && this.idPuesto) {
+      // OBSERVABLE
+      this.puestoService.delete(this.idPuesto).subscribe({
+        next: () => {
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado correctamente!", "/puesto/list");
+        },
+        error: (error: HttpErrorResponse) => {
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }});
+    }
+  })}
 }

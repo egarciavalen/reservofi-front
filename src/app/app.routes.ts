@@ -2,18 +2,18 @@ import { Routes } from '@angular/router';
 import { Login } from './auth/components/login/login';
 import { Register } from './auth/components/register/register';
 import { Home } from './home/components/home';
-import { authGuard } from './shared/guards/auth-guard';
-import { SalaForm } from './sala/components/sala-form/sala-form';
-import { SalaList } from './sala/components/sala-list/sala-list';
 import { MapaVisor } from './mapa/components/mapa-visor/mapa-visor';
+import { PuestoFormDialog } from './puesto/components/puesto-form-dialog/puesto-form-dialog';
 import { PuestoForm } from './puesto/components/puesto-form/puesto-form';
+import { PuestoList } from './puesto/components/puesto-list/puesto-list';
 import { ReservaForm } from './reserva/components/reserva-form/reserva-form';
 import { ReservaList } from './reserva/components/reserva-list/reserva-list';
-import { Profile } from './usuario/components/profile/profile';
-import { PuestoList } from './puesto/components/puesto-list/puesto-list';
-import { UsuarioList } from './usuario/components/usuario-list/usuario-list';
+import { SalaForm } from './sala/components/sala-form/sala-form';
+import { SalaList } from './sala/components/sala-list/sala-list';
 import { adminGuard } from './shared/guards/admin-guard';
-import { PuestoEdit } from './puesto/components/puesto-edit/puesto-edit';
+import { authGuard } from './shared/guards/auth-guard';
+import { Profile } from './usuario/components/profile/profile';
+import { UsuarioList } from './usuario/components/usuario-list/usuario-list';
 
 export const routes: Routes = [
   {
@@ -54,12 +54,12 @@ export const routes: Routes = [
   },
   {
     path: 'puesto/form',
-    component: PuestoForm,
+    component: PuestoFormDialog,
     canActivate: [adminGuard],
   },
   {
     path: 'puesto/form/:id',
-    component: PuestoEdit,
+    component: PuestoForm,
     canActivate: [adminGuard],
   },
   {
@@ -86,7 +86,7 @@ export const routes: Routes = [
     path: 'usuario/profile',
     component: Profile,
     canActivate: [authGuard],
-  },  
+  },
   {
     path: 'usuario/list',
     component: UsuarioList,

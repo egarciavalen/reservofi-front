@@ -1,21 +1,19 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
-import { PuestoForm } from '../../../puesto/components/puesto-form/puesto-form';
+import { Store } from '@ngrx/store';
+import { environment } from '../../../../environments/environment';
+import { PuestoFormDialog } from '../../../puesto/components/puesto-form-dialog/puesto-form-dialog';
+import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
 import { PuestoGuardadoDTO } from '../../../puesto/models/puesto-guardado.dto';
 import { PuestoService } from '../../../puesto/services/puesto-service';
 import { ReservaForm } from '../../../reserva/components/reserva-form/reserva-form';
 import { SalaConsultaDTO } from '../../../sala/models/sala-consulta.dto';
 import { SalaService } from '../../../sala/services/sala-service';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 import { MapaPuntoDTO } from '../../models/mapa-punto';
 import { MapaDTO } from '../../models/mapa.dto';
-import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
-import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../../../../environments/environment';
-import { Store } from '@ngrx/store';
-import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 @Component({
   selector: 'app-mapa-visor',
@@ -24,13 +22,11 @@ import { SharedDialogs } from '../../../shared/service/shared-dialogs';
   styleUrl: './mapa-visor.scss',
 })
 export class MapaVisor implements OnInit {
-
   // Inyección de servicios
   private readonly salaService = inject(SalaService);
   private readonly puestoService = inject(PuestoService);
   private readonly store = inject(Store);
   private readonly sharedDialogs = inject(SharedDialogs);
-
 
   private isAdmin: boolean = false;
 
@@ -57,9 +53,7 @@ export class MapaVisor implements OnInit {
   // Para determinar si el usuario es administrador y en función de eso limitar su acceso
   administrador: WritableSignal<boolean> = signal(false);
 
-
   ngOnInit(): void {
-
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.isAdmin = loginResponse.response.isAdmin;
     });
@@ -75,7 +69,7 @@ export class MapaVisor implements OnInit {
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
-      }    
+      }
     }
   }
 
@@ -86,9 +80,9 @@ export class MapaVisor implements OnInit {
         this.salaDTOList.set(salas);
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
-      }}
-    );
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      },
+    });
   }
 
   private cargarPuestos() {
@@ -100,16 +94,17 @@ export class MapaVisor implements OnInit {
         this.actualizarPuestosSala();
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
-      }}
-    );
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      },
+    });
   }
-
 
   establecerSala(idSala: string): void {
     const salaDTO = this.salaDTOList().find((s) => s.id === idSala) ?? null;
     if (salaDTO === null) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Hubo un error interno al seleccionar la sala");
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
+        'Hubo un error interno al seleccionar la sala',
+      );
     } else {
       this.mapaDTO.idSala = salaDTO.id;
       this.mapaDTO.rutaImagenSala = environment.url + salaDTO.rutaImagen;
@@ -125,26 +120,24 @@ export class MapaVisor implements OnInit {
     );
   }
 
-  
   alternarModoEdicion(): void {
     let message;
 
     if (this.modoEdicion) {
-      message = "¡El modo edición está desactivado!"
+      message = '¡El modo edición está desactivado!';
     } else {
-      message = "¡El modo edición está activado!"
+      message = '¡El modo edición está activado!';
     }
-    this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡El modo edición está desactivado!");
+    this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡El modo edición está desactivado!');
     this.modoEdicion = !this.modoEdicion;
   }
 
   asignarPuestoClass(puestoDTO: PuestoConsultaDTO) {
-
-    let puestoClass: string = "puesto";
+    let puestoClass: string = 'puesto';
 
     for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
       if (reservaDTO.reservaActiva) {
-        puestoClass += " reservaActiva";
+        puestoClass += ' reservaActiva';
       }
     }
     return puestoClass;
@@ -222,10 +215,9 @@ export class MapaVisor implements OnInit {
   // *** GESTIÓN DE FORMULARIOS ***
 
   private abrirFormularioPuesto(): void {
-
     // Se muestra como un diálogo independiente
 
-    const dialogRef = this.dialog.open(PuestoForm, {
+    const dialogRef = this.dialog.open(PuestoFormDialog, {
       data: this.puestoActualDTO(),
     });
 
@@ -241,15 +233,14 @@ export class MapaVisor implements OnInit {
   }
 
   abrirFormularioReserva(idPuesto: string): void {
-
     // Se muestra como un diálogo independiente
 
     // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
     if (this.modoEdicion) {
-
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Es necesario desactivar el modo edición antes de hacer una reserva");
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
+        'Es necesario desactivar el modo edición antes de hacer una reserva',
+      );
     } else {
-
       const dialogRef = this.dialog.open(ReservaForm, {
         data: idPuesto,
       });
@@ -259,5 +250,4 @@ export class MapaVisor implements OnInit {
       });
     }
   }
-
 }

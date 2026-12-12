@@ -1,10 +1,12 @@
 <div class="container">
+  <h1>Edición de puestos</h1>
 
-  <mat-dialog-content>
-
-    <h1 mat-dialog-title>Gestión de puestos</h1>
-    
+  @if (idPuesto) {
     <form [formGroup]="puestoForm" (ngSubmit)="guardar()">
+
+      <p>
+        Sala asociada: {{nombreSala}}
+      </p>
 
       <!-- Nombre -->
       <section>
@@ -16,11 +18,14 @@
         </app-input-text>
       </section>
 
-      <div class="btn-form">
-        <button matButton type="submit">Guardar</button>
-        <button matButton class="cancelar" type="button" (click)="cerrarDialogo()">Cancelar</button>
+      <div class="btn-container">
+        <button class="btn-save" matButton type="submit">Guardar puesto</button>
+        <button class="btn-delete" aria-label="Borrar sala" matButton type="button" (click)="borrarPuesto()">Borrar puesto</button>
       </div>
     </form>
 
-  </mat-dialog-content>
-</div>
+  } @else {
+    <p>Ha ocurrido un error interno; es necesario indicar el identificador del puesto que editar.</p>
+  }
+
+  </div>

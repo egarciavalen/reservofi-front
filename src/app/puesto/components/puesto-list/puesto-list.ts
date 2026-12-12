@@ -2,7 +2,6 @@ import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PuestoService } from '../../services/puesto-service';
 import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
-import { firstValueFrom } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -11,8 +10,8 @@ import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/c
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { environment } from '../../../../environments/environment';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 @Component({
   selector: 'app-puesto-list',
@@ -21,9 +20,11 @@ import { environment } from '../../../../environments/environment';
   styleUrl: './puesto-list.scss',
 })
 export class PuestoList {
+
  // Inyección de servicios
   private readonly router = inject(Router);
   private readonly puestoService = inject(PuestoService);
+  private readonly sharedDialogs = inject(SharedDialogs);
   
   // Lista de puestos a cargar
   puestoConsultaDTOList: WritableSignal<PuestoConsultaDTO[]> = signal([]);
@@ -46,18 +47,19 @@ export class PuestoList {
     this.searchPuestoValue.valueChanges.subscribe(value => this.filter())
   }
 
-  private async cargarPuestos() {
-    try {
-      this.puestoConsultaDTOList.set(
-      await firstValueFrom(this.puestoService.findAll()));
-      this.actualizarRutasSalas();
-      // Cargar en la vista
-      this.puestoVistaDTOList.set(this.puestoConsultaDTOList());
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error);
-      }  
-    }
+  private cargarPuestos() {
+
+    // OBSERVABLE
+    this.puestoService.findAll().subscribe({
+      next: (puestos) => {
+        this.puestoConsultaDTOList.set(puestos);
+        this.actualizarRutasSalas();
+        // Cargar en la vista
+        this.puestoVistaDTOList.set(this.puestoConsultaDTOList());      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
 
   private actualizarRutasSalas(): void {
@@ -86,29 +88,27 @@ export class PuestoList {
 
   // *** GESTIÓN DE DIÁLOGOS ***
 
-  abrirDialogoMensaje(message: string): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe(async (result) => {
-        // No aplican cambios
-    });
-  }
 
-  async abrirDialogoAviso(message: string, idPuesto: string) {
+  abrirDialogoAviso(message: string, idPuesto: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
     });
   
 
-  dialogRef.afterClosed().subscribe(async (result) => {
+  dialogRef.afterClosed().subscribe((result) => {
       // En el caso que se tenga un resultado con éxito
       if (result) {
-        await firstValueFrom(this.puestoService.delete(idPuesto));
-        this.router.navigateByUrl('/puesto/list');  
-         // Se recarga la lista de reservas
-        this.cargarPuestos();
+        // OBSERVABLE
+        this.puestoService.delete(idPuesto).subscribe({
+          next: () => {
+            this.router.navigateByUrl('/puesto/list');  
+             // Se recarga la lista de reservas
+            this.cargarPuestos();
+          },
+          error: (error: HttpErrorResponse) => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+          }}
+        );
       }  
     });
   }

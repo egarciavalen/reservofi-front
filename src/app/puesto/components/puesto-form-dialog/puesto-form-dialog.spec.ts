@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PuestoEdit } from './puesto-edit';
+import { PuestoFormDialog } from './puesto-form-dialog';
 
-describe('PuestoEdit', () => {
-  let component: PuestoEdit;
-  let fixture: ComponentFixture<PuestoEdit>;
+describe('PuestoFormDialog', () => {
+  let component: PuestoFormDialog;
+  let fixture: ComponentFixture<PuestoFormDialog>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PuestoEdit],
+      imports: [PuestoFormDialog],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PuestoEdit);
+    fixture = TestBed.createComponent(PuestoFormDialog);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
