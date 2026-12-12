@@ -52,7 +52,7 @@ export class SalaForm implements OnInit {
   // Para determinar si se edita o crea una sala nueva
   idSala = this.activatedRoute.snapshot.paramMap.get('id');
 
-  nombre = new FormControl(this.salaGuardadoDTO.nombre, {
+  nombre = new FormControl("", {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -79,7 +79,6 @@ export class SalaForm implements OnInit {
     // OBSERVABLE
     this.salaService.findById(this.idSala).subscribe({
       next: (sala) => {
-        this.salaForm.controls.nombre.setValue(sala.nombre);
         this.salaForm.controls.nombre.setValue(sala.nombre);
         this.nombreImagen = sala.nombreImagen;
         this.rutaMostrarImagen = environment.url + sala.rutaImagen;   
