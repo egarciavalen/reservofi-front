@@ -3,7 +3,6 @@ import { ReservaService } from '../../../../reserva/services/reserva-service';
 import { PuestoService } from '../../../../puesto/services/puesto-service';
 import { SalaService } from '../../../../sala/services/sala-service';
 import { ChartData, ChartOptions, ChartType } from 'chart.js';
-import { firstValueFrom } from 'rxjs';
 import { BaseChartDirective } from 'ng2-charts';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SharedDialogs } from '../../../service/shared-dialogs';
