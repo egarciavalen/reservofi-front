@@ -196,7 +196,7 @@ export class Profile implements OnInit {
     // OBSERVABLE
     this.userService.update(this.usuarioId!, this.profileValue).subscribe({
       next: () => {
-       this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Perfil actualizado correctamente!", "mapa");
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Perfil actualizado!", "mapa");
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

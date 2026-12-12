@@ -58,9 +58,9 @@ export class UsuarioList implements OnInit {
     } else {
       let message = "";
       if (usuario.activo) {
-        message = "¡Usuario desactivado correctamente!";
+        message = "¡Usuario desactivado!";
       } else {
-        message = "¡Usuario activado correctamente!";
+        message = "¡Usuario activado!";
       }
 
       // OBSERVABLE

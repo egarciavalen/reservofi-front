@@ -152,7 +152,7 @@ export class ReservaList {
         // OBSERVABLE
         this.reservaService.delete(idReserva).subscribe({
           next: () => {
-            this.router.navigateByUrl('/reserva/list');  
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Reserva eliminada!");
             // Se recarga la lista de reservas
             this.cargarReservas();
           },

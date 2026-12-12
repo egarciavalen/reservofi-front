@@ -107,7 +107,7 @@ export class PuestoForm implements OnInit {
       // OBSERVABLE
       this.puestoService.update(this.idPuesto, this.puestoGuardadoDTO).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Puesto actualizado correctamente!", "puesto/list");
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Puesto actualizado!", "puesto/list");
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -135,7 +135,7 @@ export class PuestoForm implements OnInit {
         // OBSERVABLE
         this.puestoService.delete(this.idPuesto).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado correctamente!", "/puesto/list");
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado!", "/puesto/list");
           },
           error: (error: HttpErrorResponse) => {
             this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

@@ -74,7 +74,7 @@ export class PuestoFormDialog implements OnInit {
     // OBSERVABLE
     this.puestoService.create(this.puestoDTO).subscribe({
       next: () => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Puesto creado correctamente!");
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Puesto creado!");
         this.cerrarDialogo();
       },
       error: (error: HttpErrorResponse) => {
@@ -85,7 +85,7 @@ export class PuestoFormDialog implements OnInit {
   }
 
   cerrarDialogo(): void {
-    // Si se registra que se guarda el nombre, entonces se entiende que se crea el puesto correctamente
+    // Si se registra que se guarda el nombre, entonces se entiende que se crea el puesto
     if (this.puestoDTO.nombre.length > 0) {
       this.dialogRef.close(true);
     } else {
