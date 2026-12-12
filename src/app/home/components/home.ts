@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { DataGraph } from '../../shared/components/grahps/data-graph/data-graph';
-import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
 
 @Component({
@@ -16,10 +15,7 @@ export class Home implements OnInit {
  
   administrador: WritableSignal<boolean> = signal(false);
 
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
-
-  async ngOnInit() {
+  ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.isAdmin = loginResponse.response.isAdmin;

@@ -7,7 +7,9 @@ import { PuestoService } from '../../services/puesto-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
+import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
 import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
@@ -139,5 +141,6 @@ export class PuestoForm implements OnInit {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
       }});
     }
-  })}
+  })
+}
 }

@@ -2,14 +2,11 @@ import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, catchError, switchMap, finalize } from 'rxjs/operators';
 import * as Action from '../actions';
-import { firstValueFrom, of } from 'rxjs';
+import { of } from 'rxjs';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 import { LoginRequestDTO } from '../../models/login-request.dto';
-import { MatDialog } from '@angular/material/dialog';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
-import { Header } from '../../../shared/components/header/header';
-import { UsuarioService } from '../../../usuario/services/usuario-service';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 // Los effects escuchan acciones disparadas por el store y se comunican con peticiones http 
 
@@ -21,8 +18,7 @@ export class LoginEffects {
   private authsService = inject(AuthService);
   private router = inject(Router);
   // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
-  private readonly usuarioService = inject(UsuarioService);
+  private readonly sharedDialogs = inject(SharedDialogs);
 
   constructor() {}
 
@@ -75,31 +71,15 @@ export class LoginEffects {
           }),
 
           // Al finalizar las operaciones la petición se gestiona la respuesta obtenida
-          finalize(async () => {
+          finalize(() => {
             if (isLoginOK) {
-              this.abrirDialogoMensaje("¡Inicio de sesión correcto!", isLoginOK, idUsuarioResponse);
-              this.router.navigateByUrl('mapa');
+              this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Inicio de sesión correcto!", "mapa");
             } else {
-              this.abrirDialogoMensaje(errorResponse, isLoginOK, idUsuarioResponse);
+              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(errorResponse);
             }
           }),
         )
       }),
     ),
   );
-
-  // *** GESTIÓN DE DIÁLOGOS ***
-
-  abrirDialogoMensaje(message: string, redirection: boolean, idUsuario: string | null): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe(async (result) => {
-      if (redirection) {
-        // Redirección
-        this.router.navigateByUrl('mapa');
-      }
-    });
-  }
 }

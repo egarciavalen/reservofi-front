@@ -9,16 +9,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
 import { InputPassword } from '../../../shared/components/form-controls/input-password/input-password';
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { UsuarioConsultaDTO } from '../../models/usuario-consulta.dto';
 import { UsuarioGuardadoDTO } from '../../models/usuario-guardado.dto';
 import { UsuarioService } from '../../services/usuario-service';
-import { MatDialog } from '@angular/material/dialog';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { Store } from '@ngrx/store';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 
 type ProfileFormModel = {
   nombre: FormControl<string>;
@@ -41,12 +38,11 @@ export class Profile implements OnInit {
   // Inyección de dependencias
   private readonly formBuilder = inject(FormBuilder);
   private readonly userService = inject(UsuarioService);
-  private readonly router = inject(Router);
   private readonly store = inject(Store);
-  private idUsuario: string | null = null;
+  private readonly sharedDialogs = inject(SharedDialogs);
 
-  // Inyección de los diálogos para mostrar mensajes al usuario
-  readonly dialog = inject(MatDialog);
+
+  private idUsuario: string | null = null;
 
   // Datos iniciales
   profileValue: UsuarioGuardadoDTO = new UsuarioGuardadoDTO('', '', '', '', '', '', '', false, []);
@@ -166,12 +162,12 @@ export class Profile implements OnInit {
         this.profileValue.roles = usuarioData.roles;
       },
       error: (error: HttpErrorResponse) => {
-        this.abrirDialogoMensaje(error.error, false);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
       }
     });
   }
 
-  async save() {
+  save() {
     this.isValidForm = false;
 
     // Si el formulario es inválido, no continúa el proceso
@@ -197,30 +193,14 @@ export class Profile implements OnInit {
       this.profileValue.roles
     );
 
-    try {
-      await firstValueFrom(
-        this.userService.update(this.usuarioId!, this.profileValue),
-      );
-
-      this.abrirDialogoMensaje("Perfil actualizado correctamente!", true);
-    } catch (error: any) {
-      if (error instanceof HttpErrorResponse) {
-        this.abrirDialogoMensaje(error.error, false);
-      }     
-    }
-  }
-
-  // *** GESTIÓN DE DIÁLOGOS ***
-  
-  abrirDialogoMensaje(message: string, redireccion: boolean): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe((result) => {
-      if (redireccion) {
-        this.router.navigateByUrl('mapa');
-      }
-    });
+    // OBSERVABLE
+    this.userService.update(this.usuarioId!, this.profileValue).subscribe({
+      next: () => {
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Perfil actualizado correctamente!", "mapa");
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
 }

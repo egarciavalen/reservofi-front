@@ -65,7 +65,7 @@ export class PuestoFormDialog implements OnInit {
     this.puestoDTO = this.data;
   }
 
-  async guardar() {
+  guardar() {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
     if (this.puestoForm.invalid) {

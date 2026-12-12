@@ -2,14 +2,13 @@ import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core
 import {MatTableModule} from '@angular/material/table';
 import { UsuarioConsultaDTO } from '../../models/usuario-consulta.dto';
 import { UsuarioService } from '../../services/usuario-service';
-import { firstValueFrom } from 'rxjs';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MessageDialog } from '../../../shared/components/dialogs/message-dialog/message-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
+import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 @Component({
   selector: 'app-usuario-list',
   imports: [MatTableModule, MatCheckboxModule, MatIconModule, MatButtonModule],
@@ -20,6 +19,8 @@ export class UsuarioList implements OnInit {
 
   private readonly usuarioService = inject(UsuarioService);
   private readonly store = inject(Store);
+  private readonly sharedDialogs = inject(SharedDialogs);
+
   private idUsuario: string | null = null;
 
   // Inyección de los diálogos para mostrar mensajes al usuario
@@ -32,26 +33,32 @@ export class UsuarioList implements OnInit {
   administrador: WritableSignal<boolean> = signal(false);
 
 
-  async ngOnInit() {
+  ngOnInit() {
 
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.idUsuario = loginResponse.response.idUsuario;
     });
-
     this.cargarListaUsuarios();
   }
 
-  private async cargarListaUsuarios() {
-    const usuarios = await firstValueFrom(this.usuarioService.findAll());
-    this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
+  private cargarListaUsuarios() {
+
+    // OBSERVABLE
+    this.usuarioService.findAll().subscribe({
+      next: (usuarios) => {
+        this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
   }
 
-  async toggleActivo(usuario: UsuarioConsultaDTO) {
+  toggleActivo(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.abrirDialogoMensaje("El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");   
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
     } else {
-    
       let message = "";
       if (usuario.activo) {
         message = "¡Usuario desactivado correctamente!";
@@ -59,21 +66,23 @@ export class UsuarioList implements OnInit {
         message = "¡Usuario activado correctamente!";
       }
 
-      try {
-        await firstValueFrom(this.usuarioService.toggleActivo(usuario.id));
-        this.abrirDialogoMensaje(message);   
-      } catch (error) {
-        if (error instanceof HttpErrorResponse) {
-          this.abrirDialogoMensaje(error.error);
-        } 
-      }
+      // OBSERVABLE
+      this.usuarioService.toggleActivo(usuario.id).subscribe({
+        next: () => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
+          this.cargarListaUsuarios();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        }}
+      ); 
     }
   }
 
-  async toggleAdmin(usuario: UsuarioConsultaDTO) {
+  toggleAdmin(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.abrirDialogoMensaje("El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");   
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
     } else {
       let message = "";
       if (!this.isAdmin(usuario)) {
@@ -82,14 +91,16 @@ export class UsuarioList implements OnInit {
         message = "¡Usuario rebajado a empleado!";
       }
 
-      try {
-        await firstValueFrom(this.usuarioService.toggleAdmin(usuario.id));
-        this.abrirDialogoMensaje(message);   
-      } catch (error) {
-        if (error instanceof HttpErrorResponse) {
-          this.abrirDialogoMensaje(error.error);
-        } 
-      }
+      // OBSERVABLE
+      this.usuarioService.toggleAdmin(usuario.id).subscribe({
+        next: () => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
+          this.cargarListaUsuarios();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        }}
+      ); 
     }
   }
 
@@ -97,23 +108,10 @@ export class UsuarioList implements OnInit {
     if (usuario.roles != null) {
       for (const rol of usuario.roles) {
         if (rol.nombre === "Administrador") {
-
           return true;
         }
       }
     }
     return false;
-  }
-
-  // *** GESTIÓN DE DIÁLOGOS ***
-
-  abrirDialogoMensaje(message: string): void {
-    const dialogRef = this.dialog.open(MessageDialog, {
-      data: message,
-    });
-  
-    dialogRef.afterClosed().subscribe((result) => {
-      this.cargarListaUsuarios();
-    });
   }
 }
