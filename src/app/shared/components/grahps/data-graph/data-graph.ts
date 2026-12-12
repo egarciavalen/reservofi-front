@@ -5,6 +5,8 @@ import { SalaService } from '../../../../sala/services/sala-service';
 import { ChartData, ChartOptions, ChartType } from 'chart.js';
 import { firstValueFrom } from 'rxjs';
 import { BaseChartDirective } from 'ng2-charts';
+import { HttpErrorResponse } from '@angular/common/http';
+import { SharedDialogs } from '../../../service/shared-dialogs';
 
 @Component({
   selector: 'app-data-graph',
@@ -18,6 +20,7 @@ export class DataGraph {
   private readonly salaService = inject(SalaService);
   private readonly puestoService = inject(PuestoService);
   private readonly reservaService = inject(ReservaService);
+  private readonly sharedDialogs = inject(SharedDialogs);
 
   // Propiedades del gráfico
   type!: ChartType;
@@ -32,26 +35,39 @@ export class DataGraph {
   // Para indicarle a defer si la información ha sido procesada
   graficoActualizado:WritableSignal<boolean> = signal(false);
 
-  async ngOnInit() {
+  ngOnInit() {
 
-    // Salas
-    const salaList = await firstValueFrom(this.salaService.findAll());
-    if (salaList != null) {
-      this.numeroSalas = salaList.length;
-    }
-    
-    // Puestos
-    const puestoList = await firstValueFrom(this.puestoService.findAll());
-    if (puestoList != null) {
-      this.numeroPuestos = puestoList.length;
-    }
-    
-    // Reservas
-    const reservaList = await firstValueFrom(this.reservaService.findAllReservaVigente());
-    if (reservaList != null) {
-      this.numeroReservas = reservaList.length;
-    }
-    
+
+    // OBSERVABLE
+    this.salaService.findAll().subscribe({
+      next: (salas) => {
+        this.numeroSalas = salas.length;      
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
+
+    // OBSERVABLE
+    this.puestoService.findAll().subscribe({
+      next: (puestos) => {
+        this.numeroPuestos = puestos.length;      
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
+
+    // OBSERVABLE
+    this.reservaService.findAllReservaVigente().subscribe({
+      next: (reservas) => {
+        this.numeroReservas = reservas.length;      
+      },
+      error: (error: HttpErrorResponse) => {
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+      }}
+    );
+
     // Con todos los datos, se carga el gráfico
     this.setChartProperties();
     // Se muestra el gráfico
