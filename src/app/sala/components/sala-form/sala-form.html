@@ -1,4 +1,4 @@
-<div class="container">
+<div class='container'>
   <h1>Edición de salas</h1>
 
   @if (!idSala) {
@@ -7,15 +7,15 @@
 
   @if(salaForm) {
 
-    <form [formGroup]="salaForm" (ngSubmit)="guardar()">
+    <form [formGroup]='salaForm' (ngSubmit)='guardar()'>
 
       <!-- Nombre -->
       <section>
         <app-input-text
-          label="Nombre"
-          [control]="nombre"
-          type="text"
-          errorMessage="Nombre no es válido">
+          label='Nombre'
+          [control]='nombre'
+          type='text'
+          errorMessage='Nombre no es válido'>
         </app-input-text>
       </section>
 
@@ -25,13 +25,13 @@
         <div>  
           <!-- Input para subir la imagen, se oculta porque es difícil de marcar con estilo -->
           <!-- Se incluye un evento para poder mostrar el nombre del fichero al usuario y guardar el fichero -->
-          <input type="file" class="ocultar" (change)="mostrarNombreFichero($event)" #ficheroSubida>
+          <input type='file' class='ocultar' (change)='mostrarNombreFichero($event)' #ficheroSubida>
 
           <!-- Bloque para marcar la subida de imagen; sustituye al input de arriba permitiendo una mejor personalización-->
-          <!-- OJO: el button tiene que ser type="button" porque si no provocará que se envíe el formulario -->
-          <div class="image-container">
-            {{nombreImagen || "No se ha subido una imagen todavía."}}
-              <button matButton type="button" class="btn-image" (click)="ficheroSubida.click()"><mat-icon>image</mat-icon></button>
+          <!-- OJO: el button tiene que ser type='button' porque si no provocará que se envíe el formulario -->
+          <div class='image-container'>
+            {{nombreImagen || 'No se ha subido una imagen todavía.'}}
+              <button matButton type='button' class='btn-image' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
           </div>
 
           @if(imagen.errors) {
@@ -47,14 +47,14 @@
       }
 
       @if (idSala) {
-        <img src= {{rutaMostrarImagen}} alt="Sala guardada">
+        <img src= {{rutaMostrarImagen}} alt='Sala guardada'>
       }
 
-      <div class="btn-container">
-        <button class="btn-save" matButton type="submit">Guardar sala</button>
+      <div class='btn-container'>
+        <button class='btn-save' matButton type='submit'>Guardar sala</button>
           <!-- Para borrar la sala -->
         @if (idSala) {  
-          <button class="btn-delete" aria-label="Borrar sala" matButton type="button" (click)="borrarSala()">Borrar sala</button>
+          <button class='btn-delete' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
         }
       </div>
 

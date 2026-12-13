@@ -53,14 +53,14 @@ export class UsuarioList implements OnInit {
   toggleActivo(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.');
       this.cargarListaUsuarios();
     } else {
-      let message = "";
+      let message = '';
       if (usuario.activo) {
-        message = "¡Usuario desactivado!";
+        message = '¡Usuario desactivado!';
       } else {
-        message = "¡Usuario activado!";
+        message = '¡Usuario activado!';
       }
 
       // OBSERVABLE
@@ -84,14 +84,14 @@ export class UsuarioList implements OnInit {
   toggleAdmin(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion("El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.");
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.');
       this.cargarListaUsuarios();
     } else {
-      let message = "";
+      let message = '';
       if (!this.isAdmin(usuario)) {
-        message = "¡Usuario promovido a administrador!";
+        message = '¡Usuario promovido a administrador!';
       } else {
-        message = "¡Usuario rebajado a empleado!";
+        message = '¡Usuario rebajado a empleado!';
       }
 
       // OBSERVABLE
@@ -115,7 +115,7 @@ export class UsuarioList implements OnInit {
   isAdmin(usuario: UsuarioConsultaDTO): boolean {
     if (usuario.roles != null) {
       for (const rol of usuario.roles) {
-        if (rol.nombre === "Administrador") {
+        if (rol.nombre === 'Administrador') {
           return true;
         }
       }

@@ -52,7 +52,7 @@ export class SalaForm implements OnInit {
   // Para determinar si se edita o crea una sala nueva
   idSala = this.activatedRoute.snapshot.paramMap.get('id');
 
-  nombre = new FormControl("", {
+  nombre = new FormControl('', {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -118,7 +118,7 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.update(this.idSala, formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Sala actualizada!", "/sala/list");
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala actualizada!', '/sala/list');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -131,7 +131,7 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.create(formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Sala creada!", "/sala/list");
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala creada!', '/sala/list');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -142,7 +142,7 @@ export class SalaForm implements OnInit {
 
   borrarSala() {
     // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso("¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.");
+    this.abrirDialogoAviso('¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.');
   }
 
   private getFormData(): FormData {
@@ -172,7 +172,7 @@ export class SalaForm implements OnInit {
         if (result && this.idSala) {
           this.salaService.delete(this.idSala).subscribe({
             next: () => {
-              this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Sala eliminada!", "/sala/list");
+              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala eliminada!', '/sala/list');
             },
             error: (error: HttpErrorResponse) => {
               this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

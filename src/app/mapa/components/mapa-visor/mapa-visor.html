@@ -1,53 +1,53 @@
-<div class="container">
+<div class='container'>
 
   <h1>Mapa</h1>
   <p>Por favor, seleccione la sala y el puesto en el que quiere hacer la reserva.</p>
 
-  <div class="map">
+  <div class='map'>
 
-    <div class="selector">
+    <div class='selector'>
       @for(salaDTO of salaDTOList(); track salaDTO.id) {
-        <button aria-label="Alternar entre salas" matButton (click)="establecerSala(salaDTO.id)">{{salaDTO.nombre}}</button>
+        <button aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
       }
     </div>
 
-    <div class="map-container">
+    <div class='map-container'>
 
       <!-- Si NO hay una sala seleccionada, no se muestra nada -->
       @if (mapaDTO.idSala) {
 
-        <div class="image-container"
-          (mousedown)="pulsarRaton($event)"
-          (mousemove)="moverRaton($event)"
-          (mouseup)="finalizarRaton()">
+        <div class='image-container'
+          (mousedown)='pulsarRaton($event)'
+          (mousemove)='moverRaton($event)'
+          (mouseup)='finalizarRaton()'>
 
           <!-- Imagen sobre la cual se van a crear elementos, la cual ocupará todo el contenedor -->
-          <!-- draggable="false" para evitar arrastrar la imagen -->
-          <img src= {{mapaDTO.rutaImagenSala}} alt="Sala seleccionada" draggable="false">
+          <!-- draggable='false' para evitar arrastrar la imagen -->
+          <img src= {{mapaDTO.rutaImagenSala}} alt='Sala seleccionada' draggable='false'>
 
           <!-- Visualización de los puestos ya introducidos -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @for (puestoDTO of puestoDTOFiltradoList(); track puestoDTO.coordenadaX) {
-            <button (click)="abrirFormularioReserva(puestoDTO.id)" [class]="asignarPuestoClass(puestoDTO)" aria-label="Abrir diálogo de reserva" [style.left.%]="puestoDTO.coordenadaX" [style.top.%]="puestoDTO.coordenadaY"
-            [style.width.%]="puestoDTO.ancho" [style.height.%]="puestoDTO.alto">{{puestoDTO.nombre}}</button>
+            <button (click)='abrirFormularioReserva(puestoDTO.id)' [class]='asignarPuestoClass(puestoDTO)' aria-label='Abrir diálogo de reserva' [style.left.%]='puestoDTO.coordenadaX' [style.top.%]='puestoDTO.coordenadaY'
+            [style.width.%]='puestoDTO.ancho' [style.height.%]='puestoDTO.alto'>{{puestoDTO.nombre}}</button>
           }
         
           <!-- Visualización del puesto a incluir -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @if (puestoActualDTO()) {
-            <div class="puesto" [style.left.%]="puestoActualDTO()!.coordenadaX" [style.top.%]="puestoActualDTO()!.coordenadaY"
-            [style.width.%]="puestoActualDTO()!.ancho" [style.height.%]="puestoActualDTO()!.alto"></div>
+            <div class='puesto' [style.left.%]='puestoActualDTO()!.coordenadaX' [style.top.%]='puestoActualDTO()!.coordenadaY'
+            [style.width.%]='puestoActualDTO()!.ancho' [style.height.%]='puestoActualDTO()!.alto'></div>
           }
 
         </div>
 
         @if(administrador()) {
-          <div class="btn-container">
+          <div class='btn-container'>
             <!-- Botón para establecer el modo edición -->
             @if(!modoEdicion) {
-              <button matButton class="btn-no-edition" (click)="alternarModoEdicion()">Entrar en el modo edición</button>
+              <button matButton class='btn-no-edition' (click)='alternarModoEdicion()'>Entrar en el modo edición</button>
             } @else if (modoEdicion) {
-              <button matButton class="btn-edition" (click)="alternarModoEdicion()">Salir del modo edición</button>  
+              <button matButton class='btn-edition' (click)='alternarModoEdicion()'>Salir del modo edición</button>  
             }
           </div>
         }
@@ -55,9 +55,9 @@
     </div>
 
     <!-- Leyenda referente a los puestos-->
-    <div class="leyenda">
-      <p>Puestos ocupados actualmente: <span class="mostrarPuestoReservado"></span></p>
-      <p>Puestos libres actualmente: <span class="mostrarPuestoNoReservado"></span></p>
+    <div class='leyenda'>
+      <p>Puestos ocupados actualmente: <span class='mostrarPuestoReservado'></span></p>
+      <p>Puestos libres actualmente: <span class='mostrarPuestoNoReservado'></span></p>
     </div>
   </div>
 

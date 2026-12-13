@@ -94,7 +94,7 @@ export class Profile implements OnInit {
     ],
   });
 
-  readonly contrasenia = new FormControl("", {
+  readonly contrasenia = new FormControl('', {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -103,7 +103,7 @@ export class Profile implements OnInit {
     ],
   });
 
-  readonly contraseniaNueva = new FormControl("", {
+  readonly contraseniaNueva = new FormControl('', {
     nonNullable: false,
     validators: [
       Validators.minLength(this.contraseniaMin),
@@ -112,7 +112,7 @@ export class Profile implements OnInit {
   });
 
 
-  readonly contraseniaNuevaRepetida = new FormControl("", {
+  readonly contraseniaNuevaRepetida = new FormControl('', {
     nonNullable: false,
     validators: [
       Validators.minLength(this.contraseniaMin),
@@ -196,7 +196,7 @@ export class Profile implements OnInit {
     // OBSERVABLE
     this.userService.update(this.usuarioId!, this.profileValue).subscribe({
       next: () => {
-       this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Perfil actualizado!", "mapa");
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Perfil actualizado!', 'mapa');
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

@@ -1,33 +1,33 @@
-<div class="container">
+<div class='container'>
   
   <h1>Lista de puestos</h1>
 
   <!-- Filtros para los puestos -->
-  <div class="filtros">
+  <div class='filtros'>
     <mat-form-field>
       <mat-label>Sala</mat-label>
-      <input aria-label="Buscador de salas" matInput [formControl]="searchSalaValue" type="text">
+      <input aria-label='Buscador de salas' matInput [formControl]='searchSalaValue' type='text'>
     </mat-form-field>
 
     <mat-form-field>
       <mat-label>Puesto</mat-label>
-      <input aria-label="Buscador de puestos" matInput [formControl]="searchPuestoValue" type="text">
+      <input aria-label='Buscador de puestos' matInput [formControl]='searchPuestoValue' type='text'>
     </mat-form-field>
   </div>
 
-  <div class="puesto-container">
+  <div class='puesto-container'>
     @for (puestoDTO of puestoVistaDTOList(); track puestoDTO.id) {
       <!-- Creación de cards para la visualización de los puestos-->
-      <mat-card class="reserva-card">
+      <mat-card class='reserva-card'>
       <mat-card-header>
         <mat-card-title>{{puestoDTO.nombreSala}} - {{puestoDTO.nombre}}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <!-- Imagen de la sala -->
-        <img mat-card-image src="{{puestoDTO.rutaImagen}}" alt="Fotografía de la sala {{puestoDTO.nombreSala}} asociada a la reserva">
+        <img mat-card-image src='{{puestoDTO.rutaImagen}}' alt='Fotografía de la sala {{puestoDTO.nombreSala}} asociada a la reserva'>
       </mat-card-content>
       <mat-card-actions>
-        <button matButton class="btn-edit" (click)="editarPuesto(puestoDTO.id)"><mat-icon>edit</mat-icon></button>
+        <button matButton class='btn-edit' (click)='editarPuesto(puestoDTO.id)'><mat-icon>edit</mat-icon></button>
       </mat-card-actions>
     </mat-card>
     } 

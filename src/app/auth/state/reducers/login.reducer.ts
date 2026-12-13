@@ -63,7 +63,7 @@ const _loginReducer = createReducer(
     },
   })),
 
-  // Logout -> "limpia" el estado
+  // Logout -> 'limpia' el estado
   on(logout, (state) => ({
     ...state,
     loading: false,
