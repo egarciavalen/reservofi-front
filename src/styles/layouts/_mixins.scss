@@ -6,7 +6,7 @@
 
 // Gestión del contenido en tablet
 @mixin tablet {
-  @media screen and (min-width: 700px) and (max-width: 1250px) {
+  @media screen and (min-width: 450px) and (max-width: 1250px) {
     // Todos los estilos especificados dentro (@content) se aplica a la media query
     @content;
   }

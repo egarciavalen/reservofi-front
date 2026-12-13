@@ -1,13 +1,14 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import { Store } from '@ngrx/store';
 import { logout } from '../../../auth/state/actions';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-header',
-  imports: [MatToolbarModule, MatButtonModule],
+  imports: [MatToolbarModule, MatButtonModule, MatIconModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
@@ -19,6 +20,9 @@ export class Header implements OnInit {
 
   autenticado: WritableSignal<boolean> = signal(false);;
   administrador: WritableSignal<boolean> = signal(false);;
+
+  // Para mostrar el menú de forma lateral en la aplicación
+  @Output() public sidenavToggle = new EventEmitter();
 
   ngOnInit() {
 
@@ -80,5 +84,7 @@ export class Header implements OnInit {
     this.router.navigateByUrl('login');
   }
 
-
+  public onToggleSidenav = () => {
+    this.sidenavToggle.emit();
+  }
 }

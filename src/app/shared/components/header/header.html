@@ -1,14 +1,18 @@
-<header>
-  @if(!autenticado()) {
-    <mat-toolbar>
+<header class="header">
+
+  <mat-toolbar class="header__toolbar">
+    <div class="header__icon">
+        <button mat-icon-button (click)="onToggleSidenav()">
+            <mat-icon>menu</mat-icon>
+        </button>
+    </div>
+    @if(!autenticado()) {
       <button matButton='filled' (click)='home()'>Inicio</button>
       <button matButton='filled' (click)='login()'>Iniciar sesión</button>
       <button matButton='filled' (click)='register()'>Registro</button>
-    </mat-toolbar>
-  }
+    }
 
-  @if(autenticado()) {
-    <mat-toolbar>
+    @if(autenticado()) {
       <button matButton='filled' (click)='home()'>Inicio</button>
       <button matButton='filled' (click)='map()'>Mapa</button>
       <button matButton='filled' (click)='reservaList()'>Reservas</button>    
@@ -20,10 +24,10 @@
         <button matButton='filled' (click)='usuarioList()'>Usuarios</button>
       }
 
-      <div class='logout'>
+      <div class='header__logout'>
         <button matButton='filled' (click)='profile()'>Perfil</button>
         <button matButton='filled'  (click)='logout()'>Cerrar sesión</button>
       </div>
-    </mat-toolbar>
-  }
+    }
+  </mat-toolbar>
 </header>

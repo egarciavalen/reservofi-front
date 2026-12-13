@@ -1,11 +1,24 @@
-mat-toolbar {
+@use './../../../../styles/layouts/mixins' as mixins;
+
+.header__toolbar {
   // Cambio de color de fondo para que se adapte al estilo de Angular Material
   background-color: var(--mat-sys-primary-container);
   // Display flex para poder colocar el logout a la derecha
   display: flex;
 }
 
-.logout {
+.header__logout {
   // Logout a la derecha para diferenciarse
   margin-left: auto;
+}
+
+.header__icon {
+  @include mixins.tablet {
+    display: none;
+  }
+
+  @include mixins.computer {
+    display: none;
+  }  
+  
 }
