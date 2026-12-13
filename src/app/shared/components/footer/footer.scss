@@ -1,0 +1,33 @@
+@use './../../../../styles/layouts/mixins' as mixins;
+@use './../../../../styles/layouts/variables' as variables;
+
+.footer {
+
+  //Flex
+  @include mixins.base-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding-top: 1rem;
+  padding-bottom: 1.7rem;
+
+  // Colores
+  background-color: variables.$background-primary-color;
+
+
+  // footer__text
+  @at-root #{&}__text { 
+    font-size: variables.$p-font-size-mobile;
+    margin-inline: 1rem;
+
+    @include mixins.tablet() {
+      font-size: variables.$p-font-size-tablet;
+    }
+
+    @include mixins.computer() {
+      font-size: variables.$p-font-size-computer;
+    }
+
+  }
+}

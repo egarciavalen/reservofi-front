@@ -1,0 +1,16 @@
+@use 'material';
+
+// Colores
+$background-primary-color: var(--mat-sys-primary-container);
+
+
+// Tamaños
+$p-font-size-mobile: 1.1rem;
+
+$p-font-size-tablet: 1.2rem;
+
+$p-font-size-computer: 1.3rem;
+
+
+
+$content-min-height: 75vh; // Especifica lo mínimo que ocupará el contenido principal

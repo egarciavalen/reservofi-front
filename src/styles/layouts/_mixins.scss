@@ -1,0 +1,21 @@
+// Especificación de elementos flex
+@mixin base-flex {
+  display: flex;
+  flex-direction: row;
+}
+
+// Gestión del contenido en tablet
+@mixin tablet {
+  @media screen and (min-width: 700px) and (max-width: 1250px) {
+    // Todos los estilos especificados dentro (@content) se aplica a la media query
+    @content;
+  }
+}
+
+// Gestión del contenido en ordenador
+@mixin computer {
+  @media screen and (min-width: 1251px) {
+    @content;
+  }
+}
+

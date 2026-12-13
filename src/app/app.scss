@@ -1,0 +1,11 @@
+@use './../styles/layouts/mixins' as mixins;
+@use './../styles/layouts/variables' as variables;
+
+.main {
+  // Tamaño mínimo que ocupan los contenidos
+  min-height: variables.$content-min-height;
+}
+
+.app-footer {
+  @include mixins.base-flex;
+}
