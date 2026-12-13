@@ -1,4 +1,4 @@
-import { ReservaConsultaDTO } from "../../reserva/models/reserva-consulta.dto";
+import { ReservaConsultaDTO } from '../../reserva/models/reserva-consulta.dto';
 
 export class PuestoConsultaDTO {
 

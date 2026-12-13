@@ -1,57 +1,57 @@
-<div class="container">
+<div class='container'>
 
   <mat-dialog-content>
 
     <h1 mat-dialog-title>Gestión de reservas</h1>
   
-    <form [formGroup]="reservaForm" (ngSubmit)="guardar()">
+    <form [formGroup]='reservaForm' (ngSubmit)='guardar()'>
 
       <!-- Fecha de inicio -->
-       <div class="fechas">
+       <div class='fechas'>
         <section>
           <app-input-date
-            label="Fecha de inicio"
-            [control]="fechaInicio"
-            errorMessage="La fecha de inicio no es válida"
+            label='Fecha de inicio'
+            [control]='fechaInicio'
+            errorMessage='La fecha de inicio no es válida'
           ></app-input-date>
         </section>
 
         <section>
           <app-input-date-time
-            label="Hora de inicio"
-            [control]="horaInicio"
-            errorMessage="La hora de inicio no es válida"
+            label='Hora de inicio'
+            [control]='horaInicio'
+            errorMessage='La hora de inicio no es válida'
           ></app-input-date-time>
         </section>
       </div>
 
       <!-- Fecha de fin -->
-      <div class="fechas">
+      <div class='fechas'>
         <section>
           <app-input-date
-            label="Fecha de fin"
-            [control]="fechaFin"
-            errorMessage="La fecha de fin no es válida"
+            label='Fecha de fin'
+            [control]='fechaFin'
+            errorMessage='La fecha de fin no es válida'
           ></app-input-date>
         </section>
 
         <section>
           <app-input-date-time
-            label="Hora de fin"
-            [control]="horaFin"
-            errorMessage="La hora de fin no es válida"
+            label='Hora de fin'
+            [control]='horaFin'
+            errorMessage='La hora de fin no es válida'
           ></app-input-date-time>
         </section>
       </div>
 
       @if (administrador()) {
         <!-- Los administradores tendrán un campo adicional en el que indicar el usuario que va a reservar -->
-        <mat-form-field appearance="fill">
+        <mat-form-field appearance='fill'>
           <mat-label>Usuario: </mat-label>
-          <input aria-label="Buscador de usuarios" matInput [formControl]="correoCorporativo" placeholder="ejemplo@gmail.com" aria-label="Usuario" [matAutocomplete]="auto"/>
-            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+          <input aria-label='Buscador de usuarios' matInput [formControl]='correoCorporativo' placeholder='ejemplo@gmail.com' aria-label='Usuario' [matAutocomplete]='auto'/>
+            <mat-autocomplete autoActiveFirstOption #auto='matAutocomplete'>
               @for (usuario of usuariosFiltrados(); track usuario) {
-                <mat-option [value]="usuario.correoCorporativo">{{usuario.correoCorporativo}}</mat-option>
+                <mat-option [value]='usuario.correoCorporativo'>{{usuario.correoCorporativo}}</mat-option>
               }
             </mat-autocomplete>
           @if (correoCorporativo.invalid && (correoCorporativo.dirty || correoCorporativo.touched) && correoCorporativo.hasError('required')) {
@@ -62,9 +62,9 @@
         </mat-form-field>
       }
 
-      <div class="btn-form">
-        <button matButton type="submit">Guardar</button>
-        <button matButton class="cancelar" type="button" (click)="cerrarDialogo()">Cancelar</button>
+      <div class='btn-form'>
+        <button matButton type='submit'>Guardar</button>
+        <button matButton class='cancelar' type='button' (click)='cerrarDialogo()'>Cancelar</button>
       </div>
     
     </form>

@@ -33,7 +33,7 @@ export class PuestoForm implements OnInit {
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
 
-  public nombreSala: WritableSignal<string> = signal("");
+  public nombreSala: WritableSignal<string> = signal('');
   private puestoConsultaDTO!: PuestoConsultaDTO;
   private readonly puestoGuardadoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0 ,0 ,0 ,0);
   
@@ -46,7 +46,7 @@ export class PuestoForm implements OnInit {
   // Identificador del puesto que editar
   idPuesto = this.activatedRoute.snapshot.paramMap.get('id');
 
-  nombre = new FormControl("", {
+  nombre = new FormControl('', {
     nonNullable: true,
     validators: [
       Validators.required,
@@ -107,7 +107,7 @@ export class PuestoForm implements OnInit {
       // OBSERVABLE
       this.puestoService.update(this.idPuesto, this.puestoGuardadoDTO).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion("¡Puesto actualizado!", "puesto/list");
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto actualizado!', 'puesto/list');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -118,7 +118,7 @@ export class PuestoForm implements OnInit {
 
   borrarPuesto() {
     // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso("¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.");
+    this.abrirDialogoAviso('¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.');
   }
 
 
@@ -135,7 +135,7 @@ export class PuestoForm implements OnInit {
         // OBSERVABLE
         this.puestoService.delete(this.idPuesto).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeConRedireccion("Puesto eliminado!", "/puesto/list");
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion('Puesto eliminado!', '/puesto/list');
           },
           error: (error: HttpErrorResponse) => {
             this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

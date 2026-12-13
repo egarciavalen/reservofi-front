@@ -74,7 +74,7 @@ export class PuestoFormDialog implements OnInit {
     // OBSERVABLE
     this.puestoService.create(this.puestoDTO).subscribe({
       next: () => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Puesto creado!");
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Puesto creado!');
         this.cerrarDialogo();
       },
       error: (error: HttpErrorResponse) => {

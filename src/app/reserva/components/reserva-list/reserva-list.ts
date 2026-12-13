@@ -44,9 +44,9 @@ export class ReservaList {
   reservaVistaDTOList: WritableSignal<ReservaConsultaDTO[]> = signal([]);
 
   // Para el filtrado
-  readonly searchSalaValue = new FormControl("");
-  readonly searchPuestoValue = new FormControl("");
-  readonly searchCorreoCorporativoValue = new FormControl("");
+  readonly searchSalaValue = new FormControl('');
+  readonly searchPuestoValue = new FormControl('');
+  readonly searchCorreoCorporativoValue = new FormControl('');
 
   ngOnInit() {
 
@@ -86,7 +86,7 @@ export class ReservaList {
           );
 
         } else {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion("Ha ocurrido un error interno al recuperar el usuario.");
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion('Ha ocurrido un error interno al recuperar el usuario.');
         }
     } else {
 
@@ -114,7 +114,7 @@ export class ReservaList {
 
   borrarReserva(idReserva: string) {
     // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso("¿Seguro que desea borrar la reserva?", idReserva);
+    this.abrirDialogoAviso('¿Seguro que desea borrar la reserva?', idReserva);
   }
 
 
@@ -152,7 +152,7 @@ export class ReservaList {
         // OBSERVABLE
         this.reservaService.delete(idReserva).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Reserva eliminada!");
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva eliminada!');
             // Se recarga la lista de reservas
             this.cargarReservas();
           },

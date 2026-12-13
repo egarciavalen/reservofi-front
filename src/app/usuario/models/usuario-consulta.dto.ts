@@ -1,4 +1,4 @@
-import { UsuarioRolDTO } from "./usuario-rol.dto";
+import { UsuarioRolDTO } from './usuario-rol.dto';
 
 export class UsuarioConsultaDTO {
 

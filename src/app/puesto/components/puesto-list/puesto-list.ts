@@ -36,8 +36,8 @@ export class PuestoList {
   readonly dialog = inject(MatDialog);
   
   // Para el filtrado
-  readonly searchSalaValue = new FormControl("");
-  readonly searchPuestoValue = new FormControl("");
+  readonly searchSalaValue = new FormControl('');
+  readonly searchPuestoValue = new FormControl('');
 
   ngOnInit(): void {
     this.cargarPuestos();

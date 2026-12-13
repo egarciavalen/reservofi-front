@@ -131,7 +131,7 @@ export class ReservaFormDialog implements OnInit {
     // OBSERVABLE
     this.reservaService.create(this.reservaDTO).subscribe({
       next: () => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion("¡Reserva creada!");
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva creada!');
         this.cerrarDialogo();
       },
       error: (error: HttpErrorResponse) => {

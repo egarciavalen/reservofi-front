@@ -29,7 +29,7 @@ export class SalaList implements OnInit {
   salaVistaDTOList: WritableSignal<SalaConsultaDTO[]> = signal([]);
 
   // Para el filtrado en función de la sala
-  readonly searchValue = new FormControl("");
+  readonly searchValue = new FormControl('');
 
 
   ngOnInit(): void {
