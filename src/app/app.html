@@ -1,6 +1,12 @@
+<!-- Uso de mat-sidenav para diseño responsive -->
 <mat-sidenav-container>
+
+  <!-- Contenido a mostrar en el sidenav -->
   <mat-sidenav #sidenav role="navigation">
+    <app-sidenav-list (sidenavClose)="sidenav.close()"></app-sidenav-list>
   </mat-sidenav>
+
+  <!-- Contenido principal de la aplicación -->
   <mat-sidenav-content>
     <app-header (sidenavToggle)="sidenav.toggle()"></app-header>
     <main class='main'>
@@ -8,4 +14,5 @@
     </main>
     <app-footer></app-footer>
   </mat-sidenav-content>
+  
 </mat-sidenav-container>

@@ -1,0 +1,52 @@
+<mat-nav-list class="sidenav">
+
+  @if(!autenticado()) {
+    <a mat-list-item routerLink="/home" (click)="onSidenavClose()">
+        <span class="sidenav__link">Inicio</span>
+    </a>
+    <a mat-list-item routerLink="/login" (click)="onSidenavClose()">
+        <span class="sidenav__link">Iniciar sesión</span>   
+    </a>
+    <a mat-list-item routerLink="/register" (click)="onSidenavClose()">
+        <span class="sidenav__link">Registro</span>   
+    </a>
+  }
+
+   @if(autenticado()) {
+
+    <a mat-list-item routerLink="/home" (click)="onSidenavClose()">
+        <span class="sidenav__link">Inicio</span>
+    </a>
+    <a mat-list-item routerLink="/mapa" (click)="onSidenavClose()">
+        <span class="sidenav__link">Mapa</span>   
+    </a>
+    <a mat-list-item routerLink="/reserva/list" (click)="onSidenavClose()">
+        <span class="sidenav__link">Reservas</span>   
+    </a>
+      <!-- Opciones de menú exclusivas para administradores -->
+      @if (administrador()) {
+
+        <a mat-list-item routerLink="puesto/list" (click)="onSidenavClose()">
+            <span class="sidenav__link">Puestos</span>   
+        </a>
+
+        <a mat-list-item routerLink="sala/list" (click)="onSidenavClose()">
+            <span class="sidenav__link">Salas</span>   
+        </a>
+
+        <a mat-list-item routerLink="usuario/list" (click)="onSidenavClose()">
+            <span class="sidenav__link">Usuarios</span>   
+        </a>
+
+        <a mat-list-item routerLink="usuario/profile" (click)="onSidenavClose()">
+            <span class="sidenav__link">Perfil</span>   
+        </a>
+
+        <a mat-list-item (click)="logout()">
+            <span class="sidenav__link">Cerrar sesión</span>   
+        </a> 
+      }
+    }
+  
+
+</mat-nav-list>

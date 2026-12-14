@@ -18,8 +18,8 @@ export class Header implements OnInit {
   private readonly router = inject(Router);
   private isAdmin: boolean = false;
 
-  autenticado: WritableSignal<boolean> = signal(false);;
-  administrador: WritableSignal<boolean> = signal(false);;
+  autenticado: WritableSignal<boolean> = signal(false);
+  administrador: WritableSignal<boolean> = signal(false);
 
   // Para mostrar el menú de forma lateral en la aplicación
   @Output() public sidenavToggle = new EventEmitter();

@@ -5,9 +5,16 @@
 }
 
 // Gestión del contenido en tablet
+
+@mixin not-mobile {
+  @media screen and (min-width: 450px) {
+    // Todos los estilos especificados dentro (@content) se aplica a la media query
+    @content;
+  }
+}
+
 @mixin tablet {
   @media screen and (min-width: 450px) and (max-width: 1250px) {
-    // Todos los estilos especificados dentro (@content) se aplica a la media query
     @content;
   }
 }

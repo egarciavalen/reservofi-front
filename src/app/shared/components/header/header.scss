@@ -1,24 +1,39 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 
 .header__toolbar {
+  // Display flex para la colocación de elementos
+  @include mixins.base-flex;
   // Cambio de color de fondo para que se adapte al estilo de Angular Material
   background-color: var(--mat-sys-primary-container);
-  // Display flex para poder colocar el logout a la derecha
-  display: flex;
+  // Los botones a un sitio y el icono con el nombre de la web en el otro
+  justify-content: space-between;
 }
 
-.header__logout {
-  // Logout a la derecha para diferenciarse
-  margin-left: auto;
+.header__toolbar--left {
+  // Para alinear los elementos en el centro
+  @include mixins.base-flex;
+  align-items: center;
+
+}
+
+.header__text {
+  // Margen y fuente de letra del texto
+  margin-left: 1rem;
+  font-weight: bold;
+}
+
+.header__button {
+  // Por defecto se toma como referencia el formato de móvil
+  display: none;
+
+  @include mixins.computer {
+    display: initial;
+  }
+
 }
 
 .header__icon {
-  @include mixins.tablet {
-    display: none;
-  }
-
   @include mixins.computer {
     display: none;
-  }  
-  
+  }
 }
