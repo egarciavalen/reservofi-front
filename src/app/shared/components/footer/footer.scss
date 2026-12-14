@@ -20,6 +20,7 @@
   @at-root #{&}__text { 
     font-size: variables.$p-font-size-mobile;
     margin-inline: 1rem;
+    text-align: center;
 
     @include mixins.tablet() {
       font-size: variables.$p-font-size-tablet;

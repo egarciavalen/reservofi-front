@@ -4,7 +4,7 @@
 
   @if(loginForm) {
 
-    <form [formGroup]='loginForm' (ngSubmit)='login()'>
+    <form class='form' [formGroup]='loginForm' (ngSubmit)='login()'>
 
       <!-- Correo corporativo -->
       <section>
@@ -26,7 +26,7 @@
       </section>
 
       <!-- Botón para enviar la información -->
-      <section class='form-button-section'>
+      <section class='form__section--button'>
         <button matButton type='submit'>Iniciar sesión</button>
       </section>
   </form>

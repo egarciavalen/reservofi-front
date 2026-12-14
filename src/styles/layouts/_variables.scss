@@ -6,11 +6,15 @@ $background-primary-color: var(--mat-sys-primary-container);
 
 // Tamaños
 $p-font-size-mobile: 1.1rem;
+$h1-font-size-mobile: 1.6rem;
 
 $p-font-size-tablet: 1.2rem;
+$h1-font-size-tablet: 1.8rem;
 
 $p-font-size-computer: 1.3rem;
-
+$h1-font-size-computer: 2rem;
 
 
 $content-min-height: 75vh; // Especifica lo mínimo que ocupará el contenido principal
+
+$input-width-mobile: 15rem;

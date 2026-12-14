@@ -1,4 +1,6 @@
-/* app-root */
+@use '@angular/material' as mat;
+@use './mixins' as mixins;
+@use './variables' as variables;
 
 /* Contenedor global para los contenidos CSS */
 .container {
@@ -7,33 +9,63 @@
   align-items: center;
   justify-content: space-around; 
   margin-top: 1rem;
-  margin-inline: 5rem;
+}
+
+/* Elementos globales */
+
+h1 {
+  font-size: variables.$h1-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$h1-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$h1-font-size-computer;
+  }
+}
+
+p {
+  font-size: variables.$p-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$p-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$p-font-size-computer;
+  }
 }
 
 /* CSS relativo a los formularios */
 
-form {
+.form {
   /* Alineación de los campos */
   display: flex;
   flex-direction: column;
 }
 
-mat-form-field {
-  /* Margen entre los campos de un formulario*/
-  margin-top: 1.5rem;
-}
-
-.form-button-section {
+.form__section--button {
   /* Se aplica un display flex al contenedor del botón para poder centrarlo */
   display: flex;
   justify-content: center;
 }
 
-.form-button-section button {
+.form__section--button > button{
   /* CSS relativo al botón que envía la información del formulario */
-  margin-top: 2rem;
+  margin-block: 2rem;
   background-color: var(--mat-sys-primary-container);
   padding: 1.5rem;
+}
+
+mat-form-field {
+  /* Margen entre los campos de un formulario*/
+  margin-top: 1.5rem;
+  max-width: variables.$input-width-mobile;
+
+  @include mixins.not-mobile {
+    max-width: initial;
+  }
 }
 
 .mdc-button__label {
@@ -52,9 +84,4 @@ mat-form-field {
   color: white;
   // Para centrarlo dentro del botón
   padding-left: 0.7rem;
-}
-
-
-p {
-  font-size: 1.2rem;
 }
