@@ -1,44 +1,41 @@
-.reserva-container {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  // Márgenes con el título y el botón de borrado de reservas
-  margin-top: 1rem;
-  margin-bottom: 2rem;
-}
+@use './../../../../styles/layouts/mixins' as mixins;
+@use './../../../../styles/layouts/variables' as variables;
 
-img {
-  // Definir el ancho máximo de las imágenes de las salas dentro de las cards
-  max-width: 10rem;
-  height: 10rem;
-}
 
-mat-card {
-  // Display flex para centrar los elementos
-  display: flex;
-  align-items: center;
-  // Borde de color para diferenciarse mejor del fondo
+// Desde el archivo listado.scss no me deja sobreescribir estas propiedades
+
+.listado__cards--card {
   border: 0.3rem solid var(--mat-sys-primary-container);
+
+  font-size: 13rem;
 }
 
-mat-card-header {
-  // Margen entre el título y la fotografía
-  margin-bottom: 1rem;
-}
-
-mat-card-title {
-  // Tamaño de la fuente de letra
-  font-size: 1.4rem;
-}
-
-mat-card-actions button {
-  margin:1rem;
-  padding-inline:2rem;
-  // Color rojo para indicar que es un borrado
+.listado__boton--eliminar {
+  margin: 1rem;
+  padding-inline: 2rem;
   background-color: #ff0000;
 }
 
-.filtros {
-  display: flex;
-  gap: 1rem;
+mat-card-title {
+  font-size: variables.$card-title-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$card-title-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$card-title-font-size-computer;
+  }
+}
+
+mat-card-content p {
+  font-size: variables.$card-content-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$card-content-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$card-content-font-size-computer;
+  }
 }

@@ -1,0 +1,49 @@
+@use './mixins' as mixins;
+
+.listado__filtros {
+  @include mixins.base-flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+
+  @include mixins.computer {
+    flex-direction: row;
+    gap: 2rem;
+  }
+}
+
+.listado__cards {
+  @include mixins.base-flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+
+  // Márgenes con el título y el botón de borrado de reservas
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+
+  @include mixins.computer {
+    flex-direction: row;
+    gap: 2rem;
+  }
+}
+
+mat-card-header {
+  // Centrar el título
+  justify-content: center;
+  // Margen entre el título y la fotografía
+  margin-bottom: 1rem;
+}
+
+mat-card-title {
+  // Borde inferior
+  border-bottom: 0.3rem solid var(--mat-sys-primary-container);
+}
+
+mat-card-content {
+  text-align: left;
+}
+
+mat-card-actions {
+  justify-content: center;
+}

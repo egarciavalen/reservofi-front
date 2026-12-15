@@ -4,7 +4,7 @@
 
   @if (administrador()) {
     <!-- Filtros para las reservas -->
-     <div class='filtros'>
+     <div class='listado__filtros'>
       <mat-form-field>
         <mat-label>Sala</mat-label>
         <input aria-label='Buscador de salas' matInput [formControl]='searchSalaValue' type='text'>
@@ -22,10 +22,10 @@
     </div>
   }
 
-  <div class='reserva-container'>
+  <div class='listado__cards'>
     @for (reservaDTO of reservaVistaDTOList(); track reservaDTO.id) {
       <!-- Creación de cards para la visualización de las reservas-->
-      <mat-card class='reserva-card'>
+      <mat-card class='listado__cards--card'>
       <mat-card-header>
         <mat-card-title>    
           <strong>Puesto:</strong> {{reservaDTO.nombrePuesto}}
@@ -44,7 +44,7 @@
         }
       </mat-card-content>
       <mat-card-actions>
-        <button matButton class='btn-edit' aria-label='Borrar reserva' (click)='borrarReserva(reservaDTO.id)'><mat-icon>delete</mat-icon></button>
+        <button matButton class='listado__boton--eliminar' aria-label='Borrar reserva' (click)='borrarReserva(reservaDTO.id)'><mat-icon>delete</mat-icon></button>
       </mat-card-actions>
     </mat-card>
     } 

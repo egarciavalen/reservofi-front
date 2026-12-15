@@ -2,3 +2,4 @@
 
 @use 'layouts/material'; // Material es el primero que va, se sobreescriben los estilos a partir de este
 @use 'layouts/home'; // Archivo home adicional por si es necesario incluir CSS global a la aplicación
+@use 'layouts/listado'; // Listados en la aplicación
