@@ -4,10 +4,10 @@
 
     <h1 mat-dialog-title>Gestión de puestos</h1>
     
-    <form [formGroup]='puestoForm' (ngSubmit)='guardar()'>
+    <form class='form' [formGroup]='puestoForm' (ngSubmit)='guardar()'>
 
       <!-- Nombre -->
-      <section>
+      <section class='form__section--align'>
         <app-input-text
           label='Nombre'
           [control]='nombre'
@@ -16,9 +16,9 @@
         </app-input-text>
       </section>
 
-      <div class='btn-form'>
-        <button matButton type='submit'>Guardar</button>
-        <button matButton class='cancelar' type='button' (click)='cerrarDialogo()'>Cancelar</button>
+      <div class='form__container--button'>
+        <button class='form__button--guardar' matButton type='submit'>Guardar</button>
+        <button class='form__button--cancelar' matButton  type='button' (click)='cerrarDialogo()'>Cancelar</button>
       </div>
     </form>
 
