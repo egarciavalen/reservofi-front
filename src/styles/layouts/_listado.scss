@@ -1,4 +1,5 @@
 @use './mixins' as mixins;
+@use './variables' as variables;
 
 .listado__filtros {
   @include mixins.base-flex;
@@ -28,6 +29,17 @@
   }
 }
 
+.listado__imagen {
+  max-width: variables.$card-image-max-width-mobile;
+
+  @include mixins.tablet {
+    max-width: variables.$card-image-max-width-tablet;
+  }
+
+  @include mixins.computer {
+    max-width: variables.$card-image-max-width-computer;
+  }
+}
 mat-card-header {
   // Centrar el título
   justify-content: center;

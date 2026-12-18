@@ -3,34 +3,34 @@
   <h1>Lista de salas</h1>
 
   <!-- Filtros para las salas -->
-  <div>
+  <div class='listado__filtros'>
     <mat-form-field>
       <mat-label>Sala</mat-label>
       <input aria-label='Buscador de salas' matInput [formControl]='searchValue' type='text'>
     </mat-form-field>
   </div>
 
-  <div class='sala-container'>
+  <div class='listado__cards'>
     @for (salaDTO of salaVistaDTOList(); track salaDTO.id) {
 
       <!-- Creación de cards para la visualización de las salas-->
-      <mat-card class='sala-card'>
+      <mat-card class='listado__cards--card'>
       <mat-card-header>
         <mat-card-title><strong>{{salaDTO.nombre}}</strong></mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <!-- Imagen de la sala -->
-        <img mat-card-image src='{{salaDTO.rutaImagen}}' alt='Fotografía de la sala {{salaDTO.nombre}}'>
+        <img mat-card-image class='listado__imagen' src='{{salaDTO.rutaImagen}}' alt='Fotografía de la sala {{salaDTO.nombre}}'>
       </mat-card-content>
       <mat-card-actions>
-        <button matButton class='btn-edit' (click)='editarSala(salaDTO.id)'><mat-icon>edit</mat-icon></button>
+        <button matButton class='listado__boton--editar' (click)='editarSala(salaDTO.id)'><mat-icon>edit</mat-icon></button>
       </mat-card-actions>
     </mat-card>
     } 
   </div>
 
    <!-- Crear una sala nueva -->
-  <button matButton class='btn-create' aria-label='Crear sala' (click)='crearSala()'>Crear sala</button>
+  <button matButton class='listado__boton--crear' aria-label='Crear sala' (click)='crearSala()'>Crear sala</button>
 
 </div>
 
