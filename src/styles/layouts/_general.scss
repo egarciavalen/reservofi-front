@@ -1,0 +1,38 @@
+@use '@angular/material' as mat;
+@use './mixins' as mixins;
+@use './variables' as variables;
+
+/* Contenedor global para los contenidos CSS */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around; 
+  margin-top: 1rem;
+}
+
+/* Elementos globales */
+
+h1 {
+  font-size: variables.$h1-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$h1-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$h1-font-size-computer;
+  }
+}
+
+p {
+  font-size: variables.$p-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$p-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$p-font-size-computer;
+  }
+}

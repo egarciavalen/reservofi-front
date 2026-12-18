@@ -1,6 +1,7 @@
 // El archivo main.scss actúa como "punto común" entre los diferentes parciales
 
 @use 'layouts/material'; // Material es el primero que va, se sobreescriben los estilos a partir de este
-@use 'layouts/home'; // Archivo home adicional por si es necesario incluir CSS global a la aplicación
-@use 'layouts/listado'; // Listados en la aplicación
+@use 'layouts/general'; // Elementos CSS generales
+@use 'layouts/forms'; // Formularios en la aplicación
+@use 'layouts/lists'; // Listados en la aplicación
 @use 'layouts/dialogs'; // Diálogos en la aplicación
