@@ -12,10 +12,6 @@ mat-form-field {
   }
 }
 
-app-input-date {
-  max-width: 50%;
-}
-
 .form {
   /* Alineación de los campos */
   @include mixins.base-flex;
