@@ -33,10 +33,9 @@ mat-form-field {
   justify-content: center;
 }
 
-.form__button__container {
+.form__container--button {
   @include mixins.base-flex;
   flex-direction: column;
-  justify-content: center;
 
   @include mixins.not-mobile {
     flex-direction: row;
@@ -56,6 +55,19 @@ mat-form-field {
   }
 }
 
+.form__button--guardar, .form__button--borrar {
+  margin-top: 2rem;
+}
+
+.form__input--ocultar {
+  display: none;
+}
+
+.form--validacion {
+  color: var(--mat-form-field-error-text-color, var(--mat-sys-error));;
+  text-align: center;
+}
+
 .mdc-button__label {
   /* Cambio de color de fondo de los botones; principalmente para aquellos del formulario */
   color: white;
@@ -65,10 +77,6 @@ mat-form-field {
   /* Para que haya separación entre el icono del ojo con el borde del campo contraseña */
   /* En el CSS propio del input-password no funciona bien */
   margin-right: 1rem;
-}
-
-.form__button--guardar, .form__button--borrar {
-  margin-top: 2rem;
 }
 
 .mat-mdc-button > .mat-icon {

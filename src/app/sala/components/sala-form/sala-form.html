@@ -2,7 +2,7 @@
   <h1>Edición de salas</h1>
 
   @if (!idSala) {
-    <p>Es necesario introducir una imagen en formato png o jpeg.</p>
+    <p class='form__text'>Es necesario introducir una imagen en formato png o jpeg.</p>
   }
 
   @if(salaForm) {
@@ -25,18 +25,18 @@
         <div>  
           <!-- Input para subir la imagen, se oculta porque es difícil de marcar con estilo -->
           <!-- Se incluye un evento para poder mostrar el nombre del fichero al usuario y guardar el fichero -->
-          <input type='file' class='ocultar' (change)='mostrarNombreFichero($event)' #ficheroSubida>
+          <input type='file' class='form__input--ocultar' (change)='mostrarNombreFichero($event)' #ficheroSubida>
 
           <!-- Bloque para marcar la subida de imagen; sustituye al input de arriba permitiendo una mejor personalización-->
           <!-- OJO: el button tiene que ser type='button' porque si no provocará que se envíe el formulario -->
-          <div class='image-container'>
-            {{nombreImagen || 'No se ha subido una imagen todavía.'}}
-              <button matButton type='button' class='btn-image' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
+          <div class='form__div--image'>
+            <span>{{nombreImagen || 'No se ha subido una imagen todavía.'}}</span>
+              <button class='form__button--image' matButton type='button' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
           </div>
 
           @if(imagen.errors) {
             @if (imagen.errors && isValidForm != null && !isValidForm) {
-                <div [ngClass]="'validacion'">
+                <div [ngClass]="'form--validacion'">
                   @if (imagen.errors['required']) {
                     <div>La imagen es obligatoria</div> 
                   }
@@ -52,7 +52,7 @@
         </section>
       }
 
-      <div class='form__button__container'>
+      <div class='form__container--button'>
         <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
           <!-- Para borrar la sala -->
         @if (idSala) {  
