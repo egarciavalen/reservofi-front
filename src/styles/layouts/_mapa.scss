@@ -52,3 +52,63 @@
     display: initial;
   }
 }
+
+.mapa__texto {
+  text-align: center;
+}
+
+/* Botones */
+
+.mapa__boton {
+  margin-block: 0.5rem;
+  padding-inline: 3rem;
+  font-size: 1.3rem;
+  background-color: var(--mat-sys-primary-container);
+}
+
+.mapa__boton--edicion {
+  background-color: var(--mat-sys-primary-container);
+}
+
+.mapa__boton--noEdicion {
+  background-color: #ff0000;
+}
+
+
+/* Puesto */
+
+.mapa__puesto {
+  // Posición absoluta para poder colocarse en base a sus coordenadas
+  position: absolute;
+  // Color de fondo
+  background-color: var(--mat-sys-primary-container);
+
+}
+
+.mapa__puesto--activo {
+  background-color: #940016;
+}
+
+/* Leyenda */
+
+.mapa__leyenda {
+  @include mixins.base-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mapa__leyenda--check {
+ display: inline-block;
+ width: 1.5rem;
+ height: 1.5rem;
+ border: 0.1rem solid #ffffff; 
+ margin-left: 0.2rem;  
+}
+
+.mapa__leyenda--ocupado {
+  background-color: #940016;
+}
+
+.mapa__leyenda--libre {
+  background-color: var(--mat-sys-primary-container);
+}
