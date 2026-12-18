@@ -2,7 +2,7 @@
 
 @use 'layouts/material'; // Material es el primero que va, se sobreescriben los estilos a partir de este
 @use 'layouts/general'; // Elementos CSS generales
-@use 'layouts/forms'; // Formularios en la aplicación
+@use 'layouts/form'; // Formularios en la aplicación
 @use 'layouts/lists'; // Listados en la aplicación
 @use 'layouts/table'; // Tablas en la aplicación
 @use 'layouts/dialogs'; // Diálogos en la aplicación

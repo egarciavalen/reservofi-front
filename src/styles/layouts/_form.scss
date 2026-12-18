@@ -12,6 +12,10 @@ mat-form-field {
   }
 }
 
+app-input-date {
+  max-width: 50%;
+}
+
 .form {
   /* Alineación de los campos */
   @include mixins.base-flex;
@@ -20,12 +24,6 @@ mat-form-field {
 
 .form__text {
   text-align: center;
-}
-
-.form__section--button {
-  /* Se aplica un display flex al contenedor del botón para poder centrarlo */
-  @include mixins.base-flex;
-  justify-content: center;
 }
 
 .form__section--align {
@@ -39,7 +37,7 @@ mat-form-field {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  
+
   margin-top: 2rem;
   
   @include mixins.not-mobile {
@@ -60,6 +58,17 @@ mat-form-field {
   }
 }
 
+.form__section--fechas {
+  @include mixins.base-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  @include mixins.not-mobile {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
 
 .form__input--ocultar {
   display: none;
@@ -87,3 +96,4 @@ mat-form-field {
   // Para centrarlo dentro del botón
   padding-left: 0.7rem;
 }
+

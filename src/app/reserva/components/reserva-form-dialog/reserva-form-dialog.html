@@ -4,10 +4,10 @@
 
     <h1 mat-dialog-title>Gestión de reservas</h1>
   
-    <form [formGroup]='reservaForm' (ngSubmit)='guardar()'>
+    <form class='form' [formGroup]='reservaForm' (ngSubmit)='guardar()'>
 
       <!-- Fecha de inicio -->
-       <div class='fechas'>
+       <div class='form__section--fechas'>
         <section>
           <app-input-date
             label='Fecha de inicio'
@@ -26,7 +26,7 @@
       </div>
 
       <!-- Fecha de fin -->
-      <div class='fechas'>
+      <div class='form__section--fechas'>
         <section>
           <app-input-date
             label='Fecha de fin'
@@ -62,9 +62,9 @@
         </mat-form-field>
       }
 
-      <div class='btn-form'>
-        <button matButton type='submit'>Guardar</button>
-        <button matButton class='cancelar' type='button' (click)='cerrarDialogo()'>Cancelar</button>
+      <div class='form__container--button'>
+        <button class='form__button--guardar' matButton type='submit'>Guardar</button>
+        <button class='form__button--cancelar' matButton type='button' (click)='cerrarDialogo()'>Cancelar</button>
       </div>
     
     </form>
