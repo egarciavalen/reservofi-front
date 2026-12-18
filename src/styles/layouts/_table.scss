@@ -1,0 +1,32 @@
+@use './mixins' as mixins;
+@use './variables' as variables;
+
+
+.table__th, .table__td {
+  
+  font-size: variables.$table-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$table-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$table-font-size-computer;
+  }
+}
+
+.table--onlyMobile, .table--notMobile {
+  display: none;
+}
+
+.table--onlyMobile {
+  @include mixins.computer {
+    display: revert;
+  }
+}
+
+.table--notMobile {
+  @include mixins.not-mobile {
+    display: revert;
+  }
+}
