@@ -1,7 +1,14 @@
-h3 {
-  font-size: 1.2rem;
+@use './../../../styles/layouts/mixins' as mixins;
+@use './../../../styles/layouts/variables' as variables;
+
+.home__title {
+  text-align: center;
 }
 
-p {
-  text-align: center;
+.home_graph {
+  margin-top: 1rem;
+  width: variables.$canvas-max-width-mobile;
+  @include mixins.not-mobile {
+    width: initial;
+  }
 }
