@@ -1,63 +1,37 @@
-.map {
-  display: flex;
-  flex-direction: column;
+@use './../../../../styles/layouts/mixins' as mixins;
+@use './../../../../styles/layouts/variables' as variables;
+
+/* Texto */
+.mapa__texto {
+  text-align: center;
 }
 
-.selector {
-  margin-block: 1rem;
-  display:flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.map-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.selector button {
+/* Botones */
+.mapa__boton {
+  margin-block: 0.5rem;
+  padding-inline: 3rem;
+  font-size: 1.3rem;
   background-color: var(--mat-sys-primary-container);
 }
 
-.map-container button {
-  margin-block: 1rem;
+.mapa__boton--edicion {
+  background-color: var(--mat-sys-primary-container);
 }
 
-.selector button, .btn-container button {
-  font-size: 1.3rem;
-  padding:1.8rem;
+.mapa__boton--noEdicion {
+  background-color: #ff0000;
 }
 
-img {
-  // Se busca que la imagen ocupe todo el ancho del contenedor de forma responsive
-  width: 100%;
-  height: auto;
-  border: 0.3rem solid var(--mat-sys-primary-container);
-}
 
-.image-container {
-  // Position relative para tome como referencia de posicionamento el contenedor
-  position: relative;
-}
-
-.puesto {
+.mapa__puesto {
   // Posición absoluta para poder colocarse en base a sus coordenadas
   position: absolute;
   // Color de fondo
   background-color: var(--mat-sys-primary-container);
-  border-radius: 0.5rem;
+
 }
 
-.btn-no-edition {
-  background-color: var(--mat-sys-primary-container);
-}
-
-.btn-edition {
-  background-color: #ff0000;
-}
-
-.reservaActiva, .mostrarPuestoReservado {
+.mapa__puesto--activo, .mostrarPuestoReservado {
   background-color: #940016;
 }
 

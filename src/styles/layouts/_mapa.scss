@@ -1,0 +1,54 @@
+@use '@angular/material' as mat;
+@use './mixins' as mixins;
+@use './variables' as variables;
+
+.mapa {
+  @include mixins.base-flex;
+  flex-direction: column;
+}
+
+/* Selector de elementos */
+.mapa__selector {
+  @include mixins.base-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  @include mixins.not-mobile {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Contenedor principal */
+.mapa__contenedor {
+  @include mixins.base-flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-block: 1rem;
+}
+
+/* Imagen central */
+
+.mapa__contenedor--imagen {
+  position: relative;
+}
+
+.mapa__imagen {
+  // Se busca que la imagen ocupe todo el ancho del contenedor de forma responsive
+  width: 100%;
+  height: auto;
+  border: 0.3rem solid var(--mat-sys-primary-container);
+}
+
+/* Botón modo edición */
+
+.mapa__contenedor--edicion {
+  display: none;
+
+  @include mixins.computer {
+    margin-block: 2rem;
+    display: initial;
+  }
+}

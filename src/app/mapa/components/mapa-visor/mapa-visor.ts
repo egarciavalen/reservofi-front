@@ -133,11 +133,11 @@ export class MapaVisor implements OnInit {
   }
 
   asignarPuestoClass(puestoDTO: PuestoConsultaDTO) {
-    let puestoClass: string = 'puesto';
+    let puestoClass: string = 'mapa__puesto';
 
     for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
       if (reservaDTO.reservaActiva) {
-        puestoClass += ' reservaActiva';
+        puestoClass += ' mapa__puesto--activo';
       }
     }
     return puestoClass;

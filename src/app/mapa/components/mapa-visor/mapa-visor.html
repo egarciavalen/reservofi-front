@@ -1,29 +1,29 @@
 <div class='container'>
 
   <h1>Mapa</h1>
-  <p>Por favor, seleccione la sala y el puesto en el que quiere hacer la reserva.</p>
+  <p class="mapa__texto">Por favor, seleccione la sala y el puesto en el que quiere hacer la reserva.</p>
 
-  <div class='map'>
+  <div class='mapa'>
 
-    <div class='selector'>
+    <div class='mapa__selector'>
       @for(salaDTO of salaDTOList(); track salaDTO.id) {
-        <button aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
+        <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
       }
     </div>
 
-    <div class='map-container'>
+    <div class='mapa__contenedor'>
 
       <!-- Si NO hay una sala seleccionada, no se muestra nada -->
       @if (mapaDTO.idSala) {
 
-        <div class='image-container'
+        <div class='mapa__contenedor--imagen'
           (mousedown)='pulsarRaton($event)'
           (mousemove)='moverRaton($event)'
           (mouseup)='finalizarRaton()'>
 
           <!-- Imagen sobre la cual se van a crear elementos, la cual ocupará todo el contenedor -->
           <!-- draggable='false' para evitar arrastrar la imagen -->
-          <img src= {{mapaDTO.rutaImagenSala}} alt='Sala seleccionada' draggable='false'>
+          <img class='mapa__imagen' src= {{mapaDTO.rutaImagenSala}} alt='Sala seleccionada' draggable='false'>
 
           <!-- Visualización de los puestos ya introducidos -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
@@ -35,19 +35,19 @@
           <!-- Visualización del puesto a incluir -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @if (puestoActualDTO()) {
-            <div class='puesto' [style.left.%]='puestoActualDTO()!.coordenadaX' [style.top.%]='puestoActualDTO()!.coordenadaY'
+            <div class='mapa__puesto' [style.left.%]='puestoActualDTO()!.coordenadaX' [style.top.%]='puestoActualDTO()!.coordenadaY'
             [style.width.%]='puestoActualDTO()!.ancho' [style.height.%]='puestoActualDTO()!.alto'></div>
           }
 
         </div>
 
         @if(administrador()) {
-          <div class='btn-container'>
+          <div class='mapa__contenedor--edicion'>
             <!-- Botón para establecer el modo edición -->
             @if(!modoEdicion) {
-              <button matButton class='btn-no-edition' (click)='alternarModoEdicion()'>Entrar en el modo edición</button>
+              <button class='mapa__boton mapa__boton--edicion' matButton (click)='alternarModoEdicion()'>Entrar en el modo edición</button>
             } @else if (modoEdicion) {
-              <button matButton class='btn-edition' (click)='alternarModoEdicion()'>Salir del modo edición</button>  
+              <button class='mapa__boton mapa__boton--noEdicion' matButton (click)='alternarModoEdicion()'>Salir del modo edición</button>  
             }
           </div>
         }
