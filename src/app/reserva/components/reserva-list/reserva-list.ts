@@ -142,6 +142,7 @@ export class ReservaList {
 
   abrirDialogoAviso(message: string, idReserva: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
+      panelClass: 'dialogo',
       data: message,
     });
   

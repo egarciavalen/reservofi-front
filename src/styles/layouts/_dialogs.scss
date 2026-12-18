@@ -1,0 +1,24 @@
+@use '@angular/material' as mat;
+@use './mixins' as mixins;
+@use './variables' as variables;
+
+
+.dialogo {
+  --mat-dialog-container-max-width: 10rem;
+  --mat-dialog-container-min-width: 1rem;
+
+  @include mixins.not-mobile {
+    --mat-dialog-container-max-width: 30rem;
+    --mat-dialog-container-min-width: 15rem;
+
+  }
+}
+
+.mat-mdc-dialog-content {
+  font-size: 15rem;
+  line-height: 1.5rem;
+}
+
+.message__actions--button {
+  background-color: var(--mat-sys-primary-container);
+}

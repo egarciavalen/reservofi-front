@@ -1,13 +1,26 @@
+@use './../../../../../styles/layouts/mixins' as mixins;
+@use './../../../../../styles/layouts/variables' as variables;
+
+// Estilos CSS que no me funcionan desde el CSS global
+
 .mat-mdc-dialog-content {
-  font-size: 1.2rem;
-  line-height: 1.5rem;
+  font-size: variables.$dialog-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$dialog-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$dialog-font-size-computer;
+  }
 }
 
-.dialog-container {
+.message {
   border: 2px solid var(--mat-sys-primary-container);
   border-radius: 28px;
+
 }
 
-button {
+.message__button--aceptar {
   background-color: var(--mat-sys-primary-container);
 }

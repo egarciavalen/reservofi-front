@@ -218,6 +218,7 @@ export class MapaVisor implements OnInit {
     // Se muestra como un diálogo independiente
 
     const dialogRef = this.dialog.open(PuestoFormDialog, {
+      panelClass: 'dialogo',
       data: this.puestoActualDTO(),
     });
 
@@ -242,6 +243,7 @@ export class MapaVisor implements OnInit {
       );
     } else {
       const dialogRef = this.dialog.open(ReservaFormDialog, {
+        panelClass: 'dialogo',
         data: idPuesto,
       });
 
