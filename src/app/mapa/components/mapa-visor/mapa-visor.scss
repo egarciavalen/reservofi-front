@@ -7,6 +7,23 @@
 .mapa__boton {
   margin-block: 0.5rem;
   padding-inline: 3rem;
-  font-size: 1.3rem;
   background-color: var(--mat-sys-primary-container);
+}
+
+.mapa__boton--noEdicion {
+  background-color: #940016;
+}
+
+
+.mapa__puesto {
+  text-align: center;
+  font-size: variables.$mapa-nombre-puesto-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$mapa-nombre-puesto-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$mapa-nombre-puesto-font-size-computer;
+  }
 }
