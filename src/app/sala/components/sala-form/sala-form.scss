@@ -1,60 +1,41 @@
-.validacion {
-  // Display flex para centrar el elemento
-  display: flex;
+@use './../../../../styles/layouts/mixins' as mixins;
+@use './../../../../styles/layouts/variables' as variables;
+
+// En el archivo CSS global no lo reconoce
+
+.form__text {
+  text-align: center;
+}
+
+.form__section--align {
+  @include mixins.base-flex;
   justify-content: center;
-  // Color de validación igual que en Material para que haya coherencia
-  color: var(--mat-sys-error);
 }
 
-div {
-  // Establecer el tamaño de letra de los textos
-  font-size: 1.2rem;
+.form__button__container {
+  @include mixins.base-flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @include mixins.not-mobile {
+    flex-direction: row;
+    gap: 2rem;
+  }
 }
 
-form {
-  // Para centrar los elementos CSS
-  align-items: center;
+.form__image {
+  max-width: variables.$form-max-width-mobile;
+
+  @include mixins.tablet {
+    max-width: variables.$form-max-width-tablet;
+  }
+
+  @include mixins.computer {
+    max-width: variables.$form-max-width-computer;
+  }
 }
 
-.ocultar {
-  // Ocultar el input real de la imagen
-  display: none;
-}
-
-img {
-  // Ancho máximo admitido para la imagen
-  max-width: 20rem;
-  height: auto;
-}
-
-button {
-  // Color de fondo de los botones
-  background-color: var(--mat-sys-primary-container);
-}
-
-.image-container {
-  // Display flex para el texto y el botón de la imagen
-  display: flex;
-  // Para que esté cada elemento en una esquina
-  justify-content: space-between;
-  // Para que el texto se mueva abajo
-  align-items: center;
-}
-
-.btn-image {
-  // Margen izquierdo con el texto cuando no se subió una imagen
-  margin-left: 1rem;
-  // Margen inferior para alinear mejor el texto
-  margin-bottom: 1rem;
-}
-
-.btn-container {
-  // Display flex para establecer gap entre elementos
-  display: flex;
-  gap: 2rem;
-}
-
-.btn-save, .btn-delete {
+.form__button--guardar, .form__button--borrar {
   // Margen superior con el formulario
   margin-top: 2rem;
   // Tamaños relativos al botón de creación de sala
@@ -62,7 +43,10 @@ button {
   padding:1.8rem;
 }
 
-.btn-delete {
-  // Color de fondo para indicar que es la eliminación de un elemento
+.form__button--guardar {
+  background-color: var(--mat-sys-primary-container);
+}
+
+.form__button--borrar {
   background-color: #860404;
 }

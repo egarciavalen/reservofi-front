@@ -10,7 +10,7 @@
     <form [formGroup]='salaForm' (ngSubmit)='guardar()'>
 
       <!-- Nombre -->
-      <section>
+      <section class="form__section--align">
         <app-input-text
           label='Nombre'
           [control]='nombre'
@@ -47,14 +47,16 @@
       }
 
       @if (idSala) {
-        <img src= {{rutaMostrarImagen}} alt='Sala guardada'>
+        <section class='form__section--align'>
+          <img class='form__image' src= {{rutaMostrarImagen}} alt='Sala guardada'/>
+        </section>
       }
 
-      <div class='btn-container'>
-        <button class='btn-save' matButton type='submit'>Guardar sala</button>
+      <div class='form__button__container'>
+        <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
           <!-- Para borrar la sala -->
         @if (idSala) {  
-          <button class='btn-delete' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
+          <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
         }
       </div>
 
