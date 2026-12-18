@@ -6,7 +6,7 @@
 
     <!-- NO se deja actualizar el correo electrónico al ser el identificador principal del usuario -->
      
-    <form [formGroup]='profileForm' (ngSubmit)='save()'>
+    <form class='form' [formGroup]='profileForm' (ngSubmit)='save()'>
       <!-- Nombre -->
       <section>
         <app-input-text
@@ -66,8 +66,8 @@
       </section>
 
       <!-- Botón para enviar la información -->
-      <section class='form__section--button'>
-        <button matButton type='submit'>Actualizar</button>
+      <section class='form__section--align'>
+        <button class='form__button--individual' matButton type='submit'>Actualizar</button>
       </section>
     </form>
   }

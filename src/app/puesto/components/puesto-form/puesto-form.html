@@ -2,7 +2,7 @@
   <h1>Edición de puestos</h1>
 
   @if (idPuesto) {
-    <form [formGroup]='puestoForm' (ngSubmit)='guardar()'>
+    <form class='form' [formGroup]='puestoForm' (ngSubmit)='guardar()'>
 
       <p class='form__text'>
         Sala asociada: {{nombreSala()}}

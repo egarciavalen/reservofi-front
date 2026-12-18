@@ -3,10 +3,23 @@
 
 /* CSS relativo a los formularios */
 
+mat-form-field {
+  /* Margen entre los campos de un formulario*/
+  margin-top: 1.5rem;
+  max-width: variables.$input-width-mobile;
+  @include mixins.not-mobile {
+    max-width: initial;
+  }
+}
+
 .form {
   /* Alineación de los campos */
   @include mixins.base-flex;
   flex-direction: column;
+}
+
+.form__text {
+  text-align: center;
 }
 
 .form__section--button {
@@ -15,19 +28,31 @@
   justify-content: center;
 }
 
-.form__section--button > button{
-  /* CSS relativo al botón que envía la información del formulario */
-  margin-block: 2rem;
-  background-color: var(--mat-sys-primary-container);
-  padding: 1.5rem;
+.form__section--align {
+  @include mixins.base-flex;
+  justify-content: center;
 }
 
-mat-form-field {
-  /* Margen entre los campos de un formulario*/
-  margin-top: 1.5rem;
-  max-width: variables.$input-width-mobile;
+.form__button__container {
+  @include mixins.base-flex;
+  flex-direction: column;
+  justify-content: center;
+
   @include mixins.not-mobile {
-    max-width: initial;
+    flex-direction: row;
+    gap: 2rem;
+  }
+}
+
+.form__image {
+  max-width: variables.$form-max-width-mobile;
+
+  @include mixins.tablet {
+    max-width: variables.$form-max-width-tablet;
+  }
+
+  @include mixins.computer {
+    max-width: variables.$form-max-width-computer;
   }
 }
 
@@ -40,6 +65,10 @@ mat-form-field {
   /* Para que haya separación entre el icono del ojo con el borde del campo contraseña */
   /* En el CSS propio del input-password no funciona bien */
   margin-right: 1rem;
+}
+
+.form__button--guardar, .form__button--borrar {
+  margin-top: 2rem;
 }
 
 .mat-mdc-button > .mat-icon {

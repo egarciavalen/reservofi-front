@@ -36,3 +36,15 @@ p {
     font-size: variables.$p-font-size-computer;
   }
 }
+
+span {
+  font-size: variables.$span-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$span-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$span-font-size-computer;
+  }
+}

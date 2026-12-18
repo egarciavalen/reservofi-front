@@ -3,44 +3,12 @@
 
 // En el archivo CSS global no lo reconoce
 
-.form__text {
-  text-align: center;
-}
-
-.form__section--align {
-  @include mixins.base-flex;
-  justify-content: center;
-}
-
-.form__button__container {
-  @include mixins.base-flex;
-  flex-direction: column;
-  justify-content: center;
-
-  @include mixins.not-mobile {
-    flex-direction: row;
-    gap: 2rem;
-  }
-}
-
-.form__image {
-  max-width: variables.$form-max-width-mobile;
-
-  @include mixins.tablet {
-    max-width: variables.$form-max-width-tablet;
-  }
-
-  @include mixins.computer {
-    max-width: variables.$form-max-width-computer;
-  }
+.form {
+  margin-bottom: 5rem;
 }
 
 .form__button--guardar, .form__button--borrar {
-  // Margen superior con el formulario
-  margin-top: 2rem;
-  // Tamaños relativos al botón de creación de sala
-  font-size: 1.3rem;
-  padding:1.8rem;
+  padding: 1.5rem;
 }
 
 .form__button--guardar {
