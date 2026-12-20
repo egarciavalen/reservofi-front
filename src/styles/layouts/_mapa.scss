@@ -78,7 +78,8 @@
   position: absolute;
   // Color de fondo
   background-color: variables.$primary-color;
-
+  // Eliminar borde innecesario
+  border: none;
 }
 
 .mapa__puesto--activo {

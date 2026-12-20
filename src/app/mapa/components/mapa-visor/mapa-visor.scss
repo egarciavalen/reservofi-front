@@ -12,7 +12,6 @@
 }
 
 .mapa__puesto {
-  text-align: center;
   font-size: variables.$mapa-nombre-puesto-font-size-mobile;
 
   @include mixins.tablet {
