@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideRouter } from '@angular/router';
 import { SalaForm } from './sala-form';
 
 describe('SalaForm', () => {
@@ -9,6 +9,7 @@ describe('SalaForm', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SalaForm],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SalaForm);
