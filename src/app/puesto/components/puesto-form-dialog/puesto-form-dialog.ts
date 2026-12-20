@@ -40,8 +40,8 @@ export class PuestoFormDialog implements OnInit {
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
-  readonly nombreMin = 2;
-  readonly nombreMax = 5;
+  readonly nombreMin = 1;
+  readonly nombreMax = 2;
 
   nombre = new FormControl(this.puestoDTO.nombre, {
     nonNullable: true,

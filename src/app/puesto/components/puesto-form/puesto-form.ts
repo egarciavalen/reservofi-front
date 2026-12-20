@@ -42,8 +42,8 @@ export class PuestoForm implements OnInit {
   isValidForm: boolean | null = null;
 
   // Propiedades adicionales
-  readonly nombreMin = 2;
-  readonly nombreMax = 5;
+  readonly nombreMin = 1;
+  readonly nombreMax = 2;
 
   // Identificador del puesto que editar
   idPuesto = this.activatedRoute.snapshot.paramMap.get('id');
