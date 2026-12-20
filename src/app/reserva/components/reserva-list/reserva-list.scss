@@ -5,35 +5,11 @@
 // Desde el archivo listado.scss no me deja sobreescribir estas propiedades
 
 .listado__cards--card {
-  border: 0.3rem solid var(--mat-sys-primary-container);
+  border: 0.3rem solid variables.$primary-color;
 }
 
 .listado__boton--eliminar {
   margin: 1rem;
   padding-inline: 2rem;
-  background-color: #ff0000;
-}
-
-mat-card-title {
-  font-size: variables.$card-title-font-size-mobile;
-
-  @include mixins.tablet {
-    font-size: variables.$card-title-font-size-tablet;
-  }
-
-  @include mixins.computer {
-    font-size: variables.$card-title-font-size-computer;
-  }
-}
-
-mat-card-content p {
-  font-size: variables.$card-content-font-size-mobile;
-
-  @include mixins.tablet {
-    font-size: variables.$card-content-font-size-tablet;
-  }
-
-  @include mixins.computer {
-    font-size: variables.$card-content-font-size-computer;
-  }
+  background-color: variables.$alternate-color;
 }

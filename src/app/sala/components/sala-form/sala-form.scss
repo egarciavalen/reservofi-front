@@ -24,9 +24,9 @@
 }
 
 .form__button--image, .form__button--guardar {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color
 }
 
 .form__button--borrar {
-  background-color: #860404;
+  background-color: variables.$alternate-color;
 }

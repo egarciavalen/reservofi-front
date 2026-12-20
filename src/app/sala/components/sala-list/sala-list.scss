@@ -5,13 +5,13 @@
 // Desde el archivo listado.scss no me deja sobreescribir estas propiedades
 
 .listado__cards--card {
-  border: 0.3rem solid var(--mat-sys-primary-container);
+  border: 0.3rem solid variables.$primary-color;
 }
 
 .listado__boton--editar, .listado__boton--crear {
   margin: 1rem;
   padding-inline: 2rem;
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
  .listado__boton--crear {
@@ -29,31 +29,5 @@
     padding-inline: 3rem;
     padding-block: 1.5rem;
     font-size: variables.$card-btn-create-font-size-computer;
-  }
- }
-
-
-
-mat-card-title {
-  font-size: variables.$card-title-font-size-mobile;
-
-  @include mixins.tablet {
-    font-size: variables.$card-title-font-size-tablet;
-  }
-
-  @include mixins.computer {
-    font-size: variables.$card-title-font-size-computer;
-  }
-}
-
-mat-card-content p {
-  font-size: variables.$card-content-font-size-mobile;
-
-  @include mixins.tablet {
-    font-size: variables.$card-content-font-size-tablet;
-  }
-
-  @include mixins.computer {
-    font-size: variables.$card-content-font-size-computer;
   }
 }

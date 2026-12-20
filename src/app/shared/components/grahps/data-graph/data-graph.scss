@@ -1,8 +1,10 @@
+@use './../../../../../styles/layouts/variables' as variables;
+
 canvas {
   /* Cambio del color para visualizar el gráfico */
-  background-color: white;
+  background-color: variables.$white-color;
   /* Borde del gráfico */
-  border: 0.3rem solid var(--mat-sys-primary-container);
+  border: 0.3rem solid variables.$primary-color;
   /* Ancho y alto de los gráficos*/
   width: 30rem;
   height: auto;

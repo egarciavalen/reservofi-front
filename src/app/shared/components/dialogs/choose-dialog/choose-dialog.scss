@@ -16,14 +16,14 @@
 }
 
 .message {
-  border: 2px solid var(--mat-sys-primary-container);
+  border: 2px solid variables.$primary-color;
   border-radius: 28px;
 }
 
 .message__button--aceptar {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
 .message__button--cancelar {
-  background-color: #ff0000;
+  background-color: variables.$alternate-color;
 }

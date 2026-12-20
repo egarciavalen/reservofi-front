@@ -1,19 +1,15 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
-/* Texto */
-
-
 .mapa__boton {
   margin-block: 0.5rem;
   padding-inline: 3rem;
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
 .mapa__boton--noEdicion {
-  background-color: #940016;
+  background-color: variables.$alternate-color;
 }
-
 
 .mapa__puesto {
   text-align: center;

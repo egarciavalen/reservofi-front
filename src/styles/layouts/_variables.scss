@@ -1,8 +1,10 @@
 @use 'material';
 
 // Colores
-$background-primary-color: var(--mat-sys-primary-container);
-
+$primary-color: var(--mat-sys-primary-container);
+$alternate-color: #940016;
+$white-color: #ffffff;
+$form-error-color: var(--mat-form-field-error-text-color, var(--mat-sys-error));
 
 // Tamaños
 $p-font-size-mobile: 1.1rem;
@@ -44,3 +46,13 @@ $mapa-nombre-puesto-font-size-computer: 1.8rem;
 $content-min-height: 75vh; // Especifica lo mínimo que ocupará el contenido principal
 $input-width-mobile: 15rem;
 $canvas-max-width-mobile: 18rem;
+
+$dialog-min-width-mobile: 1rem;
+$dialog-max-width-mobile: 10rem;
+$dialog-min-width-not-mobile: 20rem;
+$dialog-max-width-not-mobile: 30rem;
+
+$dialog-reserva-min-width-mobile: 1rem;
+$dialog-reserva-max-width-mobile: 10rem;
+$dialog-reserva-min-width-not-mobile: 30rem;
+$dialog-reserva-max-width-not-mobile: 40rem;

@@ -1,10 +1,12 @@
+@use './../../../../styles/layouts/variables' as variables;
+
 .form__button--guardar, .form__button--cancelar {
   padding: 1.5rem;
 }
 .form__button--guardar {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
 .form__button--cancelar {
-  background-color: #940016;
+  background-color: variables.$alternate-color;
 }

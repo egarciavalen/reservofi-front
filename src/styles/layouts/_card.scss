@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+@use './mixins' as mixins;
+@use './variables' as variables;
+
+mat-card-title {
+  font-size: variables.$card-title-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$card-title-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$card-title-font-size-computer;
+  }
+}
+
+mat-card-content p {
+  font-size: variables.$card-content-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$card-content-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$card-content-font-size-computer;
+  }
+}

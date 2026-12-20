@@ -1,5 +1,7 @@
+@use './../../../../styles/layouts/variables' as variables;
+
 .form__button--individual {
   margin-block: 2rem;
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
   padding: 1.5rem;
 }

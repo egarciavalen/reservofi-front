@@ -2,7 +2,6 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 .footer {
-
   //Flex
   @include mixins.base-flex;
   flex-direction: column;
@@ -13,9 +12,10 @@
   padding-bottom: 1.7rem;
 
   // Colores
-  background-color: variables.$background-primary-color;
+  background-color: variables.$primary-color;
 
 
+  // Ejemplo de uso de @at-root
   // footer__text
   @at-root #{&}__text { 
     font-size: variables.$p-font-size-mobile;
@@ -29,6 +29,5 @@
     @include mixins.computer() {
       font-size: variables.$p-font-size-computer;
     }
-
   }
 }

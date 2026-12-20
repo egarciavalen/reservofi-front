@@ -4,25 +4,23 @@
 
 
 .dialogo {
-  --mat-dialog-container-max-width: 10rem;
-  --mat-dialog-container-min-width: 1rem;
+  --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
+  --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
 
   @include mixins.not-mobile {
-    --mat-dialog-container-max-width: 30rem;
-    --mat-dialog-container-min-width: 20rem;
-
+    --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
+    --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
   }
 }
 
 .dialogoReserva {
-  --mat-dialog-container-max-width: 10rem;
-  --mat-dialog-container-min-width: 1rem;
+  --mat-dialog-container-min-width: variables.$dialog-reserva-mix-width-mobile;
+  --mat-dialog-container-max-width: variables.$dialog-reserva-max-width-mobile;
 
   @include mixins.not-mobile {
-    --mat-dialog-container-max-width: 30rem;
-    --mat-dialog-container-min-width: 40rem;
-
-  }  
+    --mat-dialog-container-min-width: variables.$dialog-reserva-mix-width-not-mobile;
+    --mat-dialog-container-max-width: variables.$dialog-reserva-max-width-not-mobile;
+  } 
 }
 
 .mat-mdc-dialog-content {
@@ -31,5 +29,5 @@
 }
 
 .message__actions--button {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }

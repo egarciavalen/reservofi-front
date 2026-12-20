@@ -49,7 +49,7 @@ mat-card-header {
 
 mat-card-title {
   // Borde inferior
-  border-bottom: 0.3rem solid var(--mat-sys-primary-container);
+  border-bottom: 0.3rem solid variables.$primary-color;
 }
 
 mat-card-content {

@@ -72,7 +72,7 @@ mat-form-field {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  
+
   @include mixins.not-mobile {
     flex-direction: row;
     gap: 1rem;
@@ -80,7 +80,7 @@ mat-form-field {
 }
 
 .form__button--atras {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
   border: none;
   border-radius: 0.5rem;
 }
@@ -90,13 +90,13 @@ mat-form-field {
 }
 
 .form--validacion {
-  color: var(--mat-form-field-error-text-color, var(--mat-sys-error));;
+  color: variables.$form-error-color;
   text-align: center;
 }
 
 .mdc-button__label {
   /* Cambio de color de fondo de los botones; principalmente para aquellos del formulario */
-  color: white;
+  color: variables.$white-color;
 }
 
 .mat-mdc-form-field-icon-suffix {
@@ -107,7 +107,7 @@ mat-form-field {
 
 .mat-mdc-button > .mat-icon {
   // Para que el icono sea de color blanco
-  color: white;
+  color: variables.$white-color;
   // Para centrarlo dentro del botón
   padding-left: 0.7rem;
 }

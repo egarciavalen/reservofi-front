@@ -38,7 +38,7 @@
   // Se busca que la imagen ocupe todo el ancho del contenedor de forma responsive
   width: 100%;
   height: auto;
-  border: 0.3rem solid var(--mat-sys-primary-container);
+  border: 0.3rem solid variables.$primary-color;
 }
 
 /* Botón modo edición */
@@ -64,11 +64,11 @@
   margin-block: 0.5rem;
   padding-inline: 3rem;
   font-size: 1.3rem;
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
 .mapa__boton--edicion {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
 
 /* Puesto */
@@ -77,12 +77,12 @@
   // Posición absoluta para poder colocarse en base a sus coordenadas
   position: absolute;
   // Color de fondo
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 
 }
 
 .mapa__puesto--activo {
-  background-color: #940016;
+  background-color: variables.$alternate-color;
 }
 
 /* Leyenda */
@@ -97,14 +97,14 @@
  display: inline-block;
  width: 1.5rem;
  height: 1.5rem;
- border: 0.1rem solid #ffffff; 
+ border: 0.1rem solid variables.$white-color; 
  margin-left: 0.2rem;  
 }
 
 .mapa__leyenda--ocupado {
-  background-color: #940016;
+  background-color: variables.$alternate-color;
 }
 
 .mapa__leyenda--libre {
-  background-color: var(--mat-sys-primary-container);
+  background-color: variables.$primary-color;
 }
