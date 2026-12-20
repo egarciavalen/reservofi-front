@@ -9,9 +9,20 @@
 
   @include mixins.not-mobile {
     --mat-dialog-container-max-width: 30rem;
-    --mat-dialog-container-min-width: 15rem;
+    --mat-dialog-container-min-width: 20rem;
 
   }
+}
+
+.dialogoReserva {
+  --mat-dialog-container-max-width: 10rem;
+  --mat-dialog-container-min-width: 1rem;
+
+  @include mixins.not-mobile {
+    --mat-dialog-container-max-width: 30rem;
+    --mat-dialog-container-min-width: 40rem;
+
+  }  
 }
 
 .mat-mdc-dialog-content {

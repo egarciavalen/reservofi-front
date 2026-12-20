@@ -243,7 +243,7 @@ export class MapaVisor implements OnInit {
       );
     } else {
       const dialogRef = this.dialog.open(ReservaFormDialog, {
-        panelClass: 'dialogo',
+        panelClass: 'dialogoReserva',
         data: idPuesto,
       });
 
