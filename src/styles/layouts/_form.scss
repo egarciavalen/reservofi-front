@@ -66,6 +66,25 @@ mat-form-field {
   }
 }
 
+.form__container--atras {
+  @include mixins.base-flex;
+ 
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  @include mixins.not-mobile {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.form__button--atras {
+  background-color: var(--mat-sys-primary-container);
+  border: none;
+  border-radius: 0.5rem;
+}
+
 .form__input--ocultar {
   display: none;
 }

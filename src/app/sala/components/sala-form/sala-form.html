@@ -1,5 +1,11 @@
 <div class='container'>
-  <h1>Edición de salas</h1>
+
+  <div class='form__container--atras'>
+    <button class='form__button--atras' (click)='volverListadoSalas()'>
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+     <h1>Edición de salas</h1>
+  </div>
 
   @if (!idSala) {
     <p class='form__text'>Es necesario introducir una imagen en formato png o jpeg.</p>

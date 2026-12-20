@@ -4,13 +4,14 @@ import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } 
 import { InputText } from '../../../shared/components/form-controls/input-text/input-text';
 import { MatButtonModule } from '@angular/material/button';
 import { PuestoService } from '../../services/puesto-service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChooseDialog } from '../../../shared/components/dialogs/choose-dialog/choose-dialog';
 import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
+import { MatIcon } from '@angular/material/icon';
 
 type PuestoFormModel = {
   nombre: FormControl<string>;
@@ -18,7 +19,7 @@ type PuestoFormModel = {
 
 @Component({
   selector: 'app-puesto-form',
-  imports: [ReactiveFormsModule, CommonModule, InputText, MatButtonModule],
+  imports: [ReactiveFormsModule, CommonModule, InputText, MatButtonModule, MatIcon],
   templateUrl: './puesto-form.html',
   styleUrl: './puesto-form.scss',
 })
@@ -29,6 +30,7 @@ export class PuestoForm implements OnInit {
   private readonly puestoService = inject(PuestoService);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly sharedDialogs = inject(SharedDialogs);
+  private readonly router = inject(Router);
 
   // Inyección de los diálogos para mostrar mensajes al usuario
   readonly dialog = inject(MatDialog);
@@ -121,6 +123,9 @@ export class PuestoForm implements OnInit {
     this.abrirDialogoAviso('¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.');
   }
 
+  volverListadoPuestos() {
+    this.router.navigateByUrl('puesto/list');
+  }
 
   // *** GESTIÓN DE DIÁLOGOS ***
 

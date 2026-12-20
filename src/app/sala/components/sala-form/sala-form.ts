@@ -99,7 +99,6 @@ export class SalaForm implements OnInit {
     }
   }
 
-
   guardar() {
     // Validación de los campos
     this.isValidForm = false;
@@ -158,6 +157,10 @@ export class SalaForm implements OnInit {
       formData.append('imagen', this.salaGuardadoDTO.imagen);
     }
     return formData;
+  }
+
+  volverListadoSalas() {
+    this.router.navigateByUrl('sala/list');
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
