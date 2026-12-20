@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InputPassword } from './input-password';
+import { FormControl } from '@angular/forms';
 
 describe('InputPassword', () => {
   let component: InputPassword;
@@ -13,6 +14,8 @@ describe('InputPassword', () => {
 
     fixture = TestBed.createComponent(InputPassword);
     component = fixture.componentInstance;
+    // Valor por defecto para que no de problemas al crear el componente
+    fixture.componentRef.setInput('control', new FormControl(''));
     await fixture.whenStable();
   });
 

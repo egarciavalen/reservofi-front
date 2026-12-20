@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InputEmail } from './input-email';
+import { FormControl } from '@angular/forms';
 
 describe('InputEmail', () => {
   let component: InputEmail;
@@ -13,6 +14,8 @@ describe('InputEmail', () => {
 
     fixture = TestBed.createComponent(InputEmail);
     component = fixture.componentInstance;
+    // Valor por defecto para que no de problemas al crear el componente
+    fixture.componentRef.setInput('control', new FormControl(''));
     await fixture.whenStable();
   });
 
