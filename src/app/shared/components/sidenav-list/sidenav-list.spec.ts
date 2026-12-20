@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { SidenavList } from './sidenav-list';
+import { provideRouter } from '@angular/router';
 
 describe('SidenavList', () => {
   let component: SidenavList;
@@ -21,6 +22,7 @@ describe('SidenavList', () => {
       imports: [SidenavList],
       providers: [
         provideMockStore({ initialState }),
+        provideRouter([])
       ],
     }).compileComponents();
 

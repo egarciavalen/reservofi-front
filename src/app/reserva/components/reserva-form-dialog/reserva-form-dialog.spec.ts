@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { ReservaFormDialog } from './reserva-form-dialog';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 describe('ReservaFormDialog', () => {
   let component: ReservaFormDialog;
@@ -22,7 +23,9 @@ describe('ReservaFormDialog', () => {
       imports: [ReservaFormDialog],
       providers: [
         provideMockStore({ initialState }),
-        { provide: MAT_DIALOG_DATA, useValue: {} },     
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MatDialogRef, useValue: {} },
+        provideNativeDateAdapter()   
       ],
     }).compileComponents();
 

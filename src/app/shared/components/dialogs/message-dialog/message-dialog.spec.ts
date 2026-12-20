@@ -1,15 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MessageDialog } from './message-dialog';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 describe('MessageDialog', () => {
   let component: MessageDialog;
   let fixture: ComponentFixture<MessageDialog>;
 
-  
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MessageDialog],
+      providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }]
     }).compileComponents();
 
     fixture = TestBed.createComponent(MessageDialog);

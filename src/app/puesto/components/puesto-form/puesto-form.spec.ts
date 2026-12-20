@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { PuestoForm } from './puesto-form';
+import { provideRouter } from '@angular/router';
 
 describe('PuestoForm', () => {
   let component: PuestoForm;
@@ -21,6 +22,7 @@ describe('PuestoForm', () => {
       imports: [PuestoForm],
       providers: [
         provideMockStore({ initialState }),
+        provideRouter([])
       ],
     }).compileComponents();
 

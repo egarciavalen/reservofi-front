@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { InputDate } from './input-date';
 
 describe('InputDate', () => {
@@ -9,6 +9,7 @@ describe('InputDate', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [InputDate],
+      providers: [provideNativeDateAdapter()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InputDate);
