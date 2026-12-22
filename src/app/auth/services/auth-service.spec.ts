@@ -6,6 +6,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { LoginRequestDTO } from '../models/login-request.dto';
 import { LoginResponseDTO } from '../models/login-response.dto';
 import { environment } from '../../../environments/environment';
+import { RegistroRequestDTO } from '../models/registro-request';
+import { RegistroResponseDTO } from '../models/registro-response';
 
 describe('AuthService', () => {
   let authService: AuthService;
@@ -36,7 +38,7 @@ describe('AuthService', () => {
     // Arrange
 
     // Variables
-    const loginRequest: LoginRequestDTO =  new LoginRequestDTO('empleado@gmail.com', 'empleado123');
+    const loginRequestMock: LoginRequestDTO =  new LoginRequestDTO('empleado@gmail.com', 'empleado123');
     const loginResponseMock: LoginResponseDTO =  new LoginResponseDTO('123', '456', false);
     // Respuesta que se espera obtener
     let response: LoginResponseDTO | undefined;
@@ -44,7 +46,7 @@ describe('AuthService', () => {
     // Act
 
     // Se suscribe al servicio y se asigna la respusta
-    authService.login(loginRequest).subscribe(() => (response = loginResponseMock));
+    authService.login(loginRequestMock).subscribe(() => (response = loginResponseMock));
     // Se intercepta la petición, se revisa que se llame una vez y se obtiene una respuesta
     const request = httpMock.expectOne(environment.url + 'api/auth/login');
     // Con flush simulamos que devolvemos los datos definimos
@@ -53,11 +55,39 @@ describe('AuthService', () => {
     // Assert
 
     // Verificación que se haya mandado el request indicado
-    expect(request.request.body).toEqual(loginRequest);
+    expect(request.request.body).toEqual(loginRequestMock);
     // login -> POST
     expect(request.request.method).toBe('POST');
     // El mock del principio y la respuesta obtenida deben ser iguales; pues es lo que se establece en el flush
     expect(response).toEqual(loginResponseMock);
   });
 
+  it('Registro correcto', () => {
+
+    // Arrange
+
+    // Variables
+    const registroRequestMock: RegistroRequestDTO =  new RegistroRequestDTO('empleado', 'apellido1', 'apellido2', 'empleado@gmail.com', 'empleado123', false);
+    const registroResponseMock: RegistroResponseDTO =  new RegistroResponseDTO('empleado', 'apellido1', 'apellido2', 'empleado@gmail.com', false);
+    // Respuesta que se espera obtener
+    let response: RegistroResponseDTO | undefined;
+
+    // Act
+
+    // Se suscribe al servicio y se asigna la respusta
+    authService.register(registroRequestMock).subscribe(() => (response = registroResponseMock));
+    // Se intercepta la petición, se revisa que se llame una vez y se obtiene una respuesta
+    const request = httpMock.expectOne(environment.url + 'api/auth/register');
+    // Con flush simulamos que devolvemos los datos definimos
+    request.flush(registroResponseMock);
+
+    // Assert
+
+    // Verificación que se haya mandado el request indicado
+    expect(request.request.body).toEqual(registroRequestMock);
+    // login -> POST
+    expect(request.request.method).toBe('POST');
+    // El mock del principio y la respuesta obtenida deben ser iguales; pues es lo que se establece en el flush
+    expect(response).toEqual(registroResponseMock);
+  });
 });
