@@ -56,6 +56,8 @@ export class ReservaList {
     });
 
     this.administrador.set(this.isAdmin);
+
+    console.log(this.administrador())
     this.cargarReservas();
 
     // Configuración del searchValue
@@ -69,7 +71,7 @@ export class ReservaList {
 
     // Si NO es un administrador, recupera la lista entera de reservas
     if (!this.administrador()) {
-        const idUsuario = this.idUsuario;
+      const idUsuario = this.idUsuario;
         if (idUsuario != null) {
 
           // OBSERVABLE
@@ -89,7 +91,6 @@ export class ReservaList {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion('Ha ocurrido un error interno al recuperar el usuario.');
         }
     } else {
-
       // OBSERVABLE
       this.reservaService.findAllReservaVigente().subscribe({
         next: (reservas) => {

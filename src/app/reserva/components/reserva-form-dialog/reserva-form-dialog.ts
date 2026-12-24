@@ -111,6 +111,7 @@ export class ReservaFormDialog implements OnInit {
   guardar() {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
+
     if (this.reservaForm.invalid) {
       return;
     }
@@ -127,7 +128,7 @@ export class ReservaFormDialog implements OnInit {
 
     const usuarioReservado = this.usuarioConsultaDTOList().find(usuario => usuario.correoCorporativo == correoCorporativo);
     this.reservaDTO.idUsuario = usuarioReservado!.id;
-
+    
     // OBSERVABLE
     this.reservaService.create(this.reservaDTO).subscribe({
       next: () => {
