@@ -128,6 +128,7 @@ export class Register {
   });
 
   register() {
+
     this.isValidForm = false;
 
     // Si el formulario es inválido, no continúa el proceso

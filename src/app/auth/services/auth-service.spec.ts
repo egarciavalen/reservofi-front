@@ -24,13 +24,13 @@ describe('AuthService', () => {
     httpMock = TestBed.inject(HttpTestingController);
   });
 
-  it('AuthService creado correctamente', () => {
-    expect(authService).toBeTruthy();
-  });
-
   afterEach(() => {
     // Revisar que no quedan peticiones pendientes sin manejar
     httpMock.verify();
+  });
+
+  it('AuthService creado correctamente', () => {
+    expect(authService).toBeTruthy();
   });
 
   it('Login correcto', () => {

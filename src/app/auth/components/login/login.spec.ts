@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { Login } from './login';
-import {vi} from 'vitest';
+import {Mock, vi} from 'vitest';
 import { LoginResponseDTO } from '../../models/login-response.dto';
 import { Store } from '@ngrx/store';
 
@@ -9,7 +9,7 @@ describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
   let store : Store;
-
+  let storeSpy: Mock;
 
   const initialState = 
   { loginApp: {
@@ -22,6 +22,10 @@ describe('Login', () => {
   }
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+
     await TestBed.configureTestingModule({
       imports: [Login],
       providers: [
@@ -29,8 +33,9 @@ describe('Login', () => {
       ],
     }).compileComponents();
 
-    // Se recupera el store para revisar si se lanza el dispatch
+    // Se recupera el store para revisar si se lanza el dispatch (mock)
     store = TestBed.inject(Store);
+    storeSpy = vi.spyOn(store, "dispatch");
 
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
@@ -44,7 +49,6 @@ describe('Login', () => {
   it('Formulario de login enviado correctamente', () => {
 
     //Arrange
-    const storeSpy = vi.spyOn(store, "dispatch");
     component.loginForm.setValue({correoCorporativo: 'empleado@gmail.com', contrasenia: 'empleado'});
     const compiled: HTMLElement = fixture.nativeElement;
     const formButton = compiled.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -57,8 +61,8 @@ describe('Login', () => {
   });
 
   it('Formulario de login enviado con errores, no se llama al store', () => {
+
     // Arrange
-    const storeSpy = vi.spyOn(store, "dispatch");
     component.loginForm.setValue({correoCorporativo: '', contrasenia: ''});
     const compiled: HTMLElement = fixture.nativeElement;
     const formButton = compiled.querySelector('button[type="submit"]') as HTMLButtonElement;
