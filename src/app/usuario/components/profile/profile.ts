@@ -180,6 +180,8 @@ export class Profile implements OnInit {
 
     const formValue = this.profileForm.getRawValue();
 
+    console.log(formValue);
+
     // Por defecto, se mandará el usuario marcado como activo
     this.profileValue = new UsuarioGuardadoDTO(
       formValue.nombre,

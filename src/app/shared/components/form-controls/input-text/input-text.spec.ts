@@ -19,7 +19,7 @@ describe('InputText', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('InputText creado correctamente', () => {
     expect(component).toBeTruthy();
   });
 });

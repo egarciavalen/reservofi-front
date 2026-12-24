@@ -20,7 +20,7 @@ describe('InputDate', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('InputDate creado correctamente', () => {
     expect(component).toBeTruthy();
   });
 });

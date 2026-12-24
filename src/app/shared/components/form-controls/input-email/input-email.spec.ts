@@ -19,7 +19,7 @@ describe('InputEmail', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('InputEmail creado correctamente', () => {
     expect(component).toBeTruthy();
   });
 });

@@ -19,7 +19,7 @@ describe('InputPassword', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('InputPassword creado correctamente', () => {
     expect(component).toBeTruthy();
   });
 });

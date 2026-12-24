@@ -36,7 +36,7 @@ describe('PuestoList', () => {
     expect(component).toBeTruthy();
   });
 
-  it('Recuperación del listado de puestos del usuario', () => {
+  it('Recuperación del listado de puestos del administrador', () => {
 
     //Arrange (realizado en el beforeEach)
 

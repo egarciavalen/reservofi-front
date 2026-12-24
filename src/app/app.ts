@@ -11,6 +11,4 @@ import { SidenavList } from './shared/components/sidenav-list/sidenav-list';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('reservofi-front');
-}
+export class App {}
