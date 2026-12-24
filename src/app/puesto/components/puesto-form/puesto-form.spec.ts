@@ -14,7 +14,7 @@ describe('PuestoForm', () => {
   const initialState = 
   { loginApp: {
     request: {correoCorporativo: '', contrasenia: ''},
-    response: {idUsuario: '', idToken: '', isAdmin: false},
+    response: {idUsuario: '', token: '', isAdmin: false},
     loading: false,
     loaded: false,
     error: null

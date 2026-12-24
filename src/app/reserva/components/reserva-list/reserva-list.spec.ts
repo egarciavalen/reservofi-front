@@ -18,7 +18,7 @@ describe('ReservaList', () => {
   const initialState = 
   { loginApp: {
     request: {correoCorporativo: '', contrasenia: ''},
-    response: {idUsuario: '1', idToken: '', isAdmin: false},
+    response: {idUsuario: '1', token: '', isAdmin: false},
     loading: false,
     loaded: false,
     error: null
@@ -64,7 +64,7 @@ describe('ReservaList', () => {
     const initialState = 
     { loginApp: {
       request: {correoCorporativo: '', contrasenia: ''},
-      response: {idUsuario: '1', idToken: '', isAdmin: false},
+      response: {idUsuario: '1', token: '', isAdmin: false},
       loading: false,
       loaded: false,
       error: null
@@ -112,7 +112,7 @@ describe('ReservaList', () => {
     const initialState = 
     { loginApp: {
       request: {correoCorporativo: '', contrasenia: ''},
-      response: {idUsuario: '1', idToken: '', isAdmin: true},
+      response: {idUsuario: '1', token: '', isAdmin: true},
       loading: false,
       loaded: false,
       error: null

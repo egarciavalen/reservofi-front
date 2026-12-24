@@ -57,7 +57,6 @@ export class ReservaList {
 
     this.administrador.set(this.isAdmin);
 
-    console.log(this.administrador())
     this.cargarReservas();
 
     // Configuración del searchValue

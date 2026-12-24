@@ -102,14 +102,13 @@ export class SalaForm implements OnInit {
   guardar() {
     // Validación de los campos
     this.isValidForm = false;
+
     if (this.salaForm.invalid) {
       return;
     }
     this.isValidForm = true;
-
     // Creación de un FormData con la información necesaria
     const formData: FormData = this.getFormData();
-
 
     if (this.idSala) {
       // Actualización

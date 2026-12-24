@@ -9,7 +9,7 @@ describe('Home', () => {
   const initialState = 
   { loginApp: {
     request: {correoCorporativo: '', contrasenia: ''},
-    response: {idUsuario: '', idToken: '', isAdmin: true},
+    response: {idUsuario: '', token: '', isAdmin: true},
     loading: false,
     loaded: false,
     error: null
