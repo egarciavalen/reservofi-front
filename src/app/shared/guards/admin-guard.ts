@@ -4,7 +4,7 @@ import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
 
 
-export const adminGuard: CanActivateFn = (route: ActivatedRouteSnapshot, RouterStateSnapshot) => {
+export const adminGuard: CanActivateFn = () => {
 
   // Inyección de dependencias
   const router = inject(Router);

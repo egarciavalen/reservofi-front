@@ -29,7 +29,10 @@ describe('MapaVisor', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('MapaVisor creado correctamente', () => {
     expect(component).toBeTruthy();
   });
+
+  // TODO: pendiente
+  
 });
