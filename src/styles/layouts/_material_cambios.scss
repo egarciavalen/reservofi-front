@@ -1,0 +1,11 @@
+
+@use './variables' as variables;
+
+html {
+  height: 100%;
+}
+
+.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-cabecera;
+  color: variables.$color-texto-alternativo;
+}

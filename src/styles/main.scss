@@ -1,6 +1,5 @@
 // El archivo main.scss actúa como "punto común" entre los diferentes parciales
 
-@use 'layouts/material'; // Material es el primero que va, se sobreescriben los estilos a partir de este
 @use 'layouts/general'; // Elementos CSS generales
 @use 'layouts/form'; // Formularios en la aplicación
 @use 'layouts/card'; // Cards en la aplicación
@@ -8,3 +7,7 @@
 @use 'layouts/table'; // Tablas en la aplicación
 @use 'layouts/dialogs'; // Diálogos en la aplicación
 @use 'layouts/mapa'; // Gestión del mapa
+@use 'layouts/footer'; // Gestión del footer
+@use 'layouts/header'; // Gestión del header
+
+@use 'layouts/material_cambios'; // Cambios aplicados sobre Angular Material

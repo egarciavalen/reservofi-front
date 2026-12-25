@@ -1,0 +1,6 @@
+@use './../../../../styles/layouts/variables' as variables;
+
+
+.sidenav__link {
+  color: variables.$color-texto-alternativo; 
+}
