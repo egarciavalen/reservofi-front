@@ -1,39 +1,39 @@
-<header class="header">
+<header class='header'>
 
-  <mat-toolbar class="header__toolbar">
+  <mat-toolbar class='header__toolbar'>
 
     <!-- Scroll + nombre de la web -->
-    <div class="header__toolbar--left">
-      <div class="header__icon">
-        <button mat-icon-button (click)="onToggleSidenav()">
+    <div class='header__toolbar--left'>
+      <div class='header__icon'>
+        <button mat-icon-button (click)='onToggleSidenav()'>
               <mat-icon>menu</mat-icon>
           </button>
       </div>
-      <p class="header__text">Reservofi</p>
+      <p class='header__text'>Reservofi</p>
     </div>
 
     <!-- Botones con las opciones -->
-    <div class="header__toolbar--right">
+    <div class='header__toolbar--right'>
       @if(!autenticado()) {
-        <button class="header__button" matButton='filled' (click)='home()'>Inicio</button>
-        <button class="header__button" matButton='filled' (click)='login()'>Iniciar sesión</button>
-        <button class="header__button" matButton='filled' (click)='register()'>Registro</button>
+        <button class='header__button' routerLink='/home' routerLinkActive='active-link' matButton='filled'>Inicio</button>
+        <button class='header__button' routerLink='/login' routerLinkActive='active-link' matButton='filled'>Iniciar sesión</button>
+        <button class='header__button' routerLink='/register' routerLinkActive='active-link' matButton='filled'>Registro</button>
       }
 
       @if(autenticado()) {
-        <button class="header__button" matButton='filled' (click)='home()'>Inicio</button>
-        <button class="header__button" matButton='filled' (click)='map()'>Mapa</button>
-        <button class="header__button" matButton='filled' (click)='reservaList()'>Reservas</button>    
+        <button class='header__button' routerLink='/home' routerLinkActive='active-link' matButton='filled'>Inicio</button>
+        <button class='header__button' routerLink='/mapa' routerLinkActive='active-link' matButton='filled'>Mapa</button>
+        <button class='header__button' routerLink='/reserva/list' routerLinkActive='active-link' matButton='filled'>Reservas</button>    
 
         <!-- Opciones de menú exclusivas para administradores -->
         @if (administrador()) {
-          <button class="header__button" matButton='filled' (click)='puestoList()'>Puestos</button>
-          <button class="header__button" matButton='filled' (click)='salaList()'>Salas</button>
-          <button class="header__button" matButton='filled' (click)='usuarioList()'>Usuarios</button>
+          <button class='header__button' routerLink='/puesto/list' routerLinkActive='active-link' matButton='filled'>Puestos</button>
+          <button class='header__button' routerLink='/sala/list' routerLinkActive='active-link' matButton='filled'>Salas</button>
+          <button class='header__button' routerLink='/usuario/list' routerLinkActive='active-link' matButton='filled'>Usuarios</button>
         }
 
-        <button class="header__button" matButton='filled' (click)='profile()'>Perfil</button>
-        <button class="header__button" matButton='filled' (click)='logout()'>Cerrar sesión</button>
+        <button class='header__button' routerLink='/usuario/profile' routerLinkActive='active-link' matButton='filled'>Perfil</button>
+        <button class='header__button' matButton='filled' (click)='logout()'>Cerrar sesión</button>
       }
     </div>
   </mat-toolbar>
