@@ -2,16 +2,11 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 // CSS que tengo que indicar aquí porque si no Angular Material lo sobreescribe
-.header__button {
+.header__a {
   // Por defecto se toma como referencia el formato de móvil
   display: none;
 
   @include mixins.computer {
     display: initial;
   }
-}
-
-button.header__button:focus-visible {
-  background-color: variables.$color-seleccion;
-
 }

@@ -30,23 +30,19 @@
   font-size: 1.5rem;
 }
 
-.header__a {
-  // Por defecto se toma como referencia el formato de móvil
-  display: none;
+// Opciones asociadas a los botones
 
-  @include mixins.computer {
-    display: initial;
-  }
+a[href]:focus-visible { // Accesibilidad por teclado
+  outline: 0.2rem solid variables.$color-accion-principal;
+  outline-offset: -3px;
 }
 
-// Opciones para cuando se marca el botón actual
-
-a.header__a:focus-visible {
-  background-color: variables.$color-seleccion;
+a.header__a {
+  padding-top: 1rem;
+  padding-bottom: 0.8rem;  
 }
 
-
-a.header__a.active-link:not(:disabled) {
+a.header__a.active-link:not(:disabled) { // Enlace activo
   background-color: variables.$color-accion-principal;
   border-radius: 0.3rem;
   font-weight: bold;
