@@ -63,7 +63,7 @@ describe('SidenavList', () => {
     await fixture.whenStable();
 
     const compiled: HTMLElement = fixture.nativeElement;
-    const spanList = compiled.querySelectorAll('.sidenav__link') as NodeListOf<HTMLSpanElement>;
+    const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
 
     // Act (no requiere hacer nada)
 
@@ -94,7 +94,7 @@ describe('SidenavList', () => {
     await fixture.whenStable();
 
     const compiled: HTMLElement = fixture.nativeElement;
-    const spanList = compiled.querySelectorAll('.sidenav__link') as NodeListOf<HTMLSpanElement>;
+    const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
 
     // Act (no requiere hacer nada)
 
@@ -126,7 +126,7 @@ describe('SidenavList', () => {
     await fixture.whenStable();
 
     const compiled: HTMLElement = fixture.nativeElement;
-    const spanList = compiled.querySelectorAll('.sidenav__link') as NodeListOf<HTMLSpanElement>;
+    const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
 
     // Act (no requiere hacer nada)
 

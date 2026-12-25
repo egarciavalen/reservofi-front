@@ -1,12 +1,12 @@
 import { Component, EventEmitter, inject, OnInit, Output, signal, WritableSignal } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { logout } from '../../../auth/state/actions';
 
 @Component({
   selector: 'app-sidenav-list',
-  imports: [MatListModule, RouterLink],
+  imports: [MatListModule, RouterLink, RouterLinkActive],
   templateUrl: './sidenav-list.html',
   styleUrl: './sidenav-list.scss',
 })
