@@ -21,7 +21,7 @@ describe('Header', () => {
 
     // Limpiar los mocks
     vi.resetAllMocks();
-    
+
     await TestBed.configureTestingModule({
       imports: [Header],
       providers: [
@@ -45,7 +45,6 @@ describe('Header', () => {
 
   it('Header muestra las opciones de usuario no autenticados', async () => {
     
-    //Arrange
     //Arrange (separado para indicar estado inicial)
     const initialState = 
     { loginApp: {
@@ -76,7 +75,6 @@ describe('Header', () => {
 
   it('Header muestra las opciones de usuario autenticados no administradores', async () => {
     
-    //Arrange
     //Arrange (separado para indicar estado inicial)
     const initialState = 
     { loginApp: {
@@ -109,7 +107,6 @@ describe('Header', () => {
 
   it('Header muestra las opciones de usuario autenticados administradores', async () => {
     
-    //Arrange
     //Arrange (separado para indicar estado inicial)
     const initialState = 
     { loginApp: {

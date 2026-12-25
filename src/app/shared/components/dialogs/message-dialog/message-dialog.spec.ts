@@ -19,7 +19,22 @@ describe('MessageDialog', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('MessageDialog creado correctamente', () => {
     expect(component).toBeTruthy();
   });
+
+  it('MessageDialog dispone de un botón aceptar', () => {
+
+    //Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const botonAceptar = compiled.querySelector('button') as HTMLButtonElement;
+
+    // Act (no requiere hacer nada)
+
+    // Assert
+    expect(botonAceptar).not.toBeNull;
+    // botonesList[0] sería el menu
+    expect(botonAceptar.textContent).toContain('Aceptar');
+  });
+
 });

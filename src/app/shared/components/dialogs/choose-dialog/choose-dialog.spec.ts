@@ -18,7 +18,23 @@ describe('ChooseDialog', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('ChooseDialog creado correctamente', () => {
     expect(component).toBeTruthy();
   });
+
+  it('ChooseDialog dispone de una sección con botones', () => {
+
+    //Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const botonesList = compiled.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
+
+    // Act (no requiere hacer nada)
+
+    // Assert
+    expect(botonesList.length).toBe(2);
+    // botonesList[0] sería el menu
+    expect(botonesList[0].textContent).toContain('Cancelar');
+    expect(botonesList[1].textContent).toContain('Aceptar');
+  });
+
 });
