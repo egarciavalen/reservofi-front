@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Register } from './register';
 import { AuthService } from '../../services/auth-service';
-import { Mock } from '@vitest/spy';
 import { of } from 'rxjs';
 import { RegistroResponseDTO } from '../../models/registro-response';
 

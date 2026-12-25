@@ -1,63 +1,73 @@
 <div class='container'>
-  
-  <h1>Registro</h1>
 
-  @if(registerForm) {
-    <form [formGroup]='registerForm' (ngSubmit)='register()'>
-   
-      <!-- Nombre -->
-      <section>
-        <app-input-text
-          label='Nombre'
-          [control]='nombre'
-          type='text'
-          errorMessage='Nombre no es válido'>
-        </app-input-text>
-      </section>
+  <div class='container__form'>
 
-      <!-- Primer apellido -->
-      <section>
-        <app-input-text
-          label='Primer apellido'
-          [control]='primerApellido'
-          type='text'
-          errorMessage='Primer apellido no es válido'>
-        </app-input-text>
-      </section>
+    <h1>Registro</h1>
 
-      <!-- Segundo apellido -->
-      <section>
-        <app-input-text
-          label='Segundo apellido'
-          [control]='segundoApellido'
-          type='text'
-          errorMessage='Segundo apellido no es válido'>
-        </app-input-text>
-      </section>
+    @if(registerForm) {
+      <form [formGroup]='registerForm' (ngSubmit)='register()'>
+    
+        <p class='form__subtitle'>La contraseña ha de tener al menos 5 caracteres.</p>
+        <p class='form__subtitle'>Una vez creada la cuenta, un administrador debe darle de alta en el sistema.</p>
+        <!-- Nombre -->
+        <section>
+          <app-input-text
+            label='Nombre'
+            [control]='nombre'
+            type='text'
+            errorMessage='Nombre no es válido'>
+          </app-input-text>
+        </section>
 
-      <!-- Correo corporativo -->
-      <section>
-        <app-input-email
-          label='Correo'
-          [control]='correoCorporativo'
-          placeholder='ejemplo@email.com'
-          errorMessage='El correo electrónico introducido no es válido'
-        ></app-input-email>
-      </section> 
+        <!-- Primer apellido -->
+        <section>
+          <app-input-text
+            label='Primer apellido'
+            [control]='primerApellido'
+            type='text'
+            errorMessage='Primer apellido no es válido'>
+          </app-input-text>
+        </section>
 
-      <!-- Contraseña -->
-      <section>
-        <app-input-password
-          label='Contraseña'
-          [control]='contrasenia'
-          errorMessage='La contraseña no tiene un formato válido'
-        ></app-input-password>
-      </section>
+        <!-- Segundo apellido -->
+        <section>
+          <app-input-text
+            label='Segundo apellido'
+            [control]='segundoApellido'
+            type='text'
+            errorMessage='Segundo apellido no es válido'>
+          </app-input-text>
+        </section>
 
-      <!-- Botón para enviar la información -->
-      <section class='form__section--align'>
-        <button class='form__button--individual' matButton type='submit'>Registrar usuario</button>
-      </section>
-    </form>
-  }
+        <!-- Correo corporativo -->
+        <section>
+          <app-input-email
+            label='Correo'
+            [control]='correoCorporativo'
+            placeholder='ejemplo@email.com'
+            errorMessage='El correo electrónico introducido no es válido'
+          ></app-input-email>
+        </section> 
+
+        <!-- Contraseña -->
+        <section>
+          <app-input-password
+            label='Contraseña'
+            [control]='contrasenia'
+            errorMessage='La contraseña no tiene un formato válido'
+          ></app-input-password>
+        </section>
+
+        <!-- Botón para enviar la información -->
+        <section class='form__section--align'>
+          <button class='form__button--individual' matButton type='submit'>Registrar usuario</button>
+        </section>
+
+        <div class="form__container--link">
+          <a class="form__link" routerLink="/login">¿Ya tiene cuenta? Inicie sesión</a>
+        </div>
+
+      </form>
+    }
+  </div>
 </div>

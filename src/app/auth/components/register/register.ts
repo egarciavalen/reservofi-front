@@ -15,6 +15,7 @@ import { RegistroRequestDTO } from '../../models/registro-request';
 import { AuthService } from '../../services/auth-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
+import { RouterLink } from '@angular/router';
 
 type RegisterFormModel = {
   nombre: FormControl<string>;
@@ -33,6 +34,7 @@ type RegisterFormModel = {
     InputPassword,
     InputText,
     MatButtonModule,
+    RouterLink
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss',
