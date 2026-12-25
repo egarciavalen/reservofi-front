@@ -1,74 +1,85 @@
 <div class='container'>
   
-  <h1>Perfil</h1>
+  <div class='container__form'>
 
-  @if(profileForm) {
 
-    <!-- NO se deja actualizar el correo electrónico al ser el identificador principal del usuario -->
-     
-    <form class='form' [formGroup]='profileForm' (ngSubmit)='save()'>
-      <!-- Nombre -->
-      <section>
-        <app-input-text
-          label='Nombre'
-          [control]='nombre'
-          type='text'
-          errorMessage='Nombre no es válido'>
-        </app-input-text>
-      </section>
+    @if(profileForm) {
 
-      <!-- Primer apellido -->
-      <section>
-        <app-input-text
-          label='Primer apellido'
-          [control]='primerApellido'
-          type='text'
-          errorMessage='Primer apellido no es válido'>
-        </app-input-text>
-      </section>
+      <!-- NO se deja actualizar el correo electrónico al ser el identificador principal del usuario -->
+      
+      <form class='form' [formGroup]='profileForm' (ngSubmit)='save()'>
 
-      <!-- Segundo apellido -->
-      <section>
-        <app-input-text
-          label='Segundo apellido'
-          [control]='segundoApellido'
-          type='text'
-          errorMessage='Segundo apellido no es válido'>
-        </app-input-text>
-      </section>
+        <h2>Perfil</h2>
 
-      <!-- Contraseña original-->
-      <section>
-        <app-input-password
-          label='Contraseña'
-          [control]='contrasenia'
-          errorMessage='La contraseña no tiene un formato válido'
-        ></app-input-password>
-      </section>
+        <div class='form__container--section'>
 
-      <!-- Contraseña nueva-->
-      <section>
-        <app-input-password
-          label='Nueva contraseña'
-          [control]='contraseniaNueva'
-          errorMessage='La contraseña no tiene un formato válido'
-        ></app-input-password>
-      </section>
+          <!-- Nombre -->
+          <section>
+            <app-input-text
+              label='Nombre'
+              [control]='nombre'
+              type='text'
+              errorMessage='Nombre no es válido'>
+            </app-input-text>
+          </section>
 
-      <!-- Estos dos últimos campos son opcionales; el usuario puede no cambiar la contraseña si no lo desea -->
-      <!-- Repetir contraseña nueva -->
-      <section>
-        <app-input-password
-          label='Repetir contraseña'
-          [control]='contraseniaNuevaRepetida'
-          errorMessage='La contraseña no tiene un formato válido'
-        ></app-input-password>
-      </section>
+          <div class='form__container--apellidos'>
+            <!-- Primer apellido -->
+            <section>
+              <app-input-text
+                label='Primer apellido'
+                [control]='primerApellido'
+                type='text'
+                errorMessage='Primer apellido no es válido'>
+              </app-input-text>
+            </section>
 
-      <!-- Botón para enviar la información -->
-      <section class='form__section--align'>
-        <button class='form__button--individual' matButton type='submit'>Actualizar</button>
-      </section>
-    </form>
-  }
+            <!-- Segundo apellido -->
+            <section>
+              <app-input-text
+                label='Segundo apellido'
+                [control]='segundoApellido'
+                type='text'
+                errorMessage='Segundo apellido no es válido'>
+              </app-input-text>
+            </section>
+          </div>
+          
+          <!-- Contraseña original-->
+          <section>
+            <app-input-password
+              label='Contraseña'
+              [control]='contrasenia'
+              errorMessage='La contraseña no tiene un formato válido'
+            ></app-input-password>
+          </section>
+
+          <!-- Contraseña nueva-->
+          <section>
+            <app-input-password
+              label='Nueva contraseña'
+              [control]='contraseniaNueva'
+              errorMessage='La contraseña no tiene un formato válido'
+            ></app-input-password>
+          </section>
+
+          <!-- Estos dos últimos campos son opcionales; el usuario puede no cambiar la contraseña si no lo desea -->
+          <!-- Repetir contraseña nueva -->
+          <section>
+            <app-input-password
+              label='Repetir contraseña'
+              [control]='contraseniaNuevaRepetida'
+              errorMessage='La contraseña no tiene un formato válido'
+            ></app-input-password>
+          </section>
+
+          <!-- Botón para enviar la información -->
+          <section class='form__section--align'>
+            <button class='form__button--individual' matButton type='submit'>Actualizar</button>
+          </section>
+
+        </div>
+      </form>
+    }
+  </div>
 </div>
