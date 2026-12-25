@@ -1,7 +1,9 @@
 @use './../../../../styles/layouts/variables' as variables;
 
-.form__button--individual {
-  margin-block: 2rem;
-  background-color: variables.$primary-color;
-  padding: 1.5rem;
+@use '@angular/material' as mat;
+
+mat-form-field {
+  @include mat.form-field-overrides((
+    error-text-color: #d84315,
+  ));
 }

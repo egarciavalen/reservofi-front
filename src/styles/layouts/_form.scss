@@ -1,5 +1,6 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
+@use '@angular/material' as mat;
 
 /* CSS relativo a los formularios */
 
@@ -10,16 +11,62 @@ mat-form-field {
   @include mixins.not-mobile {
     max-width: initial;
   }
+
+  @include mat.form-field-overrides((
+    error-text-color: variables.$color-error-ocupado
+  ));
+}
+
+mat-label {
+  font-size: 1.2rem;
+}
+
+button {
+  // Valor por defecto para el icono del ojo
+  background-color: variables.$color-superficie;
+}
+
+.container__form {
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border: 0.15rem solid variables.$color-texto-secundario;
+  border-radius: 1rem;
+}
+
+.form__reservofi {
+  color: variables.$color-accion-principal;
 }
 
 .form {
   /* Alineación de los campos */
   @include mixins.base-flex;
   flex-direction: column;
+
+}
+
+.form__reservofi {
+  color: variables.$color-accion-principal;
+  margin-bottom: -0.5rem;
+}
+
+.form__title {
+  margin-bottom: -1rem;
+}
+
+.form__subtitle {
+  margin-bottom: 0rem;
+  color: variables.$color-texto-secundario;
+
+  font-size: 0.9rem;
 }
 
 .form__text {
   text-align: center;
+}
+
+.form__reservofi {
+  color: variables.$color-accion-principal;
 }
 
 .form__section--align {
@@ -79,6 +126,21 @@ mat-form-field {
   }
 }
 
+.form__container--link {
+  margin-block: 1rem;
+}
+
+.form__link {
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: variables.$color-accion-principal;
+}
+
+.form__link:hover {
+  text-decoration: underline;
+}
+
+
 .form__button--atras {
   background-color: variables.$primary-color;
   border: none;
@@ -89,26 +151,18 @@ mat-form-field {
   display: none;
 }
 
-.form--validacion {
+.form__validacion--image {
   color: variables.$form-error-color;
   text-align: center;
 }
 
-.mdc-button__label {
-  /* Cambio de color de fondo de los botones; principalmente para aquellos del formulario */
-  color: variables.$white-color;
+button.form__button--individual {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  padding-block: 1.5rem;
+  padding-inline: 5rem;
+  border-radius: 0.5rem;
 }
 
-.mat-mdc-form-field-icon-suffix {
-  /* Para que haya separación entre el icono del ojo con el borde del campo contraseña */
-  /* En el CSS propio del input-password no funciona bien */
-  margin-right: 1rem;
-}
 
-.mat-mdc-button > .mat-icon {
-  // Para que el icono sea de color blanco
-  color: variables.$white-color;
-  // Para centrarlo dentro del botón
-  padding-left: 0.7rem;
-}
 

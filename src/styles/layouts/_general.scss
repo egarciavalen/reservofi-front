@@ -8,7 +8,8 @@ html {
   height: 100%;
   background-color: variables.$color-fondo;
   font-family: variables.$tipografia-base;
-
+  color: variables.$color-texto-principal;
+  
   @include mat.button-overrides((
     filled-container-color: variables.$color-fondo,
     filled-label-text-color: variables.$color-texto-alternativo

@@ -42,7 +42,7 @@
 
           @if(imagen.errors) {
             @if (imagen.errors && isValidForm != null && !isValidForm) {
-                <div [ngClass]="'form--validacion'">
+                <div [ngClass]="'form__validacion--image'">
                   @if (imagen.errors['required']) {
                     <div>La imagen es obligatoria</div> 
                   }

@@ -7,6 +7,7 @@ import { InputPassword } from '../../../shared/components/form-controls/input-pa
 import {MatButtonModule} from '@angular/material/button';
 import { Store } from '@ngrx/store';
 import { login } from '../../state/actions';
+import { RouterLink } from '@angular/router';
 
 
 type LoginFormModel = {
@@ -16,7 +17,7 @@ type LoginFormModel = {
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, CommonModule, InputEmail, InputPassword, MatButtonModule],
+  imports: [ReactiveFormsModule, CommonModule, InputEmail, InputPassword, MatButtonModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

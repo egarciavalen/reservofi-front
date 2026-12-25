@@ -1,34 +1,44 @@
 <div class='container'>
 
-  <h1>Reservofi</h1>
+  <div class='container__form'>
 
-  @if(loginForm) {
+    <h1 class='form__reservofi'>Reservofi</h1>
 
-    <form class='form' [formGroup]='loginForm' (ngSubmit)='login()'>
+    @if(loginForm) {
 
-      <!-- Correo corporativo -->
-      <section>
-        <app-input-email
-          label='Correo'
-          [control]='correoCorporativo'
-          placeholder='ejemplo@email.com'
-          errorMessage='El correo electrónico introducido no es válido'
-        ></app-input-email>
-      </section> 
+      <form class='form' [formGroup]='loginForm' (ngSubmit)='login()'>
 
-      <!-- Contraseña -->
-      <section>
-        <app-input-password
-          label='Contraseña'
-          [control]='contrasenia'
-          errorMessage='La contraseña no tiene un formato válido'
-        ></app-input-password>
-      </section>
+        <h2 class='form__title'>Iniciar sesión</h2>
+        <p class='form__subtitle'>Gestiona tus espacios de trabajo.</p>
 
-      <!-- Botón para enviar la información -->
-      <section class='form__section--align'>
-        <button class='form__button--individual' matButton type='submit'>Iniciar sesión</button>
-      </section>
-  </form>
-  }
+        <!-- Correo corporativo -->
+        <section>
+          <app-input-email
+            label='Correo'
+            [control]='correoCorporativo'
+            placeholder='ejemplo@email.com'
+            errorMessage='El correo electrónico introducido no es válido'
+          ></app-input-email>
+        </section> 
+
+        <!-- Contraseña -->
+        <section>
+          <app-input-password
+            label='Contraseña'
+            [control]='contrasenia'
+            errorMessage='La contraseña no tiene un formato válido'
+          ></app-input-password>
+        </section>
+
+        <!-- Botón para enviar la información -->
+        <section class='form__section--align'>
+          <button class='form__button--individual' matButton type='submit'>Iniciar sesión</button>
+        </section>
+
+        <div class="form__container--link">
+          <a class="form__link" routerLink="/register">¿No tiene cuenta? Regístrese aquí</a>
+        </div>
+    </form>
+    }
+  </div>
 </div>
