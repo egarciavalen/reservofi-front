@@ -32,17 +32,18 @@ button {
   padding-block: 1rem;
   border: 0.15rem solid variables.$color-texto-secundario;
   border-radius: 1rem;
+
+  @include mixins.tablet {
+    min-width: 20rem;
+  }
+
+  @include mixins.computer {
+    min-width: 25rem;
+  }
 }
 
 .form__reservofi {
   color: variables.$color-accion-principal;
-}
-
-.form {
-  /* Alineación de los campos */
-  @include mixins.base-flex;
-  flex-direction: column;
-
 }
 
 .form__reservofi {
@@ -59,6 +60,14 @@ button {
   color: variables.$color-texto-secundario;
 
   font-size: 1rem;
+
+  @include mixins.not-mobile {
+    font-size: 1.1rem;
+  }
+}
+
+.form__subtitle--margin {
+  margin-bottom: -1rem;
 }
 
 .form__text {
@@ -74,6 +83,30 @@ button {
   justify-content: center;
 }
 
+.form__container--section {
+  @include mixins.base-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.form__container--apellidos {
+
+  @include mixins.not-mobile {
+    @include mixins.base-flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.form__container--apellidos .mdc-text-field {
+  @include mixins.not-mobile {
+    min-width: initial;
+  }
+}
+
+
 .form__container--button {
   @include mixins.base-flex;
   flex-direction: column;
@@ -87,6 +120,15 @@ button {
     flex-direction: row;
     gap: 2rem;
   }
+}
+
+// Para la gestión del ancho de inputs en formularios
+.mdc-text-field {
+
+  @include mixins.not-mobile {
+    min-width: 27.5rem;
+  }
+
 }
 
 .form__image {

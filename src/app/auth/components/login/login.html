@@ -11,30 +11,33 @@
         <h2 class='form__title'>Iniciar sesión</h2>
         <p class='form__subtitle'>Gestiona tus espacios de trabajo.</p>
 
-        <!-- Correo corporativo -->
-        <section>
-          <app-input-email
-            label='Correo'
-            [control]='correoCorporativo'
-            placeholder='ejemplo@email.com'
-            errorMessage='El correo electrónico introducido no es válido'
-          ></app-input-email>
-        </section> 
+        <div class='form__container--section'>
 
-        <!-- Contraseña -->
-        <section>
-          <app-input-password
-            label='Contraseña'
-            [control]='contrasenia'
-            errorMessage='La contraseña no tiene un formato válido'
-          ></app-input-password>
-        </section>
+          <!-- Correo corporativo -->
+          <section>
+            <app-input-email
+              label='Correo'
+              [control]='correoCorporativo'
+              placeholder='ejemplo@email.com'
+              errorMessage='El correo electrónico introducido no es válido'
+            ></app-input-email>
+          </section> 
 
-        <!-- Botón para enviar la información -->
-        <section class='form__section--align'>
-          <button class='form__button--individual' matButton type='submit'>Iniciar sesión</button>
-        </section>
+          <!-- Contraseña -->
+          <section>
+            <app-input-password
+              label='Contraseña'
+              [control]='contrasenia'
+              errorMessage='La contraseña no tiene un formato válido'
+            ></app-input-password>
+          </section>
 
+          <!-- Botón para enviar la información -->
+          <section class='form__section--align'>
+            <button class='form__button--individual' matButton type='submit'>Iniciar sesión</button>
+          </section>
+
+        </div>
         <div class="form__container--link">
           <a class="form__link" routerLink="/register">¿No tiene cuenta? Regístrese aquí</a>
         </div>
