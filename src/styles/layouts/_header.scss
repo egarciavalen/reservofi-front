@@ -34,12 +34,18 @@
 
 a[href]:focus-visible { // Accesibilidad por teclado
   outline: 0.2rem solid variables.$color-accion-principal;
-  outline-offset: -3px;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
 }
 
 a.header__a {
   padding-top: 1rem;
   padding-bottom: 0.8rem;  
+}
+
+a.header__a:hover {
+  font-weight: bold;
+  background-color: red;
 }
 
 a.header__a.active-link:not(:disabled) { // Enlace activo
