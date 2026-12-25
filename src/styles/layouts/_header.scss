@@ -30,7 +30,7 @@
   font-size: 1.5rem;
 }
 
-.header__button {
+.header__a {
   // Por defecto se toma como referencia el formato de móvil
   display: none;
 
@@ -41,12 +41,18 @@
 
 // Opciones para cuando se marca el botón actual
 
-button.header__button.active-link:not(:disabled) {
-  background-color: variables.$color-accion-principal;
-  border-radius: 0.3rem;
+a.header__a:focus-visible {
+  background-color: variables.$color-seleccion;
 }
 
-button.header__button.active-link:not(:disabled)::after {
+
+a.header__a.active-link:not(:disabled) {
+  background-color: variables.$color-accion-principal;
+  border-radius: 0.3rem;
+  font-weight: bold;
+}
+
+a.header__a.active-link:not(:disabled)::after {
   content: '';
   background-color: variables.$color-seleccion;
   position: absolute;

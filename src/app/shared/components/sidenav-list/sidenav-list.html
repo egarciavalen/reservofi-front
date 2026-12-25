@@ -1,45 +1,45 @@
 <mat-nav-list class='sidenav'>
 
   @if(!autenticado()) {
-    <a class='sidenav__link' mat-list-item routerLink='/home' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Inicio</span>
     </a>
-    <a class='sidenav__link' mat-list-item routerLink='/login' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/login' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Iniciar sesión</span>   
     </a>
-    <a class='sidenav__link' mat-list-item routerLink='/register' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/register' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Registro</span>   
     </a>
   }
 
    @if(autenticado()) {
 
-    <a class='sidenav__link' mat-list-item routerLink='/home' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Inicio</span>
     </a>
-    <a class='sidenav__link' mat-list-item routerLink='/mapa' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/mapa' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Mapa</span>   
     </a>
-    <a class='sidenav__link' mat-list-item routerLink='/reserva/list' routerLinkActive='active-link' (click)='onSidenavClose()'>
+    <a class='sidenav__link' mat-list-item routerLink='/reserva/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
         <span class='sidenav__link--span'>Reservas</span>   
     </a>
       <!-- Opciones de menú exclusivas para administradores -->
       @if (administrador()) {
 
-        <a class='sidenav__link' mat-list-item routerLink='puesto/list' routerLinkActive='active-link' (click)='onSidenavClose()'>
+        <a class='sidenav__link' mat-list-item routerLink='puesto/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
             <span class='sidenav__link--span'>Puestos</span>   
         </a>
 
-        <a class='sidenav__link' mat-list-item routerLink='sala/list' routerLinkActive='active-link' (click)='onSidenavClose()'>
+        <a class='sidenav__link' mat-list-item routerLink='sala/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
             <span class='sidenav__link--span'>Salas</span>   
         </a>
 
-        <a class='sidenav__link' mat-list-item routerLink='usuario/list' routerLinkActive='active-link' (click)='onSidenavClose()'>
+        <a class='sidenav__link' mat-list-item routerLink='usuario/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
             <span class='sidenav__link--span'>Usuarios</span>   
         </a>
       }
 
-        <a class='sidenav__link' mat-list-item routerLink='usuario/profile' routerLinkActive='active-link' (click)='onSidenavClose()'>
+        <a class='sidenav__link' mat-list-item routerLink='usuario/profile' routerLinkActive='active-link' ariaCurrentWhenActive='page' (click)='onSidenavClose()'>
             <span class='sidenav__link--span'>Perfil</span>   
         </a>
 
