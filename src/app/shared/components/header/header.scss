@@ -1,11 +1,14 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
+
+
 .header__toolbar {
   // Display flex para la colocación de elementos
   @include mixins.base-flex;
-  // Cambio de color de fondo para que se adapte al estilo de Angular Material
-  background-color: variables.$primary-color;
+  // Gestión de colores
+  background-color: variables.$color-cabecera;
+  color: variables.$color-alternativo-texto;
   // Los botones a un sitio y el icono con el nombre de la web en el otro
   justify-content: space-between;
 }
@@ -20,7 +23,7 @@
 .header__text {
   // Margen y fuente de letra del texto
   margin-left: 1rem;
-  font-weight: bold;
+  font-size: 1.5rem;
 }
 
 .header__button {

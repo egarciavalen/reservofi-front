@@ -2,6 +2,19 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
+
+html {
+  background-color: variables.$color-fondo;
+  font-family: variables.$tipografia-base;
+}
+
+body {
+  // Reset
+  margin: 0;
+  height: 100%;
+}
+
+
 /* Contenedor global para los contenidos CSS */
 .container {
   display: flex;

@@ -22,14 +22,3 @@ html {
     filled-label-text-color: var(--mat-sys-on-primary-container)
   ));
 }
-
-body {
-  color-scheme: dark; 
-  // URL de referencia: https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-  // Reset
-  margin: 0;
-  height: 100%;
-}
