@@ -29,11 +29,7 @@ export class Header implements OnInit {
     this.store.select('loginApp').subscribe((loginResponse) => {
       this.isAdmin = loginResponse.response.isAdmin;
 
-            console.log(loginResponse.response);
-
       if (loginResponse.response.token) {
-      console.log(loginResponse.response.token);
-
         this.autenticado.set(true);
         this.administrador.set(this.isAdmin);
       }

@@ -7,6 +7,10 @@ describe('Footer', () => {
   let fixture: ComponentFixture<Footer>;
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [Footer],
     }).compileComponents();

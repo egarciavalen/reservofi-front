@@ -26,6 +26,10 @@ describe('ReservaList', () => {
   }
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [ReservaList],
       providers: [

@@ -21,6 +21,10 @@ describe('UsuarioList', () => {
   }
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [UsuarioList],
       providers: [

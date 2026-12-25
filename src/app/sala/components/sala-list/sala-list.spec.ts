@@ -12,6 +12,10 @@ describe('SalaList', () => {
   let salaService: SalaService;
 
   beforeEach(async () => {
+    
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [SalaList],
     }).compileComponents();

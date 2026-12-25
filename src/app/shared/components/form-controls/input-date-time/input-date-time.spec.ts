@@ -8,6 +8,10 @@ describe('InputDateTime', () => {
   let fixture: ComponentFixture<InputDateTime>;
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [InputDateTime],
       providers: [provideNativeDateAdapter()],

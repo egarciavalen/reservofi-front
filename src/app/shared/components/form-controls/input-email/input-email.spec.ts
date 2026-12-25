@@ -8,6 +8,10 @@ describe('InputEmail', () => {
   let fixture: ComponentFixture<InputEmail>;
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [InputEmail],
     }).compileComponents();

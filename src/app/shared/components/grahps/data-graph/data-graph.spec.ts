@@ -7,6 +7,10 @@ describe('DataGraph', () => {
   let fixture: ComponentFixture<DataGraph>;
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [DataGraph],
     }).compileComponents();

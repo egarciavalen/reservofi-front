@@ -13,6 +13,9 @@ describe('SalaForm', () => {
 
   beforeEach(async () => {
 
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     // Espera recibir un ID en la URL; hay que inyectarlo previamente
     await TestBed.configureTestingModule({
       imports: [SalaForm],

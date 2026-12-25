@@ -12,6 +12,10 @@ describe('SalaService', () => {
 
 
   beforeEach(() => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),

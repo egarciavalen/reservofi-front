@@ -18,6 +18,10 @@ describe('SidenavList', () => {
   }
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [SidenavList],
       providers: [

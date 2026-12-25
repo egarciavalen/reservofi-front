@@ -14,6 +14,10 @@ describe('AuthService', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(() => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),

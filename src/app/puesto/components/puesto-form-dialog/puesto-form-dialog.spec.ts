@@ -13,6 +13,10 @@ describe('PuestoFormDialog', () => {
   let puestoService : PuestoService;
 
   beforeEach(async () => {
+
+    // Limpiar los mocks
+    vi.resetAllMocks();
+    
     await TestBed.configureTestingModule({
       imports: [PuestoFormDialog],
 
