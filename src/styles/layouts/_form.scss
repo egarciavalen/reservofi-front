@@ -58,7 +58,6 @@ button {
 .form__subtitle {
   margin-bottom: 0rem;
   color: variables.$color-texto-secundario;
-
   font-size: 1rem;
 
   @include mixins.not-mobile {
@@ -67,7 +66,7 @@ button {
 }
 
 .form__subtitle--margin {
-  margin-bottom: -1rem;
+  margin-bottom: -0.7rem;
 }
 
 .form__text {
