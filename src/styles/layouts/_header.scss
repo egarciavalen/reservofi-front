@@ -30,14 +30,6 @@
   font-size: 1.5rem;
 }
 
-// Opciones asociadas a los botones
-
-a[href]:focus-visible { // Accesibilidad por teclado
-  outline: 0.2rem solid variables.$color-accion-principal;
-  // Para establecer el recuadro más pegado al texto
-  outline-offset: -0.4rem;
-}
-
 a.header__a {
   padding-top: 1rem;
   padding-bottom: 0.8rem;  

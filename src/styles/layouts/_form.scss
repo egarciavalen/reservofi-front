@@ -8,22 +8,39 @@ mat-form-field {
   /* Margen entre los campos de un formulario*/
   margin-top: 1.5rem;
   max-width: variables.$input-width-mobile;
-  @include mixins.not-mobile {
-    max-width: initial;
-  }
 
+  // Ajustar tamaños de los inputs
+  --mat-form-field-container-text-size: 1rem;
+  --mat-form-field-subscript-text-size: 1rem;
+
+  @include mixins.not-mobile {
+    max-width: initial;  
+    --mat-form-field-container-text-size: 1.2rem;
+    --mat-form-field-subscript-text-size: 1.2rem;
+  }
   @include mat.form-field-overrides((
     error-text-color: variables.$color-error-ocupado
   ));
-}
 
-mat-label {
-  font-size: 1.2rem;
+
+
+
 }
 
 button {
   // Valor por defecto para el icono del ojo
   background-color: variables.$color-superficie;
+}
+
+button:focus-visible { // Accesibilidad por teclado
+  outline: 0.2rem solid variables.$color-seleccion;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}
+
+button:focus-visible mat-icon {
+  // Para la accesibilidad al pulsar el botón del ojo
+  outline: 0.2rem solid variables.$color-accion-principal;
 }
 
 .container__form {
@@ -177,6 +194,8 @@ button {
   font-size: 1.1rem;
   text-decoration: none;
   color: variables.$color-accion-principal;
+
+  padding: 0.5rem;
 }
 
 .form__link:hover {
@@ -205,5 +224,15 @@ button {
 
 }
 
+.form__section--mobile {
+
+  // Para evitar que ciertos inputs queden mal encajados en la versión móvil
+  margin-right: 1.5rem;
+
+  @include mixins.not-mobile {
+    margin-right: initial;
+  }
+
+}
 
 

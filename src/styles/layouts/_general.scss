@@ -75,3 +75,10 @@ span {
 mat-icon {
   color: white;
 }
+
+// Accesibilidad por teclado
+a[href]:focus-visible { // Accesibilidad por teclado
+  outline: 0.2rem solid variables.$color-accion-principal;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}
