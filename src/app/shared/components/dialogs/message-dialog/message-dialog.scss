@@ -4,8 +4,10 @@
 // Estilos CSS que no me funcionan desde el CSS global
 
 .mat-mdc-dialog-content {
-  font-size: variables.$dialog-font-size-mobile;
 
+  font-size: variables.$dialog-font-size-mobile;
+  color: variables.$color-texto-principal;
+  
   @include mixins.tablet {
     font-size: variables.$dialog-font-size-tablet;
   }
@@ -15,12 +17,8 @@
   }
 }
 
-.message {
-  border: 2px solid variables.$primary-color;
-  border-radius: 28px;
 
-}
-
-.message__button--aceptar {
-  background-color: variables.$primary-color;
+.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-exito;
+  border-radius: 0.3rem;
 }

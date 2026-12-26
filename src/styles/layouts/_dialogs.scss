@@ -3,15 +3,16 @@
 @use './variables' as variables;
 
 
-.dialogo {
+mat-dialog {
   --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
   --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
 
   @include mixins.not-mobile {
     --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
     --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
-  }
+  } 
 }
+
 
 .dialogoReserva {
   --mat-dialog-container-min-width: variables.$dialog-reserva-mix-width-mobile;
@@ -29,5 +30,14 @@
 }
 
 .message__actions--button {
-  background-color: variables.$primary-color;
+  background-color: variables.$color-exito;
+}
+
+.mat-mdc-dialog-container {
+  border: 0.2rem solid variables.$color-cabecera;
+  // Aplicación de una sombra
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  border-radius: 0.3rem;
+
+  max-width: 30rem;
 }
