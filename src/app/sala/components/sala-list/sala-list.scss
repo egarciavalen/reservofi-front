@@ -1,33 +1,43 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
-
-// Desde el archivo listado.scss no me deja sobreescribir estas propiedades
+// CSS que no me funciona bien desde el archivo global
 
 .listado__cards--card {
-  border: 0.3rem solid variables.$primary-color;
+  background-color: variables.$color-superficie;
+  padding-block: 1rem;
+  border-radius: 1rem;
+
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
 }
 
-.listado__boton--editar, .listado__boton--crear {
-  margin: 1rem;
-  padding-inline: 2rem;
-  background-color: variables.$primary-color;
+.listado__boton--editar {
+  border-radius: 0.3rem;
+  padding-left: 1.8rem;
 }
 
- .listado__boton--crear {
+.listado__boton--crear {
   margin: 1rem;
-  padding-inline: 2rem;
+  padding-inline: 4rem;
+  padding-block: 1.5rem;
+  border-radius: 0.3rem;
+
   font-size: variables.$card-btn-create-font-size-mobile;
-
   @include mixins.tablet {
-    padding-inline: 2.5rem;
-    padding-block: 1rem;
     font-size: variables.$card-btn-create-font-size-tablet;
   }
 
   @include mixins.computer {
-    padding-inline: 3rem;
-    padding-block: 1.5rem;
     font-size: variables.$card-btn-create-font-size-computer;
   }
+}
+
+mat-card-title {
+  font-size: 1.5rem;
+}
+
+button:focus-visible mat-icon {
+  // En este caso no es necesario que se marque el borde al navegar por teclado
+  outline: none;
 }

@@ -2,6 +2,10 @@
 @use './variables' as variables;
 
 .listado__filtros {
+
+  padding-inline: 2rem;
+  padding-block: 1rem;
+
   @include mixins.base-flex;
   flex-wrap: wrap;
   flex-direction: column;
@@ -10,6 +14,16 @@
     flex-direction: row;
     gap: 2rem;
   }
+}
+
+.listado__cards--actions {
+  // Margin top auto para que se quede siempre en la misma posición sin importar la imagen
+  margin-top: auto;
+}
+
+.listado__filtros mat-form-field {
+  // Evita márgenes heredados del formulario
+  margin-top: initial;
 }
 
 .listado__cards {
@@ -30,26 +44,22 @@
 }
 
 .listado__imagen {
-  max-width: variables.$card-image-max-width-mobile;
+  width: variables.$card-image-max-width-mobile;
 
   @include mixins.tablet {
-    max-width: variables.$card-image-max-width-tablet;
+    width: variables.$card-image-max-width-tablet;
   }
 
   @include mixins.computer {
-    max-width: variables.$card-image-max-width-computer;
+    width: variables.$card-image-max-width-computer;
   }
 }
+
 mat-card-header {
   // Centrar el título
   justify-content: center;
   // Margen entre el título y la fotografía
   margin-bottom: 1rem;
-}
-
-mat-card-title {
-  // Borde inferior
-  border-bottom: 0.3rem solid variables.$primary-color;
 }
 
 mat-card-content {

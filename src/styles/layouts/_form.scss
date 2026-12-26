@@ -45,7 +45,7 @@ button:focus-visible mat-icon {
   padding-block: 1rem;
   border-radius: 1rem;
 
-  // APlicación de una sombra debajo de los contenedores del formulario
+  // Aplicación de una sombra debajo de los contenedores del formulario
   box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
   
   @include mixins.tablet {
