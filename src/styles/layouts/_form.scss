@@ -168,20 +168,6 @@ button:focus-visible mat-icon {
     gap: 1rem;
   }
 }
-
-.form__container--atras {
-  @include mixins.base-flex;
- 
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  @include mixins.not-mobile {
-    flex-direction: row;
-    gap: 1rem;
-  }
-}
-
 .form__container--link {
   margin-block: 1rem;
   display: flex;
@@ -200,11 +186,29 @@ button:focus-visible mat-icon {
   text-decoration: underline;
 }
 
+.form__container--atras {
+  @include mixins.base-flex;
+  flex-direction: row;
+  justify-content: left;
+  align-items: left;
+}
 
 .form__button--atras {
-  background-color: variables.$primary-color;
+  background-color: variables.$color-cabecera;
+  color: variables.$color-superficie;
   border: none;
   border-radius: 0.5rem;
+  padding: 0.3rem;
+}
+
+.form__button--atras mat-icon {
+  padding-top: 0.2rem;
+
+}
+
+.form__button--atras:focus-visible mat-icon {
+  // En este caso no es necesario que se marque el borde al navegar por teclado
+  outline: none;
 }
 
 .form__input--ocultar {

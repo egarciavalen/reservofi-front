@@ -141,7 +141,7 @@ export class PuestoForm implements OnInit {
         // OBSERVABLE
         this.puestoService.delete(this.idPuesto).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeConRedireccion('Puesto eliminado!', '/puesto/list');
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto eliminado!', '/puesto/list');
           },
           error: (error: HttpErrorResponse) => {
             this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

@@ -1,37 +1,39 @@
 <div class='container'>
 
-  <div class='form__container--atras'>
-    <button class='form__button--atras' (click)='volverListadoPuestos()'>
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-     <h1>Edición de puestos</h1>
+  <div class='container__form'>
+
+    <div class='form__container--atras'>
+      <button class='form__button--atras' (click)='volverListadoPuestos()'>
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+    </div>
+
+    @if (idPuesto) {
+      <form class='form' [formGroup]='puestoForm' (ngSubmit)='guardar()'>
+
+        <h2 class='form__title'>Edición de puestos</h2>
+        <p class='form__subtitle'>Sala asociada: {{nombreSala()}}</p>
+
+        <!-- Nombre -->
+        <section>
+          <app-input-text
+            label='Nombre'
+            [control]='nombre'
+            type='text'
+            errorMessage='Nombre no es válido'>
+          </app-input-text>
+        </section>
+
+        <div class='form__container--button'>
+          <button class='form__button--guardar' matButton type='submit'>Guardar</button>
+          <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarPuesto()'>Borrar</button>
+        </div>
+      </form>
+
+    } @else {
+      <p>Ha ocurrido un error interno; es necesario indicar el identificador del puesto que editar.</p>
+    }
+
   </div>
-
-  @if (idPuesto) {
-    <form class='form' [formGroup]='puestoForm' (ngSubmit)='guardar()'>
-
-      <p class='form__text'>
-        Sala asociada: {{nombreSala()}}
-      </p>
-
-      <!-- Nombre -->
-      <section class="form__section--align">
-        <app-input-text
-          label='Nombre'
-          [control]='nombre'
-          type='text'
-          errorMessage='Nombre no es válido'>
-        </app-input-text>
-      </section>
-
-      <div class='form__container--button'>
-        <button class='form__button--guardar' matButton type='submit'>Guardar puesto</button>
-        <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarPuesto()'>Borrar puesto</button>
-      </div>
-    </form>
-
-  } @else {
-    <p>Ha ocurrido un error interno; es necesario indicar el identificador del puesto que editar.</p>
-  }
 
   </div>

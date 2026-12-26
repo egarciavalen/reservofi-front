@@ -2,24 +2,12 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
-
 mat-dialog {
   --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
   --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
   @include mixins.not-mobile {
     --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
     --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
-  } 
-}
-
-
-.dialogoReserva {
-  --mat-dialog-container-min-width: variables.$dialog-reserva-mix-width-mobile;
-  --mat-dialog-container-max-width: variables.$dialog-reserva-max-width-mobile;
-
-  @include mixins.not-mobile {
-    --mat-dialog-container-min-width: variables.$dialog-reserva-mix-width-not-mobile;
-    --mat-dialog-container-max-width: variables.$dialog-reserva-max-width-not-mobile;
   } 
 }
 
