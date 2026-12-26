@@ -1,10 +1,16 @@
-<div class='container' >
-  <h1>Home</h1>
-  <p class='home__text'>Sitio web desarrollado por Efrén García Valencia para la asignatura de Trabajo Fin de Máster del máster universitario en Desarrollo de Sitios y Aplicaciones Web.</p>
+<div class='container'>
 
-  @if (administrador()) {
-    <h2>Estadísticas del sistema</h2>
-    <app-data-graph class='home_graph'></app-data-graph>
-  }
+  <div class='home'>
+    <h1 >Home</h1>
+    <p class='home__subtitle'>Sitio web desarrollado por Efrén García Valencia para la asignatura de Trabajo Fin de Máster del máster universitario en Desarrollo de Sitios y Aplicaciones Web.</p>
+
+    @if (administrador()) {
+      <div class='home__graph'>
+        <h2 class='home__title--estadisticas'>Estadísticas del sistema</h2>
+        <app-data-graph class='home__graph'></app-data-graph>      
+      </div>
+    }
+
+  </div>
 
 </div>

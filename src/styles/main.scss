@@ -10,5 +10,6 @@
 @use 'layouts/footer'; // Gestión del footer
 @use 'layouts/header'; // Gestión del header
 @use 'layouts/sidenav'; // Gestión de la navegación lateral
+@use 'layouts/home'; // CSS adicional para el home
 
 @use 'layouts/material_cambios'; // Cambios aplicados sobre Angular Material
