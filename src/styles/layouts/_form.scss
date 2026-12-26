@@ -21,10 +21,6 @@ mat-form-field {
   @include mat.form-field-overrides((
     error-text-color: variables.$color-error-ocupado
   ));
-
-
-
-
 }
 
 button {
@@ -47,9 +43,11 @@ button:focus-visible mat-icon {
   background-color: variables.$color-superficie;
   padding-inline: 2rem;
   padding-block: 1rem;
-  border: 0.15rem solid variables.$color-texto-secundario;
   border-radius: 1rem;
 
+  // APlicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  
   @include mixins.tablet {
     min-width: 20rem;
   }
