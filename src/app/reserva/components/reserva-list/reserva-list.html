@@ -6,18 +6,18 @@
     <!-- Filtros para las reservas -->
      <div class='listado__filtros'>
       <mat-form-field>
-        <mat-label>Sala</mat-label>
-        <input aria-label='Buscador de salas' matInput [formControl]='searchSalaValue' type='text'>
+        <mat-label>Búsqueda por sala</mat-label>
+        <input aria-label='Búsqueda por sala' matInput [formControl]='searchSalaValue' type='text'>
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Puesto</mat-label>
-        <input aria-label='Buscador de puestos' matInput [formControl]='searchPuestoValue' type='text'>
+        <mat-label>Búsqueda por puesto</mat-label>
+        <input aria-label='Búsqueda por puesto' matInput [formControl]='searchPuestoValue' type='text'>
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Correo corporativo</mat-label>
-        <input aria-label='Buscador de reservas' matInput [formControl]='searchCorreoCorporativoValue' type='text'>
+        <mat-label>Búsqueda por correo</mat-label>
+        <input aria-label='Búsqueda por correo' matInput [formControl]='searchCorreoCorporativoValue' type='text'>
       </mat-form-field>
     </div>
   }
@@ -26,26 +26,26 @@
     @for (reservaDTO of reservaVistaDTOList(); track reservaDTO.id) {
       <!-- Creación de cards para la visualización de las reservas-->
       <mat-card class='listado__cards--card'>
-      <mat-card-header>
-        <mat-card-title>    
-          <strong>Puesto:</strong> {{reservaDTO.nombrePuesto}}
-        </mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p><strong>Sala</strong></p>
-        <p>{{reservaDTO.nombreSala }}</p>  
-        <p><strong>Fecha de inicio</strong></p>
-        <p>{{reservaDTO.fechaInicio | formatDate}}</p>
-        <p><strong>Fecha de fin</strong></p>
-        <p>{{reservaDTO.fechaFin | formatDate}}</p>
-        @if (administrador()) {
-          <p><strong>Correo</strong></p>
-          <p>{{reservaDTO.correoCorporativo }}</p>      
-        }
-      </mat-card-content>
-      <mat-card-actions>
-        <button matButton class='listado__boton--eliminar' aria-label='Borrar reserva' (click)='borrarReserva(reservaDTO.id)'><mat-icon>delete</mat-icon></button>
-      </mat-card-actions>
+        <mat-card-header>
+          <mat-card-title>    
+            <strong>Puesto:</strong> {{reservaDTO.nombrePuesto}}
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class='listado__cards--margin'><strong>Sala</strong></p>
+          <p class='listado__cards--margin'>{{reservaDTO.nombreSala }}</p>  
+          <p class='listado__cards--margin'><strong>Fecha de inicio</strong></p>
+          <p class='listado__cards--margin'>{{reservaDTO.fechaInicio | formatDate}}</p>
+          <p class='listado__cards--margin'><strong>Fecha de fin</strong></p>
+          <p class='listado__cards--margin'>{{reservaDTO.fechaFin | formatDate}}</p>
+          @if (administrador()) {
+            <p class='listado__cards--margin'><strong>Correo</strong></p>
+            <p class='listado__cards--margin'>{{reservaDTO.correoCorporativo }}</p>      
+          }
+        </mat-card-content>
+        <mat-card-actions>
+          <button matButton class='listado__boton--eliminar' aria-label='Borrar reserva' (click)='borrarReserva(reservaDTO.id)'><mat-icon>delete</mat-icon></button>
+        </mat-card-actions>
     </mat-card>
     } 
   </div>

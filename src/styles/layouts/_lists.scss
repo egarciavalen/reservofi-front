@@ -43,6 +43,10 @@
   }
 }
 
+.listado__cards--card {
+  min-width: 15rem;
+}
+
 .listado__imagen {
   width: variables.$card-image-max-width-mobile;
 
