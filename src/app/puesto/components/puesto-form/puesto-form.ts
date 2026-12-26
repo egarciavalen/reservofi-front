@@ -131,7 +131,6 @@ export class PuestoForm implements OnInit {
 
   abrirDialogoAviso(message: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
-      panelClass: 'dialogo',
       data: message,
     });
   

@@ -16,7 +16,6 @@ export class SharedDialogs {
     abrirDialogoMensajeSinRedireccion(message: string): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,
-      panelClass: 'dialogo'
     });
   
     dialogRef.afterClosed().subscribe(() => {
@@ -27,7 +26,6 @@ export class SharedDialogs {
   abrirDialogoMensajeConRedireccion(message: string, url: string): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,
-      panelClass: 'dialogo'
     });
   
     dialogRef.afterClosed().subscribe(() => {
