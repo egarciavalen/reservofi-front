@@ -20,7 +20,27 @@
   // Para alinear los elementos en el centro
   @include mixins.base-flex;
   align-items: center;
+}
 
+.header__toolbar--right {
+  // Ocupar todo el ancho disponible
+  width: 100%;
+  // Margen con la parte izquierda
+  margin-left: 2rem;
+  // Flex para poder marcar separación con el último elemeneto
+  @include mixins.base-flex;
+  align-items: baseline;
+}
+
+.header__a--logout {
+  // Margen automático flex para que el logout quede a la derecha
+  margin-left: auto;
+}
+
+.header__a--flex {
+  width: 100%;
+  display: inline-flex;
+  justify-content: flex-end;
 }
 
 .header__text {
@@ -30,7 +50,7 @@
 }
 
 a.header__a {
-  padding-top: 1rem;
+  padding-top: 0.5rem;
   padding-bottom: 0.8rem;  
 }
 
