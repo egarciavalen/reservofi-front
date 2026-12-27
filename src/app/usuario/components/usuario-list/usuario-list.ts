@@ -9,9 +9,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 import { finalize } from 'rxjs';
+import { MatInputModule } from '@angular/material/input';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 @Component({
   selector: 'app-usuario-list',
-  imports: [MatTableModule, MatCheckboxModule, MatIconModule, MatButtonModule],
+  imports: [MatTableModule, MatCheckboxModule, MatIconModule, MatButtonModule, MatInputModule, ReactiveFormsModule],
   templateUrl: './usuario-list.html',
   styleUrl: './usuario-list.scss',
 })
@@ -23,12 +25,18 @@ export class UsuarioList implements OnInit {
 
   private idUsuario: string | null = null;
 
+  // Lista de usuarios a cargar
   usuarioConsultaDTOList: WritableSignal<UsuarioConsultaDTO[]> = signal([]);
-  columnsToDisplay = ['nombre', 'primerApellido', 'segundoApellido', 'correoCorporativo', 'activo', 'button'];
+  // Lista de usuarios a mostrar
+  usuarioVistaDTOList: WritableSignal<UsuarioConsultaDTO[]> = signal([]);
+
+  columnsToDisplay = ['usuario', 'correoCorporativo', 'activo', 'button'];
 
   // Para determinar si el usuario es administrador y en función de eso limitar su acceso
   administrador: WritableSignal<boolean> = signal(false);
 
+  // Para el filtrado
+  readonly searchCorreoValue = new FormControl('');
 
   ngOnInit() {
 
@@ -36,6 +44,9 @@ export class UsuarioList implements OnInit {
       this.idUsuario = loginResponse.response.idUsuario;
     });
     this.cargarListaUsuarios();
+
+    // Configuración del searchValue
+    this.searchCorreoValue.valueChanges.subscribe(value => this.filter())
   }
 
   private cargarListaUsuarios() {
@@ -43,6 +54,7 @@ export class UsuarioList implements OnInit {
     this.usuarioService.findAll().subscribe({
       next: (usuarios) => {
         this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
+        this.usuarioVistaDTOList.set(this.usuarioConsultaDTOList());
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -122,4 +134,16 @@ export class UsuarioList implements OnInit {
     }
     return false;
   }
+
+  filter() {
+      let usuariosFiltrados = this.usuarioConsultaDTOList()
+
+      if (this.searchCorreoValue.value != null && this.searchCorreoValue.value.trim().length > 0) {
+        usuariosFiltrados = usuariosFiltrados.filter(usuario => usuario.correoCorporativo.toLowerCase().includes(this.searchCorreoValue.value!.trim().toLowerCase()))
+      }
+
+      // Se muestra la lista de usuarios filtrados, NO la lista original completa
+      this.usuarioVistaDTOList.set(usuariosFiltrados);
+  }
+
 }

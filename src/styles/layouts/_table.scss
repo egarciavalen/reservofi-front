@@ -1,8 +1,17 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
+.usuarios {
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
 
-.table__th, .table__td {
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08); 
+}
+
+.usuarios__th, .usuarios__td {
   font-size: variables.$table-font-size-mobile;
 
   @include mixins.tablet {
@@ -14,17 +23,17 @@
   }
 }
 
-.table--onlyMobile, .table--notMobile {
+.usuarios--onlyMobile, .usuarios--notMobile {
   display: none;
 }
 
-.table--onlyMobile {
+.usuarios--onlyMobile {
   @include mixins.computer {
     display: revert;
   }
 }
 
-.table--notMobile {
+.usuarios--notMobile {
   @include mixins.not-mobile {
     display: revert;
   }
