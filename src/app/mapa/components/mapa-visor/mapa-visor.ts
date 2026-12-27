@@ -68,7 +68,7 @@ export class MapaVisor implements OnInit {
       this.administrador.set(this.isAdmin);
     } catch (error) {
       if (error instanceof HttpErrorResponse) {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }
     }
   }
@@ -80,7 +80,7 @@ export class MapaVisor implements OnInit {
         this.salaDTOList.set(salas);
       },
       error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       },
     });
   }
@@ -94,7 +94,7 @@ export class MapaVisor implements OnInit {
         this.actualizarPuestosSala();
       },
       error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       },
     });
   }
@@ -103,7 +103,7 @@ export class MapaVisor implements OnInit {
     const salaDTO = this.salaDTOList().find((s) => s.id === idSala) ?? null;
     if (salaDTO === null) {
       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
-        'Hubo un error interno al seleccionar la sala',
+        'Hubo un error interno al seleccionar la sala', 'dialogError'
       );
     } else {
       this.mapaDTO.idSala = salaDTO.id;
@@ -129,7 +129,7 @@ export class MapaVisor implements OnInit {
     } else {
       message = '¡El modo edición está activado!';
     }
-    this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
+    this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogError');
     this.modoEdicion = !this.modoEdicion;
   }
 
@@ -239,7 +239,7 @@ export class MapaVisor implements OnInit {
     // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
     if (this.modoEdicion) {
       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
-        'Es necesario desactivar el modo edición antes de hacer una reserva',
+        'Es necesario desactivar el modo edición antes de hacer una reserva', 'dialogError'
       );
     } else {
       const dialogRef = this.dialog.open(ReservaFormDialog, {

@@ -145,11 +145,11 @@ export class ReservaFormDialog implements OnInit {
     // OBSERVABLE
     this.reservaService.create(this.reservaDTO).subscribe({
       next: () => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva creada!');
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva creada!', 'dialogSuccess');
         this.cerrarDialogo();
       },
       error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         this.cerrarDialogo();
       }}
     );
@@ -173,7 +173,7 @@ export class ReservaFormDialog implements OnInit {
         }    
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     );
   }

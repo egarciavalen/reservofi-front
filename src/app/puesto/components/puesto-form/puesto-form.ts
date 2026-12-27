@@ -84,7 +84,7 @@ export class PuestoForm implements OnInit {
           this.puestoGuardadoDTO.alto = this.puestoConsultaDTO.alto;
         },
         error: (error: HttpErrorResponse) => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       );      
     }
@@ -109,10 +109,10 @@ export class PuestoForm implements OnInit {
       // OBSERVABLE
       this.puestoService.update(this.idPuesto, this.puestoGuardadoDTO).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto actualizado!', 'puesto');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto actualizado!', 'puesto', 'dialogSuccess');
         },
         error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       );
     }
@@ -140,10 +140,10 @@ export class PuestoForm implements OnInit {
         // OBSERVABLE
         this.puestoService.delete(this.idPuesto).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto eliminado!', '/puesto');
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto eliminado!', '/puesto', 'dialogSuccess');
           },
           error: (error: HttpErrorResponse) => {
-            this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }});
       }
     }

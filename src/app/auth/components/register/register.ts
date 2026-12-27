@@ -156,10 +156,10 @@ export class Register {
     // OBSERVABLE
     this.authService.register(this.registerValue).subscribe({
       next: () => {
-       this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Usuario creado!', 'login');
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Usuario creado!', 'login', 'dialogSuccess');
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     );
   }

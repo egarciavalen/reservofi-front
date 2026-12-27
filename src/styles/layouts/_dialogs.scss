@@ -11,8 +11,15 @@ mat-dialog {
   } 
 }
 
-.dialogoReserva {
+.mat-mdc-dialog-container {
+  // Aplicación de una sombra
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  max-width: 30rem;
+}
 
+// Gestión de los diferentes tipos de diálogos
+
+.dialogoReserva {
   --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
   --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
 
@@ -23,14 +30,10 @@ mat-dialog {
   }
 }
 
-.message__actions--button {
-  background-color: variables.$color-exito;
+.dialogSuccess .mat-mdc-dialog-surface {
+  background-color: variables.$color-exito-dialogo;
 }
 
-.mat-mdc-dialog-container {
-  // Aplicación de una sombra
-  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
-  border-radius: 0.3rem;
-
-  max-width: 30rem;
+.dialogError .mat-mdc-dialog-surface {
+  background-color: variables.$color-error-dialogo;
 }

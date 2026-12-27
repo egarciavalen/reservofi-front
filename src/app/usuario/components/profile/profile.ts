@@ -162,7 +162,7 @@ export class Profile implements OnInit {
         this.profileValue.roles = usuarioData.roles;
       },
       error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }
     });
   }
@@ -196,10 +196,10 @@ export class Profile implements OnInit {
     // OBSERVABLE
     this.userService.update(this.usuarioId!, this.profileValue).subscribe({
       next: () => {
-       this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Perfil actualizado!', 'mapa');
+       this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Perfil actualizado!', 'mapa', 'dialogSuccess');
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     );
   }

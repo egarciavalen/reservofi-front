@@ -82,12 +82,12 @@ export class ReservaList {
               this.reservaVistaDTOList.set(this.reservaConsultaDTOList());
             },
             error: (error: HttpErrorResponse) => {
-              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
             }}
           );
 
         } else {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion('Ha ocurrido un error interno al recuperar el usuario.');
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion('Ha ocurrido un error interno al recuperar el usuario.', 'dialogError');
         }
     } else {
       // OBSERVABLE
@@ -99,7 +99,7 @@ export class ReservaList {
           this.reservaVistaDTOList.set(this.reservaConsultaDTOList());        
         },
         error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       );
 
@@ -152,12 +152,12 @@ export class ReservaList {
         // OBSERVABLE
         this.reservaService.delete(idReserva).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva eliminada!');
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion('¡Reserva eliminada!', 'dialogSuccess');
             // Se recarga la lista de reservas
             this.cargarReservas();
           },
           error: (error: HttpErrorResponse) => {
-            this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+            this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
           }}
         )
       }  

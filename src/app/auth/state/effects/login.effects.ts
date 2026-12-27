@@ -73,9 +73,9 @@ export class LoginEffects {
           // Al finalizar las operaciones la petición se gestiona la respuesta obtenida
           finalize(() => {
             if (isLoginOK) {
-              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Inicio de sesión correcto!', 'mapa');
+              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Inicio de sesión correcto!', 'mapa', 'dialogSuccess');
             } else {
-              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(errorResponse);
+              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(errorResponse, 'dialogError');
             }
           }),
         )

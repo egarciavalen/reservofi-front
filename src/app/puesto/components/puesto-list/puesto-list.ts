@@ -55,9 +55,10 @@ export class PuestoList {
         this.puestoConsultaDTOList.set(puestos);
         this.actualizarRutasSalas();
         // Cargar en la vista
-        this.puestoVistaDTOList.set(this.puestoConsultaDTOList());      },
+        this.puestoVistaDTOList.set(this.puestoConsultaDTOList());
+      },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     );
   }
@@ -106,7 +107,7 @@ export class PuestoList {
             this.cargarPuestos();
           },
           error: (error: HttpErrorResponse) => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
           }}
         );
       }  

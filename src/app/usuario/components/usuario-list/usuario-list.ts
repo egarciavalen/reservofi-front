@@ -59,7 +59,7 @@ export class UsuarioList implements OnInit {
         this.usuarioVistaDTOList.set(this.usuarioConsultaDTOList());
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     );
   }
@@ -67,7 +67,7 @@ export class UsuarioList implements OnInit {
   toggleActivo(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.');
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.', 'dialogError');
       this.cargarListaUsuarios();
     } else {
       let message = '';
@@ -86,10 +86,10 @@ export class UsuarioList implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogSuccess');
         },
         error: (error: HttpErrorResponse) => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       ); 
     }
@@ -98,7 +98,7 @@ export class UsuarioList implements OnInit {
   toggleAdmin(usuario: UsuarioConsultaDTO) {
 
     if (usuario.id == this.idUsuario) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.');
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite privilegios a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.', 'dialogError');
       this.cargarListaUsuarios();
     } else {
       let message = '';
@@ -117,10 +117,10 @@ export class UsuarioList implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogError');
         },
         error: (error: HttpErrorResponse) => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       ); 
     }

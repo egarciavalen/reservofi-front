@@ -36,7 +36,7 @@ describe('SharedDialogs', () => {
     // Arrange (realizado previamente)
 
     // Act
-    sharedDialogs.abrirDialogoMensajeSinRedireccion('Prueba');
+    sharedDialogs.abrirDialogoMensajeSinRedireccion('Prueba', 'dialogSuccess');
 
     // Assert
     expect(matDialogMock.open).toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe('SharedDialogs', () => {
     // Arrange (realizado previamente)
 
     // Act
-    sharedDialogs.abrirDialogoMensajeConRedireccion('Prueba redireccion', '/redireccion');
+    sharedDialogs.abrirDialogoMensajeConRedireccion('Prueba redireccion', '/redireccion', 'dialogSuccess');
 
     // Assert
     expect(matDialogMock.open).toHaveBeenCalled();

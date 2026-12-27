@@ -87,7 +87,7 @@ export class SalaForm implements OnInit {
         this.rutaMostrarImagen = environment.url + sala.rutaImagen;   
       },
       error: (error: HttpErrorResponse) => {
-       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+       this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
       }}
     )}
   }
@@ -124,10 +124,10 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.update(this.idSala, formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala actualizada!', '/sala');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala actualizada!', '/sala', 'dialogSuccess');
         },
         error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       );
 
@@ -137,10 +137,10 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.create(formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala creada!', '/sala');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala creada!', '/sala', 'dialogSuccess');
         },
         error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       );
     }
@@ -182,10 +182,10 @@ export class SalaForm implements OnInit {
         if (result && this.idSala) {
           this.salaService.delete(this.idSala).subscribe({
             next: () => {
-              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala eliminada!', '/sala');
+              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala eliminada!', '/sala', 'dialogSuccess');
             },
             error: (error: HttpErrorResponse) => {
-              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
+              this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
             }}
           )
         }  

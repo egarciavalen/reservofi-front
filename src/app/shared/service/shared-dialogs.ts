@@ -13,9 +13,10 @@ export class SharedDialogs {
   readonly dialog = inject(MatDialog);
   readonly router = inject(Router);
 
-    abrirDialogoMensajeSinRedireccion(message: string): void {
+    abrirDialogoMensajeSinRedireccion(message: string, panelClass: string): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,
+      panelClass: panelClass
     });
   
     dialogRef.afterClosed().subscribe(() => {
@@ -23,9 +24,10 @@ export class SharedDialogs {
     });
   }
 
-  abrirDialogoMensajeConRedireccion(message: string, url: string): void {
+  abrirDialogoMensajeConRedireccion(message: string, url: string, panelClass: string): void {
     const dialogRef = this.dialog.open(MessageDialog, {
       data: message,
+      panelClass: panelClass
     });
   
     dialogRef.afterClosed().subscribe(() => {
