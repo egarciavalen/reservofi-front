@@ -1,5 +1,5 @@
 @use './../../../../styles/layouts/variables' as variables;
-
+@use './../../../../styles/layouts/mixins' as mixins;
 .mat-mdc-button {
   width: 12rem;
   padding-block: 1.5rem;
@@ -15,4 +15,16 @@
 .form__title {
   // Se reinicia el margen superior
   margin-top: initial;
+}
+
+.form__button--cancelar {
+  @include mixins.computer {
+    flex: 1;
+  }
+}
+
+.form__button--guardar {
+  @include mixins.computer {
+    flex: 2;
+  }
 }

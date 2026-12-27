@@ -164,7 +164,7 @@ button:focus-visible mat-icon {
   justify-content: center;
   align-items: center;
 
-  @include mixins.not-mobile {
+  @include mixins.computer {
     flex-direction: row;
     gap: 1rem;
   }
@@ -283,6 +283,4 @@ button.form__button--image.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed 
   margin-top: 1rem;
   // Se reduce el ancho para que no ocupe el botón entero
   width: 14rem;
-
-
 }

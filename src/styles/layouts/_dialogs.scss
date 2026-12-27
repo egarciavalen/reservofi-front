@@ -11,6 +11,18 @@ mat-dialog {
   } 
 }
 
+.dialogoReserva {
+
+  --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
+  --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
+
+  // Limitación del ancho del diálogo de reserva en el ordenador
+  @include mixins.computer {
+    --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
+    --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
+  }
+}
+
 .message__actions--button {
   background-color: variables.$color-exito;
 }
