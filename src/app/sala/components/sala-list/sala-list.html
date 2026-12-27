@@ -10,24 +10,32 @@
     </mat-form-field>
   </div>
 
-  <div class='listado__cards'>
-    @for (salaDTO of salaVistaDTOList(); track salaDTO.id) {
+  @if (salaVistaDTOList().length === 0) {
+    <div class='listado__aviso'>
+      <!-- En el caso de que NO se encuentren salas en el sistema -->
+      <h2 class='listado__title'>No se han encontrado salas</h2>
+      <p class='listado__subtitle'>Por favor, revise la existencia de salas en el sistema o los filtros incluidos.</p>
+    </div>   
+  } @else {
+    <div class='listado__cards'>
+      @for (salaDTO of salaVistaDTOList(); track salaDTO.id) {
 
-      <!-- Creación de cards para la visualización de las salas-->
-      <mat-card class='listado__cards--card'>
-      <mat-card-header>
-        <mat-card-title class='listado__cards--title'><strong>{{salaDTO.nombre}}</strong></mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <!-- Imagen de la sala -->
-        <img mat-card-image class='listado__imagen' src='{{salaDTO.rutaImagen}}' alt='Fotografía de la sala {{salaDTO.nombre}}'>
-      </mat-card-content>
-      <mat-card-actions class='listado__cards--actions'>
-        <button matButton class='listado__boton--editar' (click)='editarSala(salaDTO.id)'><mat-icon>edit</mat-icon></button>
-      </mat-card-actions>
-    </mat-card>
-    } 
-  </div>
+        <!-- Creación de cards para la visualización de las salas-->
+        <mat-card class='listado__cards--card'>
+        <mat-card-header>
+          <mat-card-title class='listado__cards--title'><strong>{{salaDTO.nombre}}</strong></mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <!-- Imagen de la sala -->
+          <img mat-card-image class='listado__imagen' src='{{salaDTO.rutaImagen}}' alt='Fotografía de la sala {{salaDTO.nombre}}'>
+        </mat-card-content>
+        <mat-card-actions class='listado__cards--actions'>
+          <button matButton class='listado__boton--editar' (click)='editarSala(salaDTO.id)'><mat-icon>edit</mat-icon></button>
+        </mat-card-actions>
+      </mat-card>
+      } 
+    </div>
+  }
 
    <!-- Crear una sala nueva -->
   <button matButton class='listado__boton--crear' aria-label='Crear sala' (click)='crearSala()'>Crear sala</button>

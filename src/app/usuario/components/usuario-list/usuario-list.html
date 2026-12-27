@@ -16,8 +16,8 @@
     @if (usuarioVistaDTOList().length === 0) {
       <!-- En el caso de que NO se encuentren usuarios en el sistema -->
       <h2 class='usuarios__title'>No se han encontrado usuarios</h2>
-      <p class='usuarios__subtitle'>Por favor, revise los filtros incluidos en el sistema.</p>
-      
+      <p class='usuarios__subtitle'>Por favor, revise la existencia de usuarios en el sistema o los filtros incluidos.</p>
+
     } @else {
 
       <table mat-table [dataSource]='usuarioVistaDTOList()'>

@@ -15,22 +15,30 @@
     </mat-form-field>
   </div>
 
-  <div class='listado__cards'>
-    @for (puestoDTO of puestoVistaDTOList(); track puestoDTO.id) {
-      <!-- Creación de cards para la visualización de los puestos-->
-      <mat-card class='listado__cards--card'>
-      <mat-card-header>
-        <mat-card-title class='listado__cards--title'><strong>{{puestoDTO.nombreSala}} - {{puestoDTO.nombre}}</strong></mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <!-- Imagen de la sala -->
-        <img mat-card-image class='listado__imagen' src='{{puestoDTO.rutaImagen}}' alt='Fotografía de la sala {{puestoDTO.nombreSala}} asociada a la reserva'>
-      </mat-card-content>
-      <mat-card-actions class='listado__cards--actions'>
-        <button matButton class='listado__boton--editar' (click)='editarPuesto(puestoDTO.id)'><mat-icon>edit</mat-icon></button>
-      </mat-card-actions>
-    </mat-card>
-    } 
-  </div>
+  @if (puestoVistaDTOList().length === 0) {
+    <div class='listado__aviso'>
+      <!-- En el caso de que NO se encuentren puestos en el sistema -->
+      <h2 class='listado__title'>No se han encontrado puestos</h2>
+      <p class='listado__subtitle'>Por favor, revise la existencia de puestos en el sistema o los filtros incluidos.</p>
+    </div>   
+  } @else {
+    <div class='listado__cards'>
+      @for (puestoDTO of puestoVistaDTOList(); track puestoDTO.id) {
+        <!-- Creación de cards para la visualización de los puestos-->
+        <mat-card class='listado__cards--card'>
+        <mat-card-header>
+          <mat-card-title class='listado__cards--title'><strong>{{puestoDTO.nombreSala}} - {{puestoDTO.nombre}}</strong></mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <!-- Imagen de la sala -->
+          <img mat-card-image class='listado__imagen' src='{{puestoDTO.rutaImagen}}' alt='Fotografía de la sala {{puestoDTO.nombreSala}} asociada a la reserva'>
+        </mat-card-content>
+        <mat-card-actions class='listado__cards--actions'>
+          <button matButton class='listado__boton--editar' (click)='editarPuesto(puestoDTO.id)'><mat-icon>edit</mat-icon></button>
+        </mat-card-actions>
+      </mat-card>
+      } 
+    </div>
+  } 
 </div>
 

@@ -22,7 +22,14 @@
     </div>
   }
 
-  <div class='listado__cards'>
+  @if (reservaVistaDTOList().length === 0) {
+    <div class='listado__aviso'>
+      <!-- En el caso de que NO se encuentren reservas en el sistema -->
+      <h2 class='listado__title'>No se han encontrado reservas</h2>
+      <p class='listado__subtitle'>Por favor, revise la existencia de reservas en el sistema o los filtros incluidos.</p>
+    </div>   
+  } @else {
+    <div class='listado__cards'>
     @for (reservaDTO of reservaVistaDTOList(); track reservaDTO.id) {
       <!-- Creación de cards para la visualización de las reservas-->
       <mat-card class='listado__cards--card'>
@@ -49,5 +56,6 @@
     </mat-card>
     } 
   </div>
+  }
 </div>
 

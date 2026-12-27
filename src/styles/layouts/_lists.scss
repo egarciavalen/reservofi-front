@@ -60,10 +60,39 @@
 }
 
 .listado__filtros--checkbox {
-  font-size: 1.2rem;
+  font-size: 1rem;
   
-  @include mixins.computer {
+  @include mixins.not-mobile {
     margin-top: 1.2rem;
+    font-size: 1.2rem;
+
+  }
+}
+
+.listado__aviso {
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08); 
+
+  // Margen inferior con botones de creación
+  margin-bottom: 1rem;
+}
+
+.listado__title {
+  margin-bottom: -1rem;
+}
+
+.listado__subtitle {
+  margin-bottom: 0rem;
+  color: variables.$color-texto-secundario;
+  font-size: 1rem;
+
+  @include mixins.not-mobile {
+    font-size: 1.1rem;
   }
 }
 

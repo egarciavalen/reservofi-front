@@ -84,7 +84,6 @@ a[href]:focus-visible {
   outline-offset: -0.4rem;
 }
 
-
 // Accesibilidad por teclado (input type checkbox)
 mat-checkbox:has(input:focus-visible) {
   outline: 0.2rem solid variables.$color-accion-principal;
