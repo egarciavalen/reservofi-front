@@ -3,30 +3,11 @@
 
 // En el archivo CSS global no lo reconoce
 
-.form {
-  margin-bottom: 5rem;
+button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-error-ocupado;
 }
-
-.form__div--image {
-  @include mixins.base-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-
-  @include mixins.not-mobile {
-    flex-direction: row;
-  }
-}
-
-.form__button--guardar, .form__button--borrar {
-  padding: 1.5rem;
-}
-
-.form__button--image, .form__button--guardar {
-  background-color: variables.$primary-color
-}
-
-.form__button--borrar {
-  background-color: variables.$alternate-color;
+.mat-mdc-button {
+  width: 12rem;
+  padding-block: 1.5rem;
+  border-radius: 0.5rem;
 }

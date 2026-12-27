@@ -1,72 +1,77 @@
 <div class='container'>
 
-  <div class='form__container--atras'>
-    <button class='form__button--atras' (click)='volverListadoSalas()'>
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-     <h1>Edición de salas</h1>
-  </div>
+  <div class='container__form'>
 
-  @if (!idSala) {
-    <p class='form__text'>Es necesario introducir una imagen en formato png o jpeg.</p>
-  }
+    <div class='form__container--atras'>
+      <button class='form__button--atras' (click)='volverListadoSalas()'>
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+    </div>
 
-  @if(salaForm) {
+    @if(salaForm) {
 
-    <form class='form' [formGroup]='salaForm' (ngSubmit)='guardar()'>
+      <form class='form' [formGroup]='salaForm' (ngSubmit)='guardar()'>
 
-      <!-- Nombre -->
-      <section class="form__section--align">
-        <app-input-text
-          label='Nombre'
-          [control]='nombre'
-          type='text'
-          errorMessage='Nombre no es válido'>
-        </app-input-text>
-      </section>
+        <h2 class='form__title'>Edición de salas</h2>
 
-      <!-- Imagen -->
-      <!-- En la actualización de una sala se permite cambiar su nombre, no la imagen asociada (afectaría a las posibles reservas) -->
-       @if (!idSala) {
-        <div>  
-          <!-- Input para subir la imagen, se oculta porque es difícil de marcar con estilo -->
-          <!-- Se incluye un evento para poder mostrar el nombre del fichero al usuario y guardar el fichero -->
-          <input type='file' class='form__input--ocultar' (change)='mostrarNombreFichero($event)' #ficheroSubida>
+        <!-- Nombre -->
+        <section>
+          <app-input-text
+            label='Nombre'
+            [control]='nombre'
+            type='text'
+            errorMessage='Nombre no es válido'>
+          </app-input-text>
+        </section>
 
-          <!-- Bloque para marcar la subida de imagen; sustituye al input de arriba permitiendo una mejor personalización-->
-          <!-- OJO: el button tiene que ser type='button' porque si no provocará que se envíe el formulario -->
-          <div class='form__div--image'>
-            <span>{{nombreImagen || 'No se ha subido una imagen todavía.'}}</span>
-              <button class='form__button--image' matButton type='button' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
-          </div>
+      
+        @if (!idSala) {
+          <p class='form__text'>Es necesario introducir una imagen en formato png o jpeg.</p>
+        }
 
-          @if(imagen.errors) {
-            @if (imagen.errors && isValidForm != null && !isValidForm) {
-                <div [ngClass]="'form__validacion--image'">
-                  @if (imagen.errors['required']) {
-                    <div>La imagen es obligatoria</div> 
-                  }
-                </div>
+        <!-- Imagen -->
+        <!-- En la actualización de una sala se permite cambiar su nombre, no la imagen asociada (afectaría a las posibles reservas) -->
+        @if (!idSala) {
+          <div>  
+            <!-- Input para subir la imagen, se oculta porque es difícil de marcar con estilo -->
+            <!-- Se incluye un evento para poder mostrar el nombre del fichero al usuario y guardar el fichero -->
+            <input type='file' class='form__input--ocultar' (change)='mostrarNombreFichero($event)' #ficheroSubida>
+
+            <!-- Bloque para marcar la subida de imagen; sustituye al input de arriba permitiendo una mejor personalización-->
+            <!-- OJO: el button tiene que ser type='button' porque si no provocará que se envíe el formulario -->
+            <div class='form__div--image'>
+              <span>{{nombreImagen || 'No se ha subido una imagen todavía.'}}</span>
+                <button class='form__button--image' matButton type='button' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
+            </div>
+
+            @if(imagen.errors) {
+              @if (imagen.errors && isValidForm != null && !isValidForm) {
+                  <div [ngClass]="'form__validacion--image'">
+                    @if (imagen.errors['required']) {
+                      <div>La imagen es obligatoria</div> 
+                    }
+                  </div>
+              }
             }
+          </div>
+        }
+
+        @if (idSala) {
+          <section class='form__section--align'>
+            <img class='form__image' src= {{rutaMostrarImagen}} alt='Sala guardada'/>
+          </section>
+        }
+
+        <div class='form__container--button'>
+          <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
+            <!-- Para borrar la sala -->
+          @if (idSala) {  
+            <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
           }
         </div>
-      }
 
-      @if (idSala) {
-        <section class='form__section--align'>
-          <img class='form__image' src= {{rutaMostrarImagen}} alt='Sala guardada'/>
-        </section>
-      }
+      </form>
+    }
 
-      <div class='form__container--button'>
-        <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
-          <!-- Para borrar la sala -->
-        @if (idSala) {  
-          <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
-        }
-      </div>
-
-    </form>
-  }
-
+  </div>
 </div>
