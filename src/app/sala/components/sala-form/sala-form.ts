@@ -158,6 +158,18 @@ export class SalaForm implements OnInit {
     return formData;
   }
 
+  generateTemporalURL() {
+
+    // Para generar una visualización temporal de la imagen a cargar
+    const { imagen } = this.salaForm.getRawValue();
+
+    if (imagen === null) {
+      return;
+    }
+
+    return URL.createObjectURL(imagen);
+
+  }
   volverListadoSalas() {
     this.router.navigateByUrl('sala/list');
   }
