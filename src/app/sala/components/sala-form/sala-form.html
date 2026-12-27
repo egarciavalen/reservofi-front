@@ -24,10 +24,6 @@
           </app-input-text>
         </section>
 
-      
-        @if (!idSala) {
-          <p class='form__text'>Es necesario introducir una imagen en formato png o jpeg.</p>
-        }
 
         <!-- Imagen -->
         <!-- En la actualización de una sala se permite cambiar su nombre, no la imagen asociada (afectaría a las posibles reservas) -->
@@ -39,9 +35,16 @@
 
             <!-- Bloque para marcar la subida de imagen; sustituye al input de arriba permitiendo una mejor personalización-->
             <!-- OJO: el button tiene que ser type='button' porque si no provocará que se envíe el formulario -->
-            <div class='form__div--image'>
-              <span>{{nombreImagen || 'No se ha subido una imagen todavía.'}}</span>
-                <button class='form__button--image' matButton type='button' (click)='ficheroSubida.click()'><mat-icon>image</mat-icon></button>
+            <div class='form__container--image'>
+                <button class='form__button--image' matButton type='button' (click)='ficheroSubida.click()'>
+                  <h2 class='form__button--title'>Seleccionar imagen</h2>
+                  @if (nombreImagen) {
+                    <p class='form__button--subtitle'>PNG o JPG - {{ nombreImagen}} </p>
+                    <img class='form__image' src= {{rutaMostrarImagen}} alt='Sala guardada'/>
+                  } @else {
+                    <p class='form__button--subtitle'>PNG o JPG</p>
+                  }
+                </button>
             </div>
 
             @if(imagen.errors) {

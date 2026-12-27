@@ -11,3 +11,51 @@ button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
   padding-block: 1.5rem;
   border-radius: 0.5rem;
 }
+
+
+.form__button--image {
+
+  width: 15rem;
+  background-color: variables.$color-fondo;
+  
+  @include mixins.tablet {
+    min-width: 20rem;
+  }
+
+  @include mixins.computer {
+    min-width: 25rem;
+  }
+}
+
+button.form__button--image.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  
+  margin-top: 1rem;
+  padding-bottom: 2.5rem;
+  background-color: variables.$color-fondo;
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+}
+
+.form__button--title {
+  margin-top: 1rem;
+  font-size: 1rem;
+  margin-bottom: -1rem;
+  color: variables.$color-texto-principal;
+}
+
+.form__button--subtitle {
+  margin-top: 1rem;
+  font-size:  0.9rem;
+  margin-bottom: 0rem;
+  color: variables.$color-texto-secundario;
+  @include mixins.not-mobile {
+    font-size: 1.1rem;
+  }
+}
+
+// Outline para la navegación por teclado
+.form__button--image:focus-visible {
+  outline: 0.2rem solid variables.$color-texto-principal;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}

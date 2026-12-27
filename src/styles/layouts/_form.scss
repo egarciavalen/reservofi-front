@@ -233,7 +233,11 @@ button:focus-visible mat-icon {
   @include mixins.not-mobile {
     margin-right: initial;
   }
-
 }
 
-
+// Contenedro del botón para subir la imagen
+.form__container--image {
+  margin-block: 1rem; 
+  @include mixins.base-flex;
+  justify-content: center;
+}
