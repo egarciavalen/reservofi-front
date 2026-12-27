@@ -60,7 +60,7 @@ a.header__element:hover {
 }
 
 a.header__element.active-link:not(:disabled) { // Enlace activo
-  background-color: variables.$color-accion-principal;
+  background-color: variables.$color-seleccion;
   border-radius: 0.3rem;
   font-weight: bold;
 }

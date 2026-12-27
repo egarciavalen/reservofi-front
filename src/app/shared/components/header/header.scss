@@ -12,7 +12,7 @@
 }
 
 button.header__element:focus-visible {
-  outline: 0.2rem solid variables.$color-accion-principal;
+  outline: 0.2rem solid variables.$color-seleccion;
   // Para establecer el recuadro más pegado al texto
   outline-offset: -0.4rem;
 }
@@ -24,4 +24,10 @@ button.header__element:focus-visible {
 
 .mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   border: none;
+}
+
+
+.header__element--logout.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  // Margen automático flex para que el logout quede a la derecha
+  border: 0.1rem solid variables.$color-seleccion;
 }

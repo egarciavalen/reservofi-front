@@ -100,14 +100,14 @@ mat-icon {
 // Accesibilidad por teclado
 
 a[href]:focus-visible {
-  outline: 0.2rem solid variables.$color-accion-principal;
+  outline: 0.2rem solid variables.$color-seleccion;
   // Para establecer el recuadro más pegado al texto
   outline-offset: -0.4rem;
 }
 
 // Accesibilidad por teclado (input type checkbox)
 mat-checkbox:has(input:focus-visible) {
-  outline: 0.2rem solid variables.$color-accion-principal;
+  outline: 0.2rem solid variables.$color-seleccion;
   // Para establecer el recuadro más pegado al texto
   outline-offset: -0.4rem;
 }

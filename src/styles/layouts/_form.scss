@@ -36,7 +36,7 @@ button:focus-visible { // Accesibilidad por teclado
 
 button:focus-visible mat-icon {
   // Para la accesibilidad al pulsar el botón del ojo
-  outline: 0.2rem solid variables.$color-accion-principal;
+  outline: 0.2rem solid variables.$color-seleccion;
 }
 
 .container__form {
@@ -59,12 +59,9 @@ button:focus-visible mat-icon {
 
 .form__reservofi {
   color: variables.$color-accion-principal;
-}
-
-.form__reservofi {
-  color: variables.$color-accion-principal;
   margin-bottom: -0.5rem;
 }
+
 
 .form__title {
   margin-bottom: -1rem;
@@ -87,10 +84,6 @@ button:focus-visible mat-icon {
 
 .form__text {
   text-align: center;
-}
-
-.form__reservofi {
-  color: variables.$color-accion-principal;
 }
 
 .form__section--align {
@@ -179,7 +172,6 @@ button:focus-visible mat-icon {
   font-size: 1.1rem;
   text-decoration: none;
   color: variables.$color-accion-principal;
-
   padding: 0.5rem;
 }
 
