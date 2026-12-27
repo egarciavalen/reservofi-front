@@ -32,12 +32,12 @@
   align-items: baseline;
 }
 
-.header__a--logout {
+.header__element--logout {
   // Margen automático flex para que el logout quede a la derecha
   margin-left: auto;
 }
 
-.header__a--flex {
+.header__element--flex {
   width: 100%;
   display: inline-flex;
   justify-content: flex-end;
@@ -49,23 +49,23 @@
   font-size: 1.5rem;
 }
 
-a.header__a {
+a.header__element {
   padding-top: 0.5rem;
   padding-bottom: 0.8rem;  
 }
 
-a.header__a:hover {
+a.header__element:hover {
   font-weight: bold;
   background-color: red;
 }
 
-a.header__a.active-link:not(:disabled) { // Enlace activo
+a.header__element.active-link:not(:disabled) { // Enlace activo
   background-color: variables.$color-accion-principal;
   border-radius: 0.3rem;
   font-weight: bold;
 }
 
-a.header__a.active-link:not(:disabled)::after {
+a.header__element.active-link:not(:disabled)::after {
   content: '';
   background-color: variables.$color-seleccion;
   position: absolute;

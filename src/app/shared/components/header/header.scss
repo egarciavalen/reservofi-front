@@ -2,11 +2,17 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 // CSS que tengo que indicar aquí porque si no Angular Material lo sobreescribe
-.header__a {
+.header__element {
   // Por defecto se toma como referencia el formato de móvil
   display: none;
 
   @include mixins.computer {
     display: initial;
   }
+}
+
+button.header__element:focus-visible {
+  outline: 0.2rem solid variables.$color-accion-principal;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
 }

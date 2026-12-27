@@ -15,25 +15,26 @@
     <!-- Botones con las opciones -->
     <div class='header__toolbar--right'>
       @if(!autenticado()) {
-        <a class='header__a' routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Inicio</a>
-        <a class='header__a' routerLink='/login' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Iniciar sesión</a>
-        <a class='header__a' routerLink='/register' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Registro</a>
+        <a class='header__element' routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Inicio</a>
+        <a class='header__element' routerLink='/login' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Iniciar sesión</a>
+        <a class='header__element' routerLink='/register' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Registro</a>
       }
 
       @if(autenticado()) {
-        <a class='header__a' routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Inicio</a>
-        <a class='header__a' routerLink='/mapa' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Mapa</a>
-        <a class='header__a' routerLink='/reserva/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'matButton='filled'>Reservas</a>    
+        <a class='header__element' routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Inicio</a>
+        <a class='header__element' routerLink='/mapa' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Mapa</a>
+        <a class='header__element' routerLink='/reserva/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'matButton='filled'>Reservas</a>    
 
         <!-- Opciones de menú exclusivas para administradores -->
         @if (administrador()) {
-          <a class='header__a' routerLink='/puesto/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Puestos</a>
-          <a class='header__a' routerLink='/sala/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Salas</a>
-          <a class='header__a' routerLink='/usuario/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'  matButton='filled'>Usuarios</a>
+          <a class='header__element' routerLink='/puesto/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Puestos</a>
+          <a class='header__element' routerLink='/sala/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Salas</a>
+          <a class='header__element' routerLink='/usuario/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'  matButton='filled'>Usuarios</a>
         }
 
-        <a class='header__a' routerLink='/usuario/profile' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Perfil</a>
-        <a class='header__a header__a--logout' matButton='filled' (click)='logout()'>Cerrar sesión</a>
+        <a class='header__element' routerLink='/usuario/profile' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Perfil</a>
+        <button class='header__element header__element--logout' matButton='filled' (click)='logout()'>Cerrar sesión</button>
+
       }
     </div>
   </mat-toolbar>
