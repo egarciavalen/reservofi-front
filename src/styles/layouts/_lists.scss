@@ -59,6 +59,14 @@
   }
 }
 
+.listado__filtros--checkbox {
+  font-size: 1.2rem;
+  
+  @include mixins.computer {
+    margin-top: 1.2rem;
+  }
+}
+
 mat-card-header {
   // Centrar el título
   justify-content: center;

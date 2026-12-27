@@ -7,6 +7,8 @@
       <mat-label>Búsqueda por correo</mat-label>
       <input aria-label='Búsqueda por correo' matInput [formControl]='searchCorreoValue' type='text'>
     </mat-form-field>
+
+    <mat-checkbox class='listado__filtros--checkbox' aria-label='Búsqueda por usuario activo' [formControl]='searchActivoValue'>Búsqueda por usuario activo</mat-checkbox>
   </div>
 
   <div class='usuarios'>
@@ -29,7 +31,7 @@
       <ng-container matColumnDef='activo'>
         <th class='usuarios__th' mat-header-cell *matHeaderCellDef>Activo</th>
         <td class='usuarios__td' mat-cell *matCellDef='let usuario'>      
-          <mat-checkbox [checked]='usuario.activo' (change)='toggleActivo(usuario)'></mat-checkbox>
+          <mat-checkbox aria-label='Marcar usuario activo' [checked]='usuario.activo' (change)='toggleActivo(usuario)'></mat-checkbox>
         </td>
       </ng-container>
 
@@ -37,7 +39,7 @@
       <ng-container matColumnDef='button'>
         <th class='usuarios__th usuarios--notMobile' mat-header-cell *matHeaderCellDef>Admin</th>
         <th class='usuarios__td usuarios--notMobile' mat-header-cell *matCellDef='let usuario'>
-          <mat-checkbox [checked]='isAdmin(usuario)' (change)='toggleAdmin(usuario)'></mat-checkbox>
+          <mat-checkbox aria-label='Marcar usuario administrador' [checked]='isAdmin(usuario)' (change)='toggleAdmin(usuario)'></mat-checkbox>
         </th>
       </ng-container>
 

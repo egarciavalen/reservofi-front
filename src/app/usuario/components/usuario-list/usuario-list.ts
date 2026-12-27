@@ -37,6 +37,7 @@ export class UsuarioList implements OnInit {
 
   // Para el filtrado
   readonly searchCorreoValue = new FormControl('');
+  readonly searchActivoValue = new FormControl(true);
 
   ngOnInit() {
 
@@ -46,7 +47,8 @@ export class UsuarioList implements OnInit {
     this.cargarListaUsuarios();
 
     // Configuración del searchValue
-    this.searchCorreoValue.valueChanges.subscribe(value => this.filter())
+    this.searchCorreoValue.valueChanges.subscribe(() => this.filter())
+    this.searchActivoValue.valueChanges.subscribe(() => this.filter())
   }
 
   private cargarListaUsuarios() {
@@ -140,6 +142,10 @@ export class UsuarioList implements OnInit {
 
       if (this.searchCorreoValue.value != null && this.searchCorreoValue.value.trim().length > 0) {
         usuariosFiltrados = usuariosFiltrados.filter(usuario => usuario.correoCorporativo.toLowerCase().includes(this.searchCorreoValue.value!.trim().toLowerCase()))
+      }
+
+      if (this.searchActivoValue.value != null) {
+        usuariosFiltrados = usuariosFiltrados.filter(usuario => usuario.activo === this.searchActivoValue.value)
       }
 
       // Se muestra la lista de usuarios filtrados, NO la lista original completa
