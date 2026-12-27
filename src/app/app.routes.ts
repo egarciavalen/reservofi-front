@@ -43,7 +43,7 @@ export const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
-    path: 'sala/list',
+    path: 'sala',
     component: SalaList,
     canActivate: [adminGuard],
   },
@@ -63,7 +63,7 @@ export const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
-    path: 'puesto/list',
+    path: 'puesto',
     component: PuestoList,
     canActivate: [adminGuard],
   },
@@ -73,17 +73,17 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: 'reserva/list',
+    path: 'reserva',
     component: ReservaList,
     canActivate: [authGuard],
   },
   {
-    path: 'usuario/profile',
+    path: 'perfil',
     component: Profile,
     canActivate: [authGuard],
   },
   {
-    path: 'usuario/list',
+    path: 'usuario',
     component: UsuarioList,
     canActivate: [adminGuard],
   },

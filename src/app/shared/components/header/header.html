@@ -23,16 +23,16 @@
       @if(autenticado()) {
         <a class='header__element' routerLink='/home' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Inicio</a>
         <a class='header__element' routerLink='/mapa' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Mapa</a>
-        <a class='header__element' routerLink='/reserva/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'matButton='filled'>Reservas</a>    
+        <a class='header__element' routerLink='/reserva' routerLinkActive='active-link' ariaCurrentWhenActive='page'matButton='filled'>Reservas</a>    
 
         <!-- Opciones de menú exclusivas para administradores -->
         @if (administrador()) {
-          <a class='header__element' routerLink='/puesto/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Puestos</a>
-          <a class='header__element' routerLink='/sala/list' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Salas</a>
-          <a class='header__element' routerLink='/usuario/list' routerLinkActive='active-link' ariaCurrentWhenActive='page'  matButton='filled'>Usuarios</a>
+          <a class='header__element' routerLink='/puesto' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Puestos</a>
+          <a class='header__element' routerLink='/sala' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Salas</a>
+          <a class='header__element' routerLink='/usuario' routerLinkActive='active-link' ariaCurrentWhenActive='page'  matButton='filled'>Usuarios</a>
         }
 
-        <a class='header__element' routerLink='/usuario/profile' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Perfil</a>
+        <a class='header__element' routerLink='/perfil' routerLinkActive='active-link' ariaCurrentWhenActive='page' matButton='filled'>Perfil</a>
         <button class='header__element header__element--logout' matButton='filled' (click)='logout()'>Cerrar sesión</button>
 
       }

@@ -109,7 +109,7 @@ export class PuestoForm implements OnInit {
       // OBSERVABLE
       this.puestoService.update(this.idPuesto, this.puestoGuardadoDTO).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto actualizado!', 'puesto/list');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto actualizado!', 'puesto');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -124,7 +124,7 @@ export class PuestoForm implements OnInit {
   }
 
   volverListadoPuestos() {
-    this.router.navigateByUrl('puesto/list');
+    this.router.navigateByUrl('puesto');
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
@@ -140,7 +140,7 @@ export class PuestoForm implements OnInit {
         // OBSERVABLE
         this.puestoService.delete(this.idPuesto).subscribe({
           next: () => {
-            this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto eliminado!', '/puesto/list');
+            this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Puesto eliminado!', '/puesto');
           },
           error: (error: HttpErrorResponse) => {
             this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);

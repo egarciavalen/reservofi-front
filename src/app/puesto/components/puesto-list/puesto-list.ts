@@ -101,7 +101,7 @@ export class PuestoList {
         // OBSERVABLE
         this.puestoService.delete(idPuesto).subscribe({
           next: () => {
-            this.router.navigateByUrl('/puesto/list');  
+            this.router.navigateByUrl('/puesto');  
              // Se recarga la lista de reservas
             this.cargarPuestos();
           },

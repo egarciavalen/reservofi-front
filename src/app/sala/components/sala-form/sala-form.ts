@@ -124,7 +124,7 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.update(this.idSala, formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala actualizada!', '/sala/list');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala actualizada!', '/sala');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -137,7 +137,7 @@ export class SalaForm implements OnInit {
       // OBSERVABLE
       this.salaService.create(formData).subscribe({
         next: () => {
-        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala creada!', '/sala/list');
+        this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala creada!', '/sala');
         },
         error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
@@ -167,7 +167,7 @@ export class SalaForm implements OnInit {
   }
 
   volverListadoSalas() {
-    this.router.navigateByUrl('sala/list');
+    this.router.navigateByUrl('sala');
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
@@ -182,7 +182,7 @@ export class SalaForm implements OnInit {
         if (result && this.idSala) {
           this.salaService.delete(this.idSala).subscribe({
             next: () => {
-              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala eliminada!', '/sala/list');
+              this.sharedDialogs.abrirDialogoMensajeConRedireccion('¡Sala eliminada!', '/sala');
             },
             error: (error: HttpErrorResponse) => {
               this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
