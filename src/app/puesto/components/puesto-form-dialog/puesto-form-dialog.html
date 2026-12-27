@@ -4,12 +4,12 @@
     
     <form class='form' [formGroup]='puestoForm' (ngSubmit)='guardar()'>
 
-      <h1 class='form__title'>Gestión de puestos</h1>
+      <h2 class='form__title'>Gestión de puestos</h2>
 
       @if (nombreSala) {
-      <p class='form__subtitle'>Sala asociada: {{nombreSala}}</p>
-
+        <p class='form__subtitle'>Sala asociada: {{nombreSala}}</p>
       }
+
       <!-- Nombre -->
       <section class='form__section--align'>
         <app-input-text

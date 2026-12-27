@@ -1,0 +1,31 @@
+@use './variables' as variables;
+@use '@angular/material' as mat;
+
+// Para la gestión de calendarios
+
+mat-datepicker-toggle {
+  @include mat.icon-button-overrides((
+    state-layer-color: variables.$color-cabecera,
+    focus-state-layer-opacity: 0.2,
+  ));
+}
+
+mat-datepicker-toggle .mat-mdc-icon-button:focus-visible  {
+  outline: 0.2rem solid variables.$color-superficie;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}
+
+.mat-datepicker-content {
+  border: 0.2rem solid variables.$color-cabecera;
+  padding: 1rem;
+}
+
+
+div.mat-timepicker-panel, div.mat-mdc-autocomplete-panel  {
+  background-color: variables.$color-superficie;
+}
+
+div.mat-timepicker-panel .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  background-color: variables.$color-seleccion;
+}

@@ -15,6 +15,26 @@ html {
     filled-label-text-color: variables.$color-texto-alternativo
   ));
 
+  @include mat.autocomplete-overrides((
+    background-color: variables.$color-fondo
+  ));
+
+  @include mat.option-overrides((
+    hover-state-layer-color: variables.$color-seleccion,
+    focus-state-layer-color: variables.$color-seleccion
+  ));
+
+  // Nuevas opciones datepicker
+  @include mat.datepicker-overrides((
+    calendar-container-background-color: variables.$color-superficie,
+    calendar-date-hover-state-background-color: variables.$color-cabecera,
+    calendar-date-focus-state-background-color: variables.$color-cabecera,
+    calendar-period-button-text-color: variables.$color-superficie,
+    calendar-navigation-button-icon-color: variables.$color-superficie,
+    calendar-date-selected-state-text-color: variables.$color-superficie,    
+    calendar-date-selected-state-background-color: variables.$color-cabecera,
+    calendar-period-button-icon-color: variables.$color-superficie,
+  ));
 }
 
 body {

@@ -233,7 +233,7 @@ export class MapaVisor implements OnInit {
     });
   }
 
-  abrirFormularioReserva(idPuesto: string): void {
+  abrirFormularioReserva(puestoDTO: PuestoConsultaDTO): void {
     // Se muestra como un diálogo independiente
 
     // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
@@ -244,7 +244,7 @@ export class MapaVisor implements OnInit {
     } else {
       const dialogRef = this.dialog.open(ReservaFormDialog, {
         panelClass: 'dialogoReserva',
-        data: idPuesto,
+        data: {idPuesto: puestoDTO.id, nombrePuesto: puestoDTO.nombre, nombreSala: this.mapaDTO.nombreSala }
       });
 
       dialogRef.afterClosed().subscribe(() => {

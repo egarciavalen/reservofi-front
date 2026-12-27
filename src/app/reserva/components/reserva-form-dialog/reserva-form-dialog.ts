@@ -28,6 +28,13 @@ type ReservaFormModel = {
   horaFin: FormControl<Date>;
   correoCorporativo: FormControl<string>;
 };
+
+type ReservaDataModel = {
+  idPuesto: string;
+  nombrePuesto: string;
+  nombreSala: string | null;
+};
+
 @Component({
   selector: 'app-reserva-form-dialog',
   imports: [ReactiveFormsModule, CommonModule, MatDialogModule, InputDate, MatButtonModule, MatInputModule, ReactiveFormsModule, MatAutocompleteModule, InputDateTime],
@@ -54,8 +61,12 @@ export class ReservaFormDialog implements OnInit {
   // Lista de usuarios en el sistema
   usuarioConsultaDTOList: WritableSignal<UsuarioConsultaDTO[]> = signal([]);
 
+  // Para mostrar los nombres de la sala y puesto en el formulario
+  nombrePuesto: string = '';
+  nombreSala: string | null = null;
+
   // Referente a los diálogos
-  readonly data = inject<string>(MAT_DIALOG_DATA);
+  readonly data = inject<ReservaDataModel>(MAT_DIALOG_DATA);
   readonly dialogRef = inject(MatDialogRef<ReservaFormDialog>);
 
   fechaInicio = new FormControl(new Date(new Date().setHours(0, 0, 0)), {
@@ -105,7 +116,9 @@ export class ReservaFormDialog implements OnInit {
     this.administrador.set(this.isAdmin);
      
     // Recuperación del identificador de la sala
-    this.reservaDTO.idPuesto = this.data;
+    this.reservaDTO.idPuesto = this.data.idPuesto;
+    this.nombrePuesto = this.data.nombrePuesto;
+    this.nombreSala = this.data.nombreSala;
   }
 
   guardar() {

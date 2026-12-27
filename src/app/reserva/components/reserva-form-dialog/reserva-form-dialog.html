@@ -2,9 +2,14 @@
 
   <mat-dialog-content>
 
-    <h1 class='form__text' mat-dialog-title>Gestión de reservas</h1>
-  
+
     <form class='form' [formGroup]='reservaForm' (ngSubmit)='guardar()'>
+
+      <h2 class='form__title'>Reserva de puesto: {{nombrePuesto}}</h2>
+
+      @if (nombreSala) {
+        <p class='form__subtitle'>Sala asociada: {{nombreSala}}</p>
+      }
 
       <!-- Fecha de inicio -->
        <div class='form__section--fechas'>
@@ -65,8 +70,8 @@
       }
 
       <div class='form__container--button'>
-        <button class='form__button--guardar' matButton type='submit'>Guardar</button>
         <button class='form__button--cancelar' matButton type='button' (click)='cerrarDialogo()'>Cancelar</button>
+        <button class='form__button--guardar' matButton type='submit'>Guardar</button>
       </div>
     
     </form>
