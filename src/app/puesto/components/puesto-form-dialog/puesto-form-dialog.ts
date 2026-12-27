@@ -19,6 +19,12 @@ type PuestoFormModel = {
   nombre: FormControl<string>;
 };
 
+type PuestoDataModel = {
+  puesto: PuestoGuardadoDTO;
+  nombreSala: string | null
+};
+
+
 @Component({
   selector: 'app-puesto-form-dialog',
   imports: [MatButtonModule, ReactiveFormsModule, CommonModule, MatDialogModule, InputText],
@@ -33,8 +39,11 @@ export class PuestoFormDialog implements OnInit {
   private readonly sharedDialogs = inject(SharedDialogs);
 
   // Referente a los diálogos
-  readonly data = inject<PuestoGuardadoDTO>(MAT_DIALOG_DATA);
+  readonly data = inject<PuestoDataModel>(MAT_DIALOG_DATA);
   readonly dialogRef = inject(MatDialogRef<PuestoFormDialog>);
+
+  // Para mostrar el nombre de la sala en el formulario
+  nombreSala: string | null = null;
 
   private puestoDTO: PuestoGuardadoDTO = new PuestoGuardadoDTO('', '', '', 0, 0, 0, 0);
   isValidForm: boolean | null = null;
@@ -57,7 +66,8 @@ export class PuestoFormDialog implements OnInit {
   });
 
   ngOnInit(): void {
-    this.puestoDTO = this.data;
+    this.puestoDTO = this.data.puesto;
+    this.nombreSala = this.data.nombreSala;
   }
 
   guardar() {

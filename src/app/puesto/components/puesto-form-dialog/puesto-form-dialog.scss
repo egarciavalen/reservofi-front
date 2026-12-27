@@ -1,12 +1,19 @@
 @use './../../../../styles/layouts/variables' as variables;
 
-.form__button--guardar, .form__button--cancelar {
-  padding: 1.5rem;
-}
-.form__button--guardar {
-  background-color: variables.$primary-color;
+
+.mat-mdc-button {
+  width: 12rem;
+  padding-block: 1.5rem;
+  border-radius: 0.5rem;
 }
 
-.form__button--cancelar {
-  background-color: variables.$alternate-color;
+.form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-superficie;
+  color: variables.$color-texto-principal;
+  border: 0.1rem solid variables.$color-texto-principal;
+}
+
+.form__title {
+  // Se reinicia el margen superior
+  margin-top: initial;
 }

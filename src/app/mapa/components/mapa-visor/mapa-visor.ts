@@ -43,7 +43,7 @@ export class MapaVisor implements OnInit {
   // Puesto actual que se que quiere incluir (signal puesto que se irá actualizando en la pantalla)
   puestoActualDTO: WritableSignal<PuestoGuardadoDTO | null> = signal(null);
   // Mapa sobre el que se va a cargar la sala
-  mapaDTO: MapaDTO = new MapaDTO(null, null);
+  mapaDTO: MapaDTO = new MapaDTO(null, null, null);
   // Punto de origen sobre el cual empezamos a crear el puesto
   origenDTO: MapaPuntoDTO = new MapaPuntoDTO(0, 0);
   // Campos booleanos que limitarán el alcance de los eventos MouseX
@@ -108,6 +108,7 @@ export class MapaVisor implements OnInit {
     } else {
       this.mapaDTO.idSala = salaDTO.id;
       this.mapaDTO.rutaImagenSala = environment.url + salaDTO.rutaImagen;
+      this.mapaDTO.nombreSala = salaDTO.nombre;
       // Actualiza los puestos actuales a mostrar
       this.actualizarPuestosSala();
     }
@@ -218,7 +219,7 @@ export class MapaVisor implements OnInit {
     // Se muestra como un diálogo independiente
 
     const dialogRef = this.dialog.open(PuestoFormDialog, {
-      data: this.puestoActualDTO(),
+      data: { puesto: this.puestoActualDTO(), nombreSala: this.mapaDTO.nombreSala }
     });
 
     dialogRef.afterClosed().subscribe((result) => {
