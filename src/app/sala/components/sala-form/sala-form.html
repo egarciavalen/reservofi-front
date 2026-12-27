@@ -40,7 +40,10 @@
                   <h2 class='form__button--title'>Seleccionar imagen</h2>
                   @if (nombreImagen) {
                     <p class='form__button--subtitle'>PNG o JPG - {{ nombreImagen}} </p>
-                    <img class='form__image form__image--temporal' [src]= generateTemporalURL()  alt='Sala guardada'/>
+
+                    @if (urlImagenPrevia) {
+                    <img class='form__image form__image--temporal' src = {{urlImagenPrevia}} alt='Sala guardada'/>
+                    }
                   } @else {
                     <p class='form__button--subtitle'>PNG o JPG</p>
                   }

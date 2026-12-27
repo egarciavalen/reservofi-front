@@ -52,6 +52,9 @@ export class SalaForm implements OnInit {
   // Para determinar si se edita o crea una sala nueva
   idSala = this.activatedRoute.snapshot.paramMap.get('id');
 
+  // Para la carga previa de imágenes
+  urlImagenPrevia : string | null = null;
+
   nombre = new FormControl('', {
     nonNullable: true,
     validators: [
@@ -87,7 +90,6 @@ export class SalaForm implements OnInit {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error);
       }}
     )}
-
   }
 
   mostrarNombreFichero(event: Event) {
@@ -96,7 +98,13 @@ export class SalaForm implements OnInit {
     if (file) {
       this.nombreImagen = file.name; // Marcar el nombre del fichero para aportar feedback
       this.imagen.setValue(file); // Desde formControl da problemas; se guarda el fichero en el evento
+
+      if (file === null) {
+        return;
+      }
+      this.urlImagenPrevia = URL.createObjectURL(file);
     }
+
   }
 
   guardar() {
@@ -158,18 +166,6 @@ export class SalaForm implements OnInit {
     return formData;
   }
 
-  generateTemporalURL() {
-
-    // Para generar una visualización temporal de la imagen a cargar
-    const { imagen } = this.salaForm.getRawValue();
-
-    if (imagen === null) {
-      return;
-    }
-
-    return URL.createObjectURL(imagen);
-
-  }
   volverListadoSalas() {
     this.router.navigateByUrl('sala/list');
   }

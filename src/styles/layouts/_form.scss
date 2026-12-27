@@ -247,6 +247,10 @@ button:focus-visible mat-icon {
   font-size: 1rem;
   margin-bottom: -1rem;
   color: variables.$color-texto-principal;
+
+  @include mixins.not-mobile {
+    font-size: 1.3rem;
+  }
 }
 
 .form__button--subtitle {
@@ -257,4 +261,27 @@ button:focus-visible mat-icon {
   @include mixins.not-mobile {
     font-size: 1.1rem;
   }
+}
+
+button.form__button--image.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  margin-top: 1rem;
+  padding-bottom: 2.5rem;
+  background-color: variables.$color-fondo;
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+}
+
+// Outline para la navegación por teclado
+.form__button--image:focus-visible {
+  outline: 0.2rem solid variables.$color-texto-principal;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}
+
+.form__image--temporal {
+  margin-top: 1rem;
+  // Se reduce el ancho para que no ocupe el botón entero
+  width: 14rem;
+
+
 }
