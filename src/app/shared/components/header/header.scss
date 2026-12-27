@@ -19,5 +19,9 @@ button.header__element:focus-visible {
 
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-cabecera;
-  color: variables.$color-texto-alternativo;
+  color: variables.$color-superficie;
+}
+
+.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  border: none;
 }

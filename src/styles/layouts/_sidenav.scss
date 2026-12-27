@@ -1,7 +1,7 @@
 @use './variables' as variables;
 
 .sidenav__link--span {
-  color: variables.$color-texto-alternativo; 
+  color: variables.$color-superficie; 
 }
 
 a.sidenav__link.active-link {

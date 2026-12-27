@@ -12,7 +12,7 @@ html {
   
   @include mat.button-overrides((
     filled-container-color: variables.$color-accion-principal,
-    filled-label-text-color: variables.$color-texto-alternativo
+    filled-label-text-color: variables.$color-superficie
   ));
 
   @include mat.autocomplete-overrides((
