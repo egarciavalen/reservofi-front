@@ -28,6 +28,5 @@ button.header__element:focus-visible {
 
 
 .header__element--logout.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
-  // Margen automático flex para que el logout quede a la derecha
-  border: 0.1rem solid variables.$color-seleccion;
+  font-weight: bold;
 }
