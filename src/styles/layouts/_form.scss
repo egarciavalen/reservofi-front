@@ -203,12 +203,11 @@ button:focus-visible mat-icon {
 }
 
 .form__button--atras:hover {
-  background-color: variables.$color-seleccion;
-    }
+  background-color: variables.$color-superficie;
+}
 
 .form__button--atras mat-icon {
   padding-top: 0.2rem;
-
 }
 
 .form__button--atras:focus-visible mat-icon {

@@ -110,3 +110,8 @@ mat-checkbox:has(input:focus-visible) {
   // Para establecer el recuadro más pegado al texto
   outline-offset: -0.4rem;
 }
+
+// Mat icon de marcha atrás en la edición
+.atras:hover {
+  color: variables.$color-cabecera;
+}
