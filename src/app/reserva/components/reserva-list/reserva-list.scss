@@ -13,7 +13,7 @@
   box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
 }
 
-.listado__boton--eliminar {
+.listado__boton--borrar {
   // Margen superior con el texto
   margin-top: 1rem ;
   border-radius: 0.3rem;
@@ -45,10 +45,17 @@ button:focus-visible mat-icon {
   outline: none;
 }
 
+
+.listado__cards--margin {
+  margin-left: 1rem;
+}
+
 button.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed  {
   background-color: variables.$color-error-ocupado;
 }
 
-.listado__cards--margin {
-  margin-left: 1rem;
+button.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-error-ocupado;
+  border: 0.1rem solid variables.$color-error-ocupado;
 }

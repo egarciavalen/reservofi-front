@@ -6,6 +6,12 @@ html {
 }
 
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
-  background-color: variables.$color-cabecera;
+  background-color: variables.$color-accion-principal;
   color: variables.$color-texto-alternativo;
+}
+
+.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  background-color: variables.$color-superficie;
+  color: variables.$color-accion-principal;
+  border: 0.1rem solid variables.$color-accion-principal;
 }

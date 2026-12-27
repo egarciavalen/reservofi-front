@@ -28,3 +28,9 @@ button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
     min-width: 25rem;
   }
 }
+
+button.form__button--borrar.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-error-ocupado;
+  border: 0.1rem solid variables.$color-error-ocupado;
+}

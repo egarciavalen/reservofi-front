@@ -13,6 +13,12 @@
   border: 0.1rem solid variables.$color-texto-principal;
 }
 
+.form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-texto-principal;
+  color: variables.$color-superficie;
+}
+
+
 .form__title {
   // Se reinicia el margen superior
   margin-top: initial;

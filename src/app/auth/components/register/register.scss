@@ -1,3 +1,5 @@
+@use './../../../../styles/layouts/variables' as variables;
+
 // CSS adicional que no encaja bien a nivel global
 .mat-mdc-button {
   padding-block: 1.5rem;

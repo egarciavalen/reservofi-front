@@ -69,11 +69,11 @@
         }
 
         <div class='form__container--button'>
-          <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
             <!-- Para borrar la sala -->
           @if (idSala) {  
             <button class='form__button--borrar' aria-label='Borrar sala' matButton type='button' (click)='borrarSala()'>Borrar sala</button>
           }
+          <button class='form__button--guardar' matButton type='submit'>Guardar sala</button>
         </div>
 
       </form>

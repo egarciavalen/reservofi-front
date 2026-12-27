@@ -24,10 +24,14 @@
   border: 0.1rem solid variables.$color-texto-principal;
 }
 
-button.message__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:focus-visible {
+.message__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:focus-visible {
   // Cambio del outline al tener un fondo diferente
   outline: 0.2rem solid variables.$color-texto-principal;
 } 
+
+.message__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-texto-principal;
+}
 
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   border-radius: 0.3rem;

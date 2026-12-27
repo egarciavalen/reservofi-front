@@ -11,7 +11,7 @@ html {
   color: variables.$color-texto-principal;
   
   @include mat.button-overrides((
-    filled-container-color: variables.$color-fondo,
+    filled-container-color: variables.$color-accion-principal,
     filled-label-text-color: variables.$color-texto-alternativo
   ));
 

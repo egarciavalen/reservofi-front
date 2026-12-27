@@ -16,3 +16,8 @@ button.header__element:focus-visible {
   // Para establecer el recuadro más pegado al texto
   outline-offset: -0.4rem;
 }
+
+.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-cabecera;
+  color: variables.$color-texto-alternativo;
+}
