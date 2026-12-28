@@ -73,14 +73,16 @@
     <!-- Selector de puestos adicional por accesibilidad -->
 
     @if (puestoDTOFiltradoList().length === 0) {
-      @if (mapaDTO.nombreSala) {
-      <p class='mapa__subtitle'>No se ha seleccionado una sala.</p>
-      } @else {
-        <p class='mapa__subtitle'>La sala {{mapaDTO.nombreSala}} seleccionada no dispone de puestos para reservar.</p>
-      }
-    } @else {
       <div class='mapa__listado'>
-        <p class='mapa__subtitle mapa__subtitle--left'>Listado de puestos</p>
+        @if (mapaDTO.nombreSala) {
+        <p class='mapa__subtitle'>La sala seleccionada no dispone de puestos para reservar.</p>
+        } @else {
+          <p class='mapa__subtitle'>No se ha seleccionado una sala.</p>
+        }
+      </div>
+    } @else if (mapaDTO.nombreSala) {
+      <div class='mapa__listado'>
+        <p class='mapa__subtitle mapa__subtitle--left'>Listado de puestos - {{mapaDTO.nombreSala}}</p>
         <table mat-table [dataSource]='puestoDTOFiltradoList()'>  
 
           <ng-container matColumnDef='puesto'>
@@ -104,6 +106,8 @@
           <tr mat-row *matRowDef='let row; columns: columnsToDisplay'></tr>
         </table>  
       </div>
+    } @else {
+      <p class='mapa__subtitle'>Ha ocurrido un error interno al recuperar los puestos.</p>      
     }
 
     <!-- Leyenda referente a los puestos-->

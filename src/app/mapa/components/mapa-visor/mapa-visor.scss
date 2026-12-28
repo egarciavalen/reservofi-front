@@ -26,5 +26,24 @@
   padding-inline: 3rem;
   margin-block: 1rem;
   border-radius: 0.5rem;
-  background-color: variables.$color-accion-principal;  
+  border: 0.1rem solid variables.$color-texto-principal;
+}
+
+.mapa__puesto--listado.mat-mdc-button-base.mat-unthemed {
+  color: variables.$color-texto-principal;
+}
+
+.mapa__puesto--listado.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover  {
+  color: variables.$color-texto-principal;  
+  background-color: variables.$color-superficie;
+  border: 0.1rem solid variables.$color-texto-principal;
+}
+
+
+.mapa__puesto--listado.mapa__puesto--libre {
+  background-color: variables.$color-exito-dialogo;
+}
+
+.mapa__puesto--listado.mapa__puesto--ocupado {
+  background-color: variables.$color-error-ocupado;
 }
