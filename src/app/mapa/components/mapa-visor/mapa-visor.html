@@ -2,28 +2,31 @@
 
   <h1>Reserva de puestos</h1>
 
-    <!-- Botón de modo edición -->
-    @if(administrador()) {
-      <div class='mapa__contenedor--edicion'>
-        <p class='mapa__subtitle'>Pulse en el botón para entrar en el modo de edición de salas</p>
-        @if(!modoEdicion) {
-          <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>
-        } @else if (modoEdicion) {
-          <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>  
-        }
-      </div>
-    }
+    <div class='mapa__superior'>
+      
+      <!-- Botón de modo edición -->
+      @if(administrador()) {
+        <div class='mapa__contenedor--edicion'>
+          <p class='mapa__subtitle'>Pulse en el botón para entrar en el modo de edición de salas</p>
+          @if(!modoEdicion) {
+            <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>
+          } @else if (modoEdicion) {
+            <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>  
+          }
+        </div>
+      }
 
-    <!-- Selector de salas -->
-    <div class='mapa__selector'>
-      <p class='mapa__subtitle mapa__subtitle--selector'>Seleccione la sala que desea visualizar</p>
-      <div class='mapa__selector--botones'>
-        @for(salaDTO of salaDTOList(); track salaDTO.id) {
-          <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
-        }
+      <!-- Selector de salas -->
+      <div class='mapa__selector'>
+        <p class='mapa__subtitle mapa__subtitle--selector'>Seleccione la sala que desea visualizar</p>
+        <div class='mapa__selector--botones'>
+          @for(salaDTO of salaDTOList(); track salaDTO.id) {
+            <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
+          }
+        </div>
       </div>
+
     </div>
-
     <!-- Mensaje de aviso -->
     @if (modoEdicion) {
      <div class='mapa__advertencia'>

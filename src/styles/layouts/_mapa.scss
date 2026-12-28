@@ -21,6 +21,7 @@
 }
 
 /* Selector de botones */
+
 .mapa__selector--botones{
   @include mixins.base-flex;
   flex-direction: column;
