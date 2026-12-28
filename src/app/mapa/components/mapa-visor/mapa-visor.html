@@ -18,7 +18,7 @@
 
     <!-- Selector de salas -->
     <div class='mapa__selector'>
-      <p class='mapa__subtitle'>Seleccione la sala que desea visualizar</p>
+      <p class='mapa__subtitle mapa__subtitle--selector'>Seleccione la sala que desea visualizar</p>
       <div class='mapa__selector--botones'>
         @for(salaDTO of salaDTOList(); track salaDTO.id) {
           <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
@@ -55,7 +55,7 @@
           <!-- Visualización de los puestos ya introducidos -->
           <!-- Uso de % para marcar la unidad con la que se está trabajando -->
           @for (puestoDTO of puestoDTOFiltradoList(); track puestoDTO.coordenadaX) {
-            <button (click)='abrirFormularioReserva(puestoDTO)' [class]='asignarPuestoClass(puestoDTO)' aria-label='Abrir diálogo de reserva' [style.left.%]='puestoDTO.coordenadaX' [style.top.%]='puestoDTO.coordenadaY'
+            <button (click)='abrirFormularioReserva(puestoDTO)' [class]='asignarPuestoMapaClass(puestoDTO)' aria-label='Abrir diálogo de reserva' [style.left.%]='puestoDTO.coordenadaX' [style.top.%]='puestoDTO.coordenadaY'
             [style.width.%]='puestoDTO.ancho' [style.height.%]='puestoDTO.alto'>{{puestoDTO.nombre}}</button>
           }
         
@@ -70,12 +70,48 @@
       }
     </div>
 
+    <!-- Selector de puestos adicional por accesibilidad -->
+
+    @if (puestoDTOFiltradoList().length === 0) {
+      @if (mapaDTO.nombreSala) {
+      <p class='mapa__subtitle'>No se ha seleccionado una sala.</p>
+      } @else {
+        <p class='mapa__subtitle'>La sala {{mapaDTO.nombreSala}} seleccionada no dispone de puestos para reservar.</p>
+      }
+    } @else {
+      <div class='mapa__listado'>
+        <p class='mapa__subtitle mapa__subtitle--left'>Listado de puestos</p>
+        <table mat-table [dataSource]='puestoDTOFiltradoList()'>  
+
+          <ng-container matColumnDef='puesto'>
+            <th class='mapa__th' mat-header-cell *matHeaderCellDef>Puesto</th>
+            <td class='mapa__td' mat-cell *matCellDef='let puestoDTO'>
+              <button matButton (click)='abrirFormularioReserva(puestoDTO)' 
+                [class]='asignarPuestoListadoClass(puestoDTO)' 
+                aria-label='Abrir diálogo de reserva'>
+                {{puestoDTO.nombre}}
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef='estado'>
+            <th class='mapa__th' mat-header-cell *matHeaderCellDef>Estado</th>
+            <td class='mapa__td' mat-cell *matCellDef='let puestoDTO'>{{ obtenerEstado(puestoDTO)}}</td>
+          </ng-container>
+
+          <!-- Columnas que mostrar -->
+          <tr mat-header-row *matHeaderRowDef='columnsToDisplay'></tr>
+          <tr mat-row *matRowDef='let row; columns: columnsToDisplay'></tr>
+        </table>  
+      </div>
+    }
+
     <!-- Leyenda referente a los puestos-->
     <div class='mapa__leyenda'>
-      <p class='mapa__subtitle mapa__subtitle--leyenda'>Leyenda</p>
+      <p class='mapa__subtitle'>Leyenda</p>
       <div class='mapa__leyenda--botones'>
-        <p><span class='mapa__leyenda--check mapa__leyenda--libre'></span>/L - Libre</p>
-        <p><span class='mapa__leyenda--check mapa__leyenda--ocupado'></span>/O - Ocupado</p>
+        <p><span class='mapa__leyenda--check mapa__leyenda--libre'></span> - Libre</p>
+        <p><span class='mapa__leyenda--check mapa__leyenda--ocupado'></span> - Ocupado</p>
       </div>
     </div>
   </div>

@@ -14,10 +14,11 @@ import { SalaService } from '../../../sala/services/sala-service';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
 import { MapaPuntoDTO } from '../../models/mapa-punto';
 import { MapaDTO } from '../../models/mapa.dto';
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-mapa-visor',
-  imports: [MatButtonModule, MatDialogModule],
+  imports: [MatButtonModule, MatDialogModule, MatTableModule],
   templateUrl: './mapa-visor.html',
   styleUrl: './mapa-visor.scss',
 })
@@ -52,6 +53,9 @@ export class MapaVisor implements OnInit {
 
   // Para determinar si el usuario es administrador y en función de eso limitar su acceso
   administrador: WritableSignal<boolean> = signal(false);
+
+  // Columnas a mostrar en el selector
+  columnsToDisplay = ['puesto', 'estado'];
 
   ngOnInit(): void {
     this.store.select('loginApp').subscribe((loginResponse) => {
@@ -133,15 +137,37 @@ export class MapaVisor implements OnInit {
     this.modoEdicion = !this.modoEdicion;
   }
 
-  asignarPuestoClass(puestoDTO: PuestoConsultaDTO) {
-    let puestoClass: string = 'mapa__puesto mapa__puesto--libre';
+  asignarPuestoMapaClass(puestoDTO: PuestoConsultaDTO) {
+    let puestoClass: string = 'mapa__puesto mapa__puesto--mapa mapa__puesto--libre';
 
     for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
       if (reservaDTO.reservaActiva) {
-        puestoClass = 'mapa__puesto mapa__puesto--ocupado';
+        puestoClass = 'mapa__puesto mapa__puesto--mapa mapa__puesto--ocupado';
       }
     }
     return puestoClass;
+  }
+
+  asignarPuestoListadoClass(puestoDTO: PuestoConsultaDTO) {
+    let puestoClass: string = 'mapa__puesto mapa__puesto--listado mapa__puesto--libre';
+
+    for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
+      if (reservaDTO.reservaActiva) {
+        puestoClass = 'mapa__puesto mapa__puesto--listado mapa__puesto--ocupado';
+      }
+    }
+    return puestoClass;
+  }
+
+
+  obtenerEstado(puestoDTO: PuestoConsultaDTO) {
+    let estado = 'Libre';
+    for (let reservaDTO of puestoDTO.reservaConsultaDTOList) {
+      if (reservaDTO.reservaActiva) {
+        estado = 'Ocupado';
+      }
+    }
+    return estado;
   }
 
   // *** EVENTOS ASOCIADOS AL MAPA ***

@@ -70,12 +70,15 @@
 /* Puesto */
 
 .mapa__puesto {
-  // Posición absoluta para poder colocarse en base a sus coordenadas
-  position: absolute;
   // Color de fondo
   background-color: variables.$color-accion-principal;
+}
+
+.mapa__puesto--mapa {
+  // Posición absoluta para poder colocarse en base a sus coordenadas
+  position: absolute;
   // Eliminar borde innecesario
-  border: 0.2rem solid variables.$color-borde-puesto;
+  border: none;
 }
 
 .mapa__puesto:hover {
@@ -110,7 +113,7 @@
 
   @include mixins.not-mobile {
     flex-direction: row;
-    gap: 1rem;
+    gap: 3rem;
   }
 }
 
@@ -138,17 +141,20 @@
   color: variables.$color-texto-secundario;
   font-size: 1rem;
 
-  text-align: center;
+  text-align: left;
   margin-bottom: 0.5rem;
 
   @include mixins.not-mobile {
     font-size: 1.1rem;
-    text-align: left;
   }
 }
 
-.mapa__subtitle--leyenda {
-  text-align: left;
+.mapa__subtitle--selector {
+  text-align: center;
+
+  @include mixins.not-mobile {
+    text-align: left;
+  }
 }
 
 /* Contenedor de aviso modo edición */
@@ -172,4 +178,30 @@
   @include mixins.computer {
     min-width: 25rem;
   }  
+}
+
+/* Listado de puestos en la parte inferior */
+
+.mapa__listado {
+  // Contenido elevado
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  
+  // Separación con el resto de elementos
+  margin-bottom: 1rem;
+}
+
+.mapa__th, .mapa__td {
+  font-size: variables.$table-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$table-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$table-font-size-computer;
+  }
 }

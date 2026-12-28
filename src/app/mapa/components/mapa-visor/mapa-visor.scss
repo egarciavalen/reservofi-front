@@ -1,7 +1,7 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
-.mapa__boton {
+.mapa__boton, .mapa__puesto--listado {
   padding-block: 1.5rem;
   padding-inline: 3rem;
   border-radius: 0.5rem;
@@ -19,4 +19,12 @@
   @include mixins.computer {
     font-size: variables.$mapa-nombre-puesto-font-size-computer;
   }
+}
+
+.mapa__puesto--listado {
+  padding-block: 1.5rem;
+  padding-inline: 3rem;
+  margin-block: 1rem;
+  border-radius: 0.5rem;
+  background-color: variables.$color-accion-principal;  
 }
