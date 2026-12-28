@@ -85,11 +85,11 @@
 .mapa__puesto {
   // Color de fondo
   background-color: variables.$color-accion-principal;
+  // Posición absoluta para poder colocarse en base a sus coordenadas
+  position: absolute;
 }
 
 .mapa__puesto--mapa {
-  // Posición absoluta para poder colocarse en base a sus coordenadas
-  position: absolute;
   // Eliminar borde innecesario
   border: none;
 }
