@@ -65,11 +65,6 @@
   margin-block: 0.5rem;
   padding-inline: 3rem;
   font-size: 1.3rem;
-  background-color: variables.$primary-color;
-}
-
-.mapa__boton--edicion {
-  background-color: variables.$primary-color;
 }
 
 /* Puesto */
@@ -78,13 +73,21 @@
   // Posición absoluta para poder colocarse en base a sus coordenadas
   position: absolute;
   // Color de fondo
-  background-color: variables.$primary-color;
+  background-color: variables.$color-accion-principal;
   // Eliminar borde innecesario
-  border: none;
+  border: 0.2rem solid variables.$color-borde-puesto;
 }
 
-.mapa__puesto--activo {
-  background-color: variables.$alternate-color;
+.mapa__puesto:hover {
+  background-color: variables.$color-superficie;
+}
+
+.mapa__puesto--libre {
+  background-color: variables.$color-exito-dialogo;
+}
+
+.mapa__puesto--ocupado {
+  background-color: variables.$color-error-ocupado;
 }
 
 /* Leyenda */
@@ -120,12 +123,12 @@
 
 }
 
-.mapa__leyenda--ocupado {
-  background-color: variables.$color-error-ocupado;
-}
-
 .mapa__leyenda--libre {
   background-color: variables.$color-exito-dialogo;
+}
+
+.mapa__leyenda--ocupado {
+  background-color: variables.$color-error-ocupado;
 }
 
 /* Subtítulo del mapa */
@@ -142,6 +145,10 @@
     font-size: 1.1rem;
     text-align: left;
   }
+}
+
+.mapa__subtitle--leyenda {
+  text-align: left;
 }
 
 /* Contenedor de aviso modo edición */
