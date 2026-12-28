@@ -129,7 +129,7 @@ export class MapaVisor implements OnInit {
     } else {
       message = '¡El modo edición está activado!';
     }
-    this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogError');
+    this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogInfo');
     this.modoEdicion = !this.modoEdicion;
   }
 

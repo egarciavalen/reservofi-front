@@ -1,16 +1,43 @@
 <div class='container'>
 
-  <h1>Mapa</h1>
-  <p class="mapa__texto">Por favor, seleccione la sala y el puesto en el que quiere hacer la reserva.</p>
+  <h1>Reserva de puestos</h1>
 
   <div class='mapa'>
 
+    <!-- Botón de modo edición -->
+    @if(administrador()) {
+      <div class='mapa__contenedor--edicion'>
+        <p class='mapa__subtitle'>Pulse en el botón para entrar en el modo de edición de salas</p>
+        @if(!modoEdicion) {
+          <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>
+        } @else if (modoEdicion) {
+          <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>  
+        }
+      </div>
+    }
+
+    <!-- Selector de salas -->
     <div class='mapa__selector'>
-      @for(salaDTO of salaDTOList(); track salaDTO.id) {
-        <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
-      }
+      <p class='mapa__subtitle'>Seleccione la sala que desea visualizar</p>
+      <div class='mapa__selector--botones'>
+        @for(salaDTO of salaDTOList(); track salaDTO.id) {
+          <button class='mapa__boton' aria-label='Alternar entre salas' matButton (click)='establecerSala(salaDTO.id)'>{{salaDTO.nombre}}</button>
+        }
+      </div>
     </div>
 
+    <!-- Mensaje de aviso -->
+    @if (modoEdicion) {
+     <div class='mapa__advertencia'>
+      @if (mapaDTO.nombreSala) {
+        <p>Modo edición activado - {{mapaDTO.nombreSala}}</p>
+      } @else {
+        <p>Modo edición activado</p>
+      }
+     </div>     
+    }
+
+    <!-- Mapa editable -->
     <div class='mapa__contenedor'>
 
       <!-- Si NO hay una sala seleccionada, no se muestra nada -->
@@ -40,24 +67,16 @@
           }
 
         </div>
-
-        @if(administrador()) {
-          <div class='mapa__contenedor--edicion'>
-            <!-- Botón para establecer el modo edición -->
-            @if(!modoEdicion) {
-              <button class='mapa__boton mapa__boton--edicion' matButton (click)='alternarModoEdicion()'>Entrar en el modo edición</button>
-            } @else if (modoEdicion) {
-              <button class='mapa__boton mapa__boton--noEdicion' matButton (click)='alternarModoEdicion()'>Salir del modo edición</button>  
-            }
-          </div>
-        }
       }
     </div>
 
     <!-- Leyenda referente a los puestos-->
     <div class='mapa__leyenda'>
-      <p>Puestos ocupados: <span class='mapa__leyenda--check mapa__leyenda--ocupado'></span></p>
-      <p>Puestos libres: <span class='mapa__leyenda--check mapa__leyenda--libre'></span></p>
+      <p class='mapa__subtitle'>Leyenda</p>
+      <div class='mapa__leyenda--botones'>
+        <p><span class='mapa__leyenda--check mapa__leyenda--ocupado'></span> - Ocupado</p>
+        <p><span class='mapa__leyenda--check mapa__leyenda--libre'></span> - Libre</p>
+      </div>
     </div>
   </div>
 

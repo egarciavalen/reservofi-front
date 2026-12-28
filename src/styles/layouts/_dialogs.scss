@@ -30,6 +30,10 @@ mat-dialog {
   }
 }
 
+.dialogInfo .mat-mdc-dialog-surface {
+  background-color: variables.$color-superficie;
+}
+
 .dialogSuccess .mat-mdc-dialog-surface {
   background-color: variables.$color-exito-dialogo;
 }

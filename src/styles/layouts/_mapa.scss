@@ -7,8 +7,8 @@
   flex-direction: column;
 }
 
-/* Selector de elementos */
-.mapa__selector {
+/* Selector de botones */
+.mapa__selector--botones{
   @include mixins.base-flex;
   flex-direction: column;
   align-items: center;
@@ -17,7 +17,7 @@
   @include mixins.not-mobile {
     flex-direction: row;
     flex-wrap: wrap;
-  }
+  } 
 }
 
 /* Contenedor principal */
@@ -38,7 +38,7 @@
   // Se busca que la imagen ocupe todo el ancho del contenedor de forma responsive
   width: 100%;
   height: auto;
-  border: 0.3rem solid variables.$primary-color;
+  border: 0.3rem solid variables.$color-accion-principal;
 }
 
 /* Botón modo edición */
@@ -48,9 +48,10 @@
   display: none;
 
   @include mixins.computer {
-    margin-block: 2rem;
     display: initial;
   }
+  // Separación con los botones de abajo
+  margin-bottom: 1rem;
 }
 
 
@@ -89,23 +90,79 @@
 /* Leyenda */
 
 .mapa__leyenda {
+
+  // Contenido elevado
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+}
+
+.mapa__leyenda--botones {
+  margin-top: 1rem;
   @include mixins.base-flex;
   flex-direction: column;
-  align-items: center;
+  align-items: left;
+
+  @include mixins.not-mobile {
+    flex-direction: row;
+    gap: 1rem;
+  }
 }
 
 .mapa__leyenda--check {
  display: inline-block;
  width: 1.5rem;
  height: 1.5rem;
- border: 0.1rem solid variables.$white-color; 
- margin-left: 0.2rem;  
+ border: 0.1rem solid variables.$color-texto-principal; 
+ margin-left: 0.2rem;
+
 }
 
 .mapa__leyenda--ocupado {
-  background-color: variables.$alternate-color;
+  background-color: variables.$color-error-ocupado;
 }
 
 .mapa__leyenda--libre {
-  background-color: variables.$primary-color;
+  background-color: variables.$color-exito-dialogo;
+}
+
+/* Subtítulo del mapa */
+
+.mapa__subtitle {
+  margin-bottom: 0rem;
+  color: variables.$color-texto-secundario;
+  font-size: 1rem;
+
+  text-align: center;
+  margin-bottom: 0.5rem;
+
+  @include mixins.not-mobile {
+    font-size: 1.1rem;
+    text-align: left;
+  }
+}
+
+/* Contenedor de aviso modo edición */
+
+.mapa__advertencia {
+
+  // Márgenes superior/inferior
+  margin-block: 1rem;
+
+  // Contenido elevado
+  background-color: variables.$color-advertencia;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  
+  @include mixins.tablet {
+    min-width: 20rem;
+  }
+
+  @include mixins.computer {
+    min-width: 25rem;
+  }  
 }

@@ -2,13 +2,11 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 .mapa__boton {
-  margin-block: 0.5rem;
+  padding-block: 1.5rem;
   padding-inline: 3rem;
-  background-color: variables.$primary-color;
-}
+  border-radius: 0.5rem;
+  background-color: variables.$color-accion-principal;
 
-.mapa__boton--noEdicion {
-  background-color: variables.$alternate-color;
 }
 
 .mapa__puesto {
