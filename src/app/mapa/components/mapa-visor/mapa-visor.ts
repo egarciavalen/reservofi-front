@@ -193,7 +193,7 @@ export class MapaVisor implements OnInit {
     }
   }
 
-  moverRaton(e: MouseEvent) {
+  moverRaton(e: MouseEvent) {         
     if (this.modoEdicion && this.ratonPulsado) {
       // En este punto lo que hay que hacer es actualizar las coordenadas del puesto creado
       const ubicacionActual = this.ubicacionActual(e);

@@ -2,9 +2,22 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
-.mapa {
-  @include mixins.base-flex;
+.container__mapa {
+  display: flex;
   flex-direction: column;
+  margin-top: 1rem;
+  // Centrar los elementos
+  justify-content: center;
+  // Centrar el recuadro de los puestos
+  align-items: center;
+  
+  
+  @include mixins.computer {
+    flex-direction: row;
+    gap: 2rem;
+    // Para que se coloque arriba
+    align-items: flex-start;
+  }
 }
 
 /* Selector de botones */
