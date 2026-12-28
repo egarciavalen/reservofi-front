@@ -17,6 +17,12 @@ button.header__element:focus-visible {
   outline-offset: -0.4rem;
 }
 
+a.header__element.active-link:not(:disabled) { // Enlace activo
+  background-color: variables.$color-accion-principal;
+  border-radius: 0.3rem;
+  font-weight: bold;
+}
+
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-cabecera;
   color: variables.$color-superficie;
@@ -25,7 +31,6 @@ button.header__element:focus-visible {
 .mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   border: none;
 }
-
 
 .header__element--logout.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   font-weight: bold;

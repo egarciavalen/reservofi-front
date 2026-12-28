@@ -3,33 +3,6 @@
 @use './variables' as variables;
 
 
-.home {
-  background-color: variables.$color-superficie;
-  padding-inline: 2rem;
-  padding-block: 1rem;
-  border-radius: 1rem;
-
-  // Aplicación de una sombra debajo de los contenedores del formulario
-  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
-}
-
-
-.home__title {
-  margin-bottom: -1rem;
-}
-
-.home__subtitle {
-  margin-top: 2rem;
-  margin-bottom: 0rem;
-  color: variables.$color-texto-secundario;
-  font-size: 1rem;
-  line-height: 1.2rem;
-
-  @include mixins.not-mobile {
-    font-size: 1.1rem;
-  }
-}
-
 .home__title--estadisticas {
   margin-top: 2rem;
 }
@@ -38,9 +11,21 @@
   text-align: center;
 }
 
+.home__subtitle {
+  margin-block: 1rem;
+}
+
 .home__graph {
+
+  background-color: variables.$color-superficie;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+
+  // Aplicación de una sombra debajo de los contenedores del formulario
+  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+
   display: none;
-  margin-top: 1rem;
   @include mixins.computer {
     display: initial;
     margin-top: 1rem;
