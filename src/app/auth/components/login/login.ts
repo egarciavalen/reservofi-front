@@ -55,6 +55,7 @@ export class Login {
     // Si el formulario NO es válido, finaliza el proceso
     this.isValidForm = false;
     if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
       return;
     }
 

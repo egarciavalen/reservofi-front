@@ -56,7 +56,7 @@ export class UsuarioList implements OnInit {
     this.usuarioService.findAll().subscribe({
       next: (usuarios) => {
         this.usuarioConsultaDTOList.set(usuarios.sort((a, b) => a.nombre.localeCompare(b.nombre))); 
-        this.usuarioVistaDTOList.set(this.usuarioConsultaDTOList());
+        this.filter();
       },
       error: (error: HttpErrorResponse) => {
        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
@@ -117,13 +117,26 @@ export class UsuarioList implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogError');
+          this.sharedDialogs.abrirDialogoMensajeSinRedireccion(message, 'dialogSuccess');
         },
         error: (error: HttpErrorResponse) => {
           this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
         }}
       ); 
     }
+  }
+  revisarFiltroActivo() {
+    let checkActivo: boolean = true;
+    for (const usuario of this.usuarioVistaDTOList()) {
+      if (usuario.activo === false) {
+        // Si hay al menos un usuario no activo, se deja el check
+        // En caso contrario, se vuelve a indicar el check a true
+        checkActivo = false;
+        break;
+      }
+    }
+    console.log(checkActivo);
+    this.searchActivoValue.setValue(checkActivo);
   }
 
   isAdmin(usuario: UsuarioConsultaDTO): boolean {
@@ -138,7 +151,7 @@ export class UsuarioList implements OnInit {
   }
 
   filter() {
-      let usuariosFiltrados = this.usuarioConsultaDTOList()
+      let usuariosFiltrados = this.usuarioConsultaDTOList();
 
       if (this.searchCorreoValue.value != null && this.searchCorreoValue.value.trim().length > 0) {
         usuariosFiltrados = usuariosFiltrados.filter(usuario => usuario.correoCorporativo.toLowerCase().includes(this.searchCorreoValue.value!.trim().toLowerCase()))
@@ -147,7 +160,7 @@ export class UsuarioList implements OnInit {
       if (this.searchActivoValue.value != null) {
         usuariosFiltrados = usuariosFiltrados.filter(usuario => usuario.activo === this.searchActivoValue.value)
       }
-
+     
       // Se muestra la lista de usuarios filtrados, NO la lista original completa
       this.usuarioVistaDTOList.set(usuariosFiltrados);
   }

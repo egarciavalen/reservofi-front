@@ -96,6 +96,7 @@ export class PuestoForm implements OnInit {
     this.isValidForm = false;
 
     if (this.puestoForm.invalid) {
+      this.puestoForm.markAllAsTouched();
       return;
     }
     this.isValidForm = true;

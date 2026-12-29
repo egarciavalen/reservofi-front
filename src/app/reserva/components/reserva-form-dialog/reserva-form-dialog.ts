@@ -126,6 +126,7 @@ export class ReservaFormDialog implements OnInit {
     this.isValidForm = false;
 
     if (this.reservaForm.invalid) {
+      this.reservaForm.markAllAsTouched();
       return;
     }
     this.isValidForm = true;
@@ -150,7 +151,8 @@ export class ReservaFormDialog implements OnInit {
       },
       error: (error: HttpErrorResponse) => {
         this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
-        this.cerrarDialogo();
+        // Para que cuando salte una validación no se cierre el recuadro de reserva
+        //this.cerrarDialogo();
       }}
     );
   }

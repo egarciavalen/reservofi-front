@@ -112,6 +112,7 @@ export class SalaForm implements OnInit {
     this.isValidForm = false;
 
     if (this.salaForm.invalid) {
+      this.salaForm.markAllAsTouched();
       return;
     }
     this.isValidForm = true;

@@ -262,11 +262,7 @@ export class MapaVisor implements OnInit {
     // Se muestra como un diálogo independiente
 
     // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
-    if (this.modoEdicion) {
-      this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
-        'Es necesario desactivar el modo edición antes de hacer una reserva', 'dialogError'
-      );
-    } else {
+
       const dialogRef = this.dialog.open(ReservaFormDialog, {
         panelClass: 'dialogoReserva',
         data: {idPuesto: puestoDTO.id, nombrePuesto: puestoDTO.nombre, nombreSala: this.mapaDTO.nombreSala }
@@ -277,4 +273,4 @@ export class MapaVisor implements OnInit {
       });
     }
   }
-}
+
