@@ -4,8 +4,6 @@
 canvas {
   /* Cambio del color para visualizar el gráfico */
   background-color: variables.$color-superficie;
-  /* Borde del gráfico */
-  border: 0.3rem solid variables.$color-accion-principal;
 
   // Por defecto, en móvil no se muestra el canvad
   width: 0rem;
