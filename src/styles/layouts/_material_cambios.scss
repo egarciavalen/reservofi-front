@@ -10,6 +10,7 @@ html {
   color: variables.$color-superficie;
 }
 
+// OJO -> esto afecta a la configuración global de botones en la aplicación
 .mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   background-color: variables.$color-superficie;
   color: variables.$color-accion-principal;

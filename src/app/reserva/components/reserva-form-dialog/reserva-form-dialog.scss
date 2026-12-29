@@ -1,9 +1,12 @@
 @use './../../../../styles/layouts/variables' as variables;
 @use './../../../../styles/layouts/mixins' as mixins;
+
 .mat-mdc-button {
   width: 12rem;
   padding-block: 1.5rem;
   border-radius: 0.5rem;
+  // Para que no salga el scroll lateral se sube un poco los botones
+  margin-top: -1rem;
 }
 
 .form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
