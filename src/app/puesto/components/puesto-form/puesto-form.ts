@@ -121,16 +121,16 @@ export class PuestoForm implements OnInit {
 
   borrarPuesto() {
     // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso('¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.');
+    this.abrirDialogoAvisoBorrado('¿Seguro que desea borrar el puesto? Se eliminarán las reservas asignadas.');
   }
 
   volverListadoPuestos() {
-    this.router.navigateByUrl('puesto');
+    this.abrirDialogoAvisoAtras('¿Seguro que desea cancelar la operación? Se eliminarán los cambios no guardados.');
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
 
-  abrirDialogoAviso(message: string) {
+  abrirDialogoAvisoBorrado(message: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
     });
@@ -149,4 +149,18 @@ export class PuestoForm implements OnInit {
       }
     }
   )}
+
+  abrirDialogoAvisoAtras(message: string) {
+    const dialogRef = this.dialog.open(ChooseDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe((result) => {
+        // En el caso que se haya aceptado la opción
+        if (result) {
+          this.router.navigateByUrl('puesto');
+        }  
+      });
+  }
+
 }

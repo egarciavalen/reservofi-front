@@ -1,13 +1,25 @@
 @use './../../../../../styles/layouts/variables' as variables;
+@use './../../../../../styles/layouts/mixins' as mixins;
 
 canvas {
   /* Cambio del color para visualizar el gráfico */
   background-color: variables.$color-superficie;
   /* Borde del gráfico */
   border: 0.3rem solid variables.$color-accion-principal;
-  /* Ancho y alto de los gráficos*/
-  width: 30rem;
+
+  // Por defecto, en móvil no se muestra el canvad
+  width: 0rem;
   height: auto;
+
+  /* Ancho y alto de los gráficos*/
+  @include mixins.tablet {
+    width: 25rem;
+  }
+
+  @include mixins.computer {
+    width: 40rem;
+
+  }
 }
 
 .grafico {

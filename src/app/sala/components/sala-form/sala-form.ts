@@ -115,6 +115,7 @@ export class SalaForm implements OnInit {
       this.salaForm.markAllAsTouched();
       return;
     }
+
     this.isValidForm = true;
     // Creación de un FormData con la información necesaria
     const formData: FormData = this.getFormData();
@@ -149,7 +150,7 @@ export class SalaForm implements OnInit {
 
   borrarSala() {
     // El resultado del mensaje de aviso determina la acción a realizar
-    this.abrirDialogoAviso('¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.');
+    this.abrirDialogoAvisoBorrado('¿Seguro que desea borrar la sala? Se eliminarán los puestos y reservas asignados.');
   }
 
   private getFormData(): FormData {
@@ -168,12 +169,12 @@ export class SalaForm implements OnInit {
   }
 
   volverListadoSalas() {
-    this.router.navigateByUrl('sala');
+    this.abrirDialogoAvisoAtras('¿Seguro que desea cancelar la operación? Se eliminarán los cambios no guardados.');
   }
 
   // *** GESTIÓN DE DIÁLOGOS ***
 
-  abrirDialogoAviso(message: string) {
+  abrirDialogoAvisoBorrado(message: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
     });
@@ -192,4 +193,18 @@ export class SalaForm implements OnInit {
         }  
       });
   }
+
+  abrirDialogoAvisoAtras(message: string) {
+    const dialogRef = this.dialog.open(ChooseDialog, {
+      data: message,
+    });
+  
+    dialogRef.afterClosed().subscribe((result) => {
+        // En el caso que se haya aceptado la opción
+        if (result) {
+          this.router.navigateByUrl('sala');
+        }  
+      });
+  }
+
 }
