@@ -4,6 +4,7 @@ import { Login } from './login';
 import {Mock, vi} from 'vitest';
 import { LoginResponseDTO } from '../../models/login-response.dto';
 import { Store } from '@ngrx/store';
+import { provideRouter } from '@angular/router';
 
 describe('Login', () => {
   let component: Login;
@@ -29,6 +30,7 @@ describe('Login', () => {
     await TestBed.configureTestingModule({
       imports: [Login],
       providers: [
+        provideRouter([]),
         provideMockStore({ initialState }),
       ],
     }).compileComponents();

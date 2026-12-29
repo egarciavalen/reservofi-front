@@ -4,6 +4,7 @@ import { Register } from './register';
 import { AuthService } from '../../services/auth-service';
 import { of } from 'rxjs';
 import { RegistroResponseDTO } from '../../models/registro-response';
+import { provideRouter } from '@angular/router';
 
 describe('Register', () => {
   let component: Register;
@@ -17,6 +18,7 @@ describe('Register', () => {
 
     await TestBed.configureTestingModule({
       imports: [Register],
+      providers: [provideRouter([])]
     }).compileComponents();
 
     // Servicio con el método a mockear
