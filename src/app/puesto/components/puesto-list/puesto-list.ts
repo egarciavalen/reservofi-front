@@ -93,6 +93,7 @@ export class PuestoList {
   abrirDialogoAviso(message: string, idPuesto: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
+      panelClass: 'dialogInfo'
     });
   
 

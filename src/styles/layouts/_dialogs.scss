@@ -12,8 +12,8 @@ mat-dialog {
 }
 
 .mat-mdc-dialog-container {
-  // Aplicación de una sombra
-  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
+  // Eliminar la sombra por defecto para poder redondear los mensajes
+  box-shadow: none;
   max-width: 30rem;
 }
 
@@ -31,13 +31,16 @@ mat-dialog {
 }
 
 .dialogInfo .mat-mdc-dialog-surface {
+  border: 0.1rem solid variables.$color-cabecera;
   background-color: variables.$color-superficie;
 }
 
 .dialogSuccess .mat-mdc-dialog-surface {
+  border: 0.1rem solid variables.$color-cabecera;
   background-color: variables.$color-exito-dialogo;
 }
 
 .dialogError .mat-mdc-dialog-surface {
+  border: 0.1rem solid variables.$color-cabecera;
   background-color: variables.$color-error-dialogo;
 }

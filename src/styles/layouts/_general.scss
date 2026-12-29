@@ -36,7 +36,12 @@ html {
     calendar-period-button-icon-color: variables.$color-superficie,
   ));
 
+  // Redondear los diálogos
+  @include mat.dialog-overrides((
+    container-shape: 2rem,
+  ));
 }
+
 
 body {
   // Reset

@@ -177,6 +177,7 @@ export class SalaForm implements OnInit {
   abrirDialogoAvisoBorrado(message: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
+      panelClass: 'dialogInfo'
     });
   
     dialogRef.afterClosed().subscribe((result) => {
@@ -197,6 +198,7 @@ export class SalaForm implements OnInit {
   abrirDialogoAvisoAtras(message: string) {
     const dialogRef = this.dialog.open(ChooseDialog, {
       data: message,
+      panelClass: 'dialogInfo'
     });
   
     dialogRef.afterClosed().subscribe((result) => {
