@@ -65,7 +65,6 @@ export class UsuarioList implements OnInit {
   }
 
   toggleActivo(usuario: UsuarioConsultaDTO) {
-
     if (usuario.id == this.idUsuario) {
       this.sharedDialogs.abrirDialogoMensajeSinRedireccion('El sistema no permite que el administrador autenticado se quite el acceso al sistema a sí mismo. Si es necesario, por favor, entre con otra cuenta de administrador para hacer el cambio.', 'dialogError');
       this.cargarListaUsuarios();
@@ -135,7 +134,6 @@ export class UsuarioList implements OnInit {
         break;
       }
     }
-    console.log(checkActivo);
     this.searchActivoValue.setValue(checkActivo);
   }
 

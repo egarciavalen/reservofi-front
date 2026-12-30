@@ -1,12 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { SidenavList } from './sidenav-list';
-import { provideRouter } from '@angular/router';
+import { NavigationBehaviorOptions, provideRouter, Router, UrlTree } from '@angular/router';
+import { Mock } from 'vitest';
+import { spyOn } from '@vitest/spy';
 
 describe('SidenavList', () => {
   let component: SidenavList;
   let fixture: ComponentFixture<SidenavList>;
   let storeMock: MockStore;
+  let router: Router;
+  let routerSpy: Mock<(url: string | UrlTree, extras?: NavigationBehaviorOptions) => Promise<boolean>>;
 
   const initialState = 
   { loginApp: {
@@ -33,6 +37,10 @@ describe('SidenavList', () => {
 
     // Se recupera el store para poder cambiar el estado
     storeMock = TestBed.inject(MockStore);
+    // Se inyecta el router para poder mockear la llamada de salida
+
+    router = TestBed.inject(Router);
+    routerSpy = spyOn(router, 'navigateByUrl').mockResolvedValue(true);
 
   });
 
@@ -141,4 +149,84 @@ describe('SidenavList', () => {
     expect(spanList[6].textContent).toContain('Perfil');
     expect(spanList[7].textContent).toContain('Cerrar sesión');
   });
+
+  it('Administrador hace click en todas las opciones incluyendo logout', async () => {
+    
+    //Arrange (separado para indicar estado inicial)
+    const initialState = 
+    { loginApp: {
+      request: {correoCorporativo: 'empleado@gmail.com', contrasenia: 'empleado'},
+      response: {idUsuario: '1', token: 'token', isAdmin: true},
+      loading: false,
+      loaded: false,
+      error: null
+      }
+    }
+    storeMock.setState(initialState);
+    fixture = TestBed.createComponent(SidenavList);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const linkList = compiled.querySelectorAll('a') as NodeListOf<HTMLAnchorElement>;
+
+    // Act
+    // Se pulsan los enlaces
+    // buttonList[7] = logout
+    linkList[0].click();
+    linkList[1].click();
+    linkList[2].click();
+    linkList[3].click();
+    linkList[4].click();
+    linkList[5].click();
+    linkList[6].click();
+    linkList[7].click();
+
+    // Assert
+    expect(linkList[0].getAttribute('href')).toBe('/home');
+    expect(linkList[1].getAttribute('href')).toBe('/mapa');
+    expect(linkList[2].getAttribute('href')).toBe('/reserva');
+    expect(linkList[3].getAttribute('href')).toBe('/puesto');
+    expect(linkList[4].getAttribute('href')).toBe('/sala');
+    expect(linkList[5].getAttribute('href')).toBe('/usuario');
+    expect(linkList[6].getAttribute('href')).toBe('/perfil');
+    expect(component.administrador()).toBe(false);
+    expect(component.autenticado()).toBe(false);
+  });
+
+  it('Usuario no logueado hace click en todas las opciones', async () => {
+    
+    //Arrange (separado para indicar estado inicial)
+    const initialState = 
+    { loginApp: {
+      request: {correoCorporativo: null, contrasenia: null},
+      response: {idUsuario: null, token: null, isAdmin: false},
+      loading: false,
+      loaded: false,
+      error: null
+      }
+    }
+    storeMock.setState(initialState);
+    fixture = TestBed.createComponent(SidenavList);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const linkList = compiled.querySelectorAll('a') as NodeListOf<HTMLAnchorElement>;
+
+    // Act
+    // Se pulsan los enlaces
+    // buttonList[7] = logout
+    linkList[0].click();
+    linkList[1].click();
+    linkList[2].click();
+
+    // Assert
+    expect(linkList[0].getAttribute('href')).toBe('/home');
+    expect(linkList[1].getAttribute('href')).toBe('/login');
+    expect(linkList[2].getAttribute('href')).toBe('/register');
+    expect(component.administrador()).toBe(false);
+    expect(component.autenticado()).toBe(false);
+  });
+
 });
