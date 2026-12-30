@@ -62,4 +62,50 @@ describe('Register', () => {
     // Assert
     expect(authService.register).not.toHaveBeenCalled();
   });
+
+  it('Formulario de registro, se comprueba que existan los elementos', () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectPrimerApellidoInput = compiled.querySelector('input[aria-label="Primer apellido"]') as HTMLInputElement;
+    const selectSegundoApellidoInput = compiled.querySelector('input[aria-label="Segundo apellido"]') as HTMLInputElement;  
+    const selectCorreoInput = compiled.querySelector('input[aria-label="Correo"]') as HTMLInputElement;
+    const selectContraseniaInput = compiled.querySelector('input[aria-label="Contraseña"]') as HTMLInputElement;
+
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Empleado';
+    
+    selectPrimerApellidoInput.click();
+    selectPrimerApellidoInput.value = 'Apellido_1';
+
+    selectSegundoApellidoInput.click();
+    selectSegundoApellidoInput.value = 'Apellido_2';
+
+    selectCorreoInput.click();
+    selectCorreoInput.value = 'empleado@gmail.com';
+
+    selectContraseniaInput.click();
+    selectContraseniaInput.value = '12345';
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Empleado');
+
+    expect(selectPrimerApellidoInput).not.toBeNull();
+    expect(selectPrimerApellidoInput.value).toBe('Apellido_1');
+
+    expect(selectSegundoApellidoInput).not.toBeNull();
+    expect(selectSegundoApellidoInput.value).toBe('Apellido_2');
+
+    expect(selectCorreoInput).not.toBeNull();
+    expect(selectCorreoInput.value).toBe('empleado@gmail.com');
+
+    expect(selectContraseniaInput).not.toBeNull();
+    expect(selectContraseniaInput.value).toBe('12345');
+
+  });
 });

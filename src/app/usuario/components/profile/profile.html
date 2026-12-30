@@ -2,11 +2,7 @@
   
   <div class='container__form'>
 
-
-    @if(profileForm) {
-
       <!-- NO se deja actualizar el correo electrónico al ser el identificador principal del usuario -->
-      
       <form class='form' [formGroup]='profileForm' (ngSubmit)='save()'>
 
         <h2>Perfil</h2>
@@ -80,6 +76,5 @@
 
         </div>
       </form>
-    }
   </div>
 </div>

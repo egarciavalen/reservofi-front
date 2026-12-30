@@ -75,4 +75,28 @@ describe('Login', () => {
     // Assert
     expect(storeSpy).not.toHaveBeenCalled();
   });
+
+  it('Formulario de login, se comprueba que existan los elementos', () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+
+    const selectCorreoInput = compiled.querySelector('input[aria-label="Correo"]') as HTMLInputElement;
+    const selectContraseniaInput = compiled.querySelector('input[aria-label="Contraseña"]') as HTMLInputElement;
+
+    // Act
+    selectCorreoInput.click();
+    selectCorreoInput.value = 'empleado@gmail.com';
+
+    selectContraseniaInput.click();
+    selectContraseniaInput.value = '12345';
+
+    // Assert
+    expect(selectCorreoInput).not.toBeNull();
+    expect(selectCorreoInput.value).toBe('empleado@gmail.com');
+    
+    expect(selectContraseniaInput).not.toBeNull();
+    expect(selectContraseniaInput.value).toBe('12345');
+
+  });
 });

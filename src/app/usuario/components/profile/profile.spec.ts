@@ -74,4 +74,56 @@ describe('Profile', () => {
     // Assert
     expect(usuarioService.update).not.toHaveBeenCalled();
   });
+
+  it('Formulario de actualización del usuario, se comprueba que existan los elementos', () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectPrimerApellidoInput = compiled.querySelector('input[aria-label="Primer apellido"]') as HTMLInputElement;
+    const selectSegundoApellidoInput = compiled.querySelector('input[aria-label="Segundo apellido"]') as HTMLInputElement;  
+    const selectContraseniaInput = compiled.querySelector('input[aria-label="Contraseña"]') as HTMLInputElement;
+    const selectNuevaContraseniaInput = compiled.querySelector('input[aria-label="Nueva contraseña"]') as HTMLInputElement;
+    const selectRepetirContraseniaInput = compiled.querySelector('input[aria-label="Repetir contraseña"]') as HTMLInputElement;
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Empleado';
+    
+    selectPrimerApellidoInput.click();
+    selectPrimerApellidoInput.value = 'Apellido_1';
+
+    selectSegundoApellidoInput.click();
+    selectSegundoApellidoInput.value = 'Apellido_2';
+
+    selectContraseniaInput.click();
+    selectContraseniaInput.value = '12345';
+
+    selectNuevaContraseniaInput.click();
+    selectNuevaContraseniaInput.value = '67890';
+
+    selectRepetirContraseniaInput.click();
+    selectRepetirContraseniaInput.value = '112233';
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Empleado');
+
+    expect(selectPrimerApellidoInput).not.toBeNull();
+    expect(selectPrimerApellidoInput.value).toBe('Apellido_1');
+
+    expect(selectSegundoApellidoInput).not.toBeNull();
+    expect(selectSegundoApellidoInput.value).toBe('Apellido_2');
+
+    expect(selectContraseniaInput).not.toBeNull();
+    expect(selectContraseniaInput.value).toBe('12345');
+
+    expect(selectNuevaContraseniaInput).not.toBeNull();
+    expect(selectNuevaContraseniaInput.value).toBe('67890');
+
+    expect(selectRepetirContraseniaInput).not.toBeNull();
+    expect(selectRepetirContraseniaInput.value).toBe('112233');
+
+  });
 });

@@ -4,8 +4,6 @@
 
     <h1 class='form__reservofi'>Reservofi</h1>
 
-    @if(loginForm) {
-
       <form class='form' [formGroup]='loginForm' (ngSubmit)='login()'>
 
         <h2 class='form__title'>Iniciar sesión</h2>
@@ -42,6 +40,5 @@
           <a class="form__link" routerLink="/register">¿No tiene cuenta? Regístrese aquí</a>
         </div>
     </form>
-    }
   </div>
 </div>
