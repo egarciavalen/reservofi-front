@@ -1,5 +1,10 @@
 @use './../../../../styles/layouts/variables' as variables;
 
+.container__form {
+  // Margen inferior adicional con el footer
+  margin-bottom: 1rem;
+}
+
 .mat-mdc-button {
   padding-block: 1.5rem;
   padding-inline: 3rem;

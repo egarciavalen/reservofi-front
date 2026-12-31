@@ -1,6 +1,12 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 // CSS adicional que no encaja bien a nivel global
+
+.container__form {
+  // Margen inferior adicional con el footer
+  margin-bottom: 1rem;
+}
+
 .mat-mdc-button {
   padding-block: 1.5rem;
   padding-inline: 3rem;

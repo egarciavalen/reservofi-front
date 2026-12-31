@@ -7,7 +7,7 @@ import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'app-sidenav-list',
-  imports: [MatListModule, RouterLink, RouterLinkActive, MatButton],
+  imports: [MatListModule, RouterLink, RouterLinkActive],
   templateUrl: './sidenav-list.html',
   styleUrl: './sidenav-list.scss',
 })
