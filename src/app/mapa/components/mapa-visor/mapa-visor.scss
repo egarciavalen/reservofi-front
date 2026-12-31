@@ -28,10 +28,6 @@
   border: 0.1rem solid variables.$color-texto-principal;
 }
 
-.mapa__puesto--listado.mat-mdc-button-base.mat-unthemed {
-  color: variables.$color-texto-principal;
-}
-
 .mapa__puesto--listado.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover  {
   color: variables.$color-texto-principal;  
   background-color: variables.$color-superficie;
@@ -39,12 +35,23 @@
 }
 
 
+.mapa__puesto--libre {
+  background-color: variables.$color-exito-dialogo;
+  color: variables.$color-texto-principal;
+}
+
 .mapa__puesto--listado.mapa__puesto--libre {
   background-color: variables.$color-exito-dialogo;
+  color: variables.$color-texto-principal;
 }
 
 .mapa__puesto--listado.mapa__puesto--ocupado {
   background-color: variables.$color-error-ocupado;
+}
+
+.mapa__puesto--ocupado {
+  background-color: variables.$color-error-ocupado;
+  color: variables.$color-superficie;
 }
 
 .mapa__advertencia--ocultarOrdenador {
