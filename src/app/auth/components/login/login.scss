@@ -3,15 +3,12 @@
 @use '@angular/material' as mat;
 
 // CSS adicional que no encaja bien a nivel global
-
-mat-form-field {
-  @include mat.form-field-overrides((
-    error-text-color: #d84315,
-  ));
-}
-
 .mat-mdc-button {
   padding-block: 1.5rem;
   padding-inline: 3rem;
   border-radius: 0.5rem;
+}
+
+.form__link:focus {
+  outline: 0.2rem solid variables.$color-accion-principal;
 }

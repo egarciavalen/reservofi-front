@@ -42,3 +42,8 @@ div.mat-timepicker-panel, div.mat-mdc-autocomplete-panel  {
 div.mat-timepicker-panel .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
   background-color: variables.$color-seleccion;
 }
+
+.mat-datepicker-content button.mat-calendar-body-cell:focus {
+  // Color de los botones el calendario cuando se navega desde el teclado
+  color: variables.$color-superficie;
+}

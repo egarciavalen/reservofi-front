@@ -40,6 +40,10 @@
   color: variables.$color-texto-principal;
 }
 
+.mapa__puesto--libre:focus {
+  outline: 0.2rem solid variables.$color-texto-principal;
+}
+
 .mapa__puesto--listado.mapa__puesto--libre {
   background-color: variables.$color-exito-dialogo;
   color: variables.$color-texto-principal;

@@ -13,6 +13,14 @@
   background-color: variables.$color-superficie;
   color: variables.$color-texto-principal;
   border: 0.1rem solid variables.$color-texto-principal;
+
+  // Separación con el botón de reservar
+  margin-bottom: 1rem;
+
+  @include mixins.not-mobile {
+    // Si no se quita el margen introducido, queda descompensado
+    margin-bottom: initial;
+  }
 }
 
 .form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
@@ -35,4 +43,11 @@
   @include mixins.computer {
     flex: 2;
   }
+}
+
+.form__section--usuario {
+  // Para que no haya tanta separación con las fechas
+  margin-top: -1rem;
+  // Margen inferior con los botones en caso de que salte la validación
+  margin-bottom: 4rem;
 }

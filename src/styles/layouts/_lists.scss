@@ -70,6 +70,10 @@
   }
 }
 
+.listado__filtros--checkbox:focus {
+  outline: 2px solid #1976d2;
+  border-radius: 4px;
+}
 .listado__aviso {
   background-color: variables.$color-superficie;
   padding-inline: 2rem;

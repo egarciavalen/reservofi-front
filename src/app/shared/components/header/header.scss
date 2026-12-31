@@ -35,3 +35,8 @@ a.header__element.active-link:not(:disabled) { // Enlace activo
 .header__element--logout.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   font-weight: bold;
 }
+
+.header__icon--button {
+  // Eliminar el outline para cuando se pase con el teclado en el botón de tres rayas
+  outline: none;
+}

@@ -6,3 +6,7 @@
   padding-inline: 3rem;
   border-radius: 0.5rem;
 }
+
+.form__link:focus {
+  outline: 0.2rem solid variables.$color-accion-principal;
+}

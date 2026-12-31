@@ -27,6 +27,7 @@ button {
   // Valor por defecto para el icono del ojo
   background-color: variables.$color-superficie;
 }
+
 button:focus-visible { // Accesibilidad por teclado
   outline: 0.2rem solid variables.$color-seleccion;
   // Para establecer el recuadro más pegado al texto
@@ -174,6 +175,10 @@ button:focus-visible mat-icon {
   padding: 0.5rem;
 }
 
+.form__link:focus {
+  outline: 0.2rem solid variables.$color-accion-principal;
+}
+
 .form__link:hover {
   text-decoration: underline;
 }
@@ -191,6 +196,10 @@ button:focus-visible mat-icon {
   border: none;
   border-radius: 0.5rem;
   padding: 0.3rem;
+}
+
+.form__button--atras:focus {
+  outline: 0.2rem solid variables.$color-superficie;
 }
 
 .form__button--atras:hover {
