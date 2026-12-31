@@ -196,4 +196,89 @@ describe('MapaVisor', () => {
 
   });
 
+  // Idealmente haciendo click() sobre el contenedor se lanzarían los eventos a la vez
+  // Como click() no me funciona, la alternativa es lanzar eventos del ratón y probarlos por separado
+
+  it('Con el modo edición activado se lanza un evento mousedown para simular que el usuario está creando un puesto', () => {
+    
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const buttonModoEdicion = compiled.querySelector('button[aria-label="Modo edición"]') as HTMLButtonElement;
+    const buttonSalaList = compiled.querySelectorAll('button[aria-label="Alternar entre salas"]') as NodeListOf<HTMLButtonElement>;
+
+    // Act
+    buttonModoEdicion.click();
+    buttonSalaList[0].click();
+    fixture.detectChanges();
+
+    // El contenedor no sale hasta que se pulse en una sala
+    const contenedorMapa = compiled.querySelector('.mapa__contenedor--imagen') as HTMLDivElement;
+    expect(component.ratonPulsado).toBe(false); // En este punto el raton NO debería estar pulsado
+
+    // Caso 2: tras el evento mousedown, se lanza un evento mousemove
+    contenedorMapa.dispatchEvent(new MouseEvent('mousedown'));
+
+    // Assert
+    expect(buttonSalaList[0]).not.toBeNull();
+    expect(component.ratonPulsado).toBe(true); // Ahora el ratón SI debería estar pulsado
+  });
+
+  it('Con el modo edición activado se lanza un evento mousemove para simular que el usuario está creando un puesto', () => {
+    
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const buttonModoEdicion = compiled.querySelector('button[aria-label="Modo edición"]') as HTMLButtonElement;
+    const buttonSalaList = compiled.querySelectorAll('button[aria-label="Alternar entre salas"]') as NodeListOf<HTMLButtonElement>;
+
+    // Act
+    buttonModoEdicion.click();
+    buttonSalaList[0].click();
+    fixture.detectChanges();
+
+    // El contenedor no sale hasta que se pulse en una sala
+    const contenedorMapa = compiled.querySelector('.mapa__contenedor--imagen') as HTMLDivElement;
+    expect(component.ratonMovimiento).toBe(false); // En este punto el raton NO debería estar moviéndose
+
+    // Caso 2: se lanza un evento mousedown seguido de un evento mousemove
+    contenedorMapa.dispatchEvent(new MouseEvent('mousedown'));
+    contenedorMapa.dispatchEvent(new MouseEvent('mousemove'));
+
+    // Assert
+    expect(buttonSalaList[0]).not.toBeNull();
+    expect(component.ratonMovimiento).toBe(true); // Ahora el ratón SI debería estar moviéndose
+  });
+
+
+  it('Con el modo edición activado se lanza un evento mouseup para simular que el usuario está creando un puesto', () => {
+    
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const buttonModoEdicion = compiled.querySelector('button[aria-label="Modo edición"]') as HTMLButtonElement;
+    const buttonSalaList = compiled.querySelectorAll('button[aria-label="Alternar entre salas"]') as NodeListOf<HTMLButtonElement>;
+
+    // Act
+    buttonModoEdicion.click();
+    buttonSalaList[0].click();
+    fixture.detectChanges();
+
+    // El contenedor no sale hasta que se pulse en una sala
+    const contenedorMapa = compiled.querySelector('.mapa__contenedor--imagen') as HTMLDivElement;
+
+    // Caso 3: se lanza un evento mouseup tras un evento mousedown y mousemove
+    contenedorMapa.dispatchEvent(new MouseEvent('mousedown'));
+    contenedorMapa.dispatchEvent(new MouseEvent('mousemove'));
+    // El ratón debería estar pulsado y en movimiento
+    expect(component.ratonPulsado).toBe(true);
+    expect(component.ratonMovimiento).toBe(true); 
+    // Se levanta el ratón
+    contenedorMapa.dispatchEvent(new MouseEvent('mouseup'));
+
+    // Assert
+    expect(buttonSalaList[0]).not.toBeNull();
+    //El ratón no debería estar pulsado NI en movimiento
+    expect(component.ratonPulsado).toBe(false);
+    expect(component.ratonMovimiento).toBe(false); 
+    expect(matDialogMock.open).toHaveBeenCalled(); // Se espera una llamada al dialog
+
+  });
 });

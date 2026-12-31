@@ -50,6 +50,8 @@ export class MapaVisor implements OnInit {
   // Campos booleanos que limitarán el alcance de los eventos MouseX
   ratonPulsado: boolean = false;
   modoEdicion: boolean = false;
+  ratonMovimiento: boolean = false; // Para la gestión de pruebas
+
 
   // Para determinar si el usuario es administrador y en función de eso limitar su acceso
   administrador: WritableSignal<boolean> = signal(false);
@@ -173,6 +175,7 @@ export class MapaVisor implements OnInit {
 
   pulsarRaton(e: MouseEvent) {
     if (this.modoEdicion) {
+
       // Se activa el modo creación
       this.ratonPulsado = true;
       // Es necesario marcar cual sería la coordenada de origen
@@ -194,6 +197,10 @@ export class MapaVisor implements OnInit {
 
   moverRaton(e: MouseEvent) {   
     if (this.modoEdicion && this.ratonPulsado) {
+
+      // Se marca que el ratón está en movimiento (para pruebas)
+      this.ratonMovimiento = true;
+
       // En este punto lo que hay que hacer es actualizar las coordenadas del puesto creado
       const ubicacionActual = this.ubicacionActual(e);
 
@@ -222,6 +229,8 @@ export class MapaVisor implements OnInit {
     if (this.modoEdicion) {
       // Se desactiva el modo creación y se deja el elemento creado como está
       this.ratonPulsado = false;
+      this.ratonMovimiento = false;
+
       // Se abre el diálogo para crear un puesto
       this.abrirFormularioPuesto();
     }
@@ -242,7 +251,6 @@ export class MapaVisor implements OnInit {
 
   private abrirFormularioPuesto(): void {
     // Se muestra como un diálogo independiente
-
     const dialogRef = this.dialog.open(PuestoFormDialog, {
       data: { puesto: this.puestoActualDTO(), nombreSala: this.mapaDTO.nombreSala }
     });
