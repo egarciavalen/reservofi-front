@@ -46,3 +46,18 @@
 .mapa__puesto--listado.mapa__puesto--ocupado {
   background-color: variables.$color-error-ocupado;
 }
+
+.mapa__advertencia--ocultarOrdenador {
+  margin-bottom: 2rem;
+  @include mixins.computer {
+    display: none;
+  }
+}
+
+.mapa__advertencia--ocultarNoOrdenador {
+
+  display: none;
+  @include mixins.computer {
+    display: initial;
+  }
+}

@@ -74,11 +74,11 @@ describe('MapaVisor', () => {
     fixture.detectChanges();
 
     // El mensaje de aviso no sale hasta que se pulsa en el botón
-    const pMensajeAviso = compiled.querySelector('.mapa__advertencia--parrafo') as HTMLParagraphElement;
+    const pMensajeAvisoList = compiled.querySelectorAll('.mapa__advertencia--parrafo') as NodeListOf<HTMLParagraphElement>;
 
     // Assert
     expect(buttonModoEdicion).not.toBeNull();
-    expect(pMensajeAviso.textContent).toBe('Modo edición activado');
+    expect(pMensajeAvisoList[1].textContent).toBe('Modo edición activado');
   });
 
   it('Se pulsa el modo edición, se comprueba que salga el mensaje de aviso seleccionando una sala previamente', () => {
@@ -95,11 +95,11 @@ describe('MapaVisor', () => {
     fixture.detectChanges();
 
     // El mensaje de aviso no sale hasta que se pulsa en el botón
-    const pMensajeAviso = compiled.querySelector('.mapa__advertencia--parrafo') as HTMLParagraphElement;
+    const pMensajeAvisoList = compiled.querySelectorAll('.mapa__advertencia--parrafo') as NodeListOf<HTMLParagraphElement>;
 
     // Assert
     expect(buttonModoEdicion).not.toBeNull();
-    expect(pMensajeAviso.textContent).toBe('Modo edición activado - sala');
+    expect(pMensajeAvisoList[1].textContent).toBe('Modo edición activado - sala');
   });
 
   it('Se pulsa una sala y se comprueba que se visualiza el contenedor de la imagen', async () => {

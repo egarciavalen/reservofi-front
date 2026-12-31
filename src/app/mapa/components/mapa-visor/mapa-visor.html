@@ -12,6 +12,12 @@
         </div>
       }
 
+      <!-- Mensaje para informar al usuario administrador -->
+     @if (administrador()) {
+      <div class='mapa__advertencia mapa__advertencia--ocultarOrdenador'>
+        <p class='mapa__advertencia--parrafo'>Actualmente el modo edición solo está disponible en la versión de ordenador.</p>
+      </div>
+     }
       <!-- Selector de salas -->
       <div class='mapa__selector'>
         <p class='mapa__subtitle mapa__subtitle--selector'>Seleccione la sala que desea visualizar</p>
@@ -25,7 +31,7 @@
     </div>
     <!-- Mensaje de aviso -->
     @if (modoEdicion) {
-     <div class='mapa__advertencia'>
+     <div class='mapa__advertencia mapa__advertencia--ocultarNoOrdenador'>
       @if (mapaDTO.nombreSala) {
         <p class='mapa__advertencia--parrafo'>Modo edición activado - {{mapaDTO.nombreSala}}</p>
       } @else {
