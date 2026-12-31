@@ -18,7 +18,7 @@ describe('ReservaFormDialog', () => {
   const initialState = 
   { loginApp: {
     request: {correoCorporativo: '', contrasenia: ''},
-    response: {idUsuario: '', token: '', isAdmin: false},
+    response: {idUsuario: '', token: '', isAdmin: true},
     loading: false,
     loaded: false,
     error: null
@@ -76,5 +76,71 @@ describe('ReservaFormDialog', () => {
     expect(reservaService.create).toHaveBeenCalled();
   });
 
+  it('Formulario de reserva, se comprueba que existan los elementos', async () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectFechaInicioInput = compiled.querySelector('input[aria-label="Fecha de inicio"]') as HTMLInputElement;
+    const selectHoraInicioInput = compiled.querySelector('input[aria-label="Hora de inicio"]') as HTMLInputElement;
+    const selectFechaFinInput = compiled.querySelector('input[aria-label="Fecha de fin"]') as HTMLInputElement;
+    const selectHoraFinInput = compiled.querySelector('input[aria-label="Hora de fin"]') as HTMLInputElement;
+    const selectCorreoInput = compiled.querySelector('input[aria-label="Usuario"]') as HTMLInputElement;
+
+
+    const selectCancelarButton = compiled.querySelector('.form__button--cancelar') as HTMLButtonElement;
+    const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
+
+    console.log(selectFechaInicioInput);
+    console.log(selectHoraInicioInput);
+    console.log(selectFechaFinInput);
+    console.log(selectHoraFinInput);
+    console.log(selectCorreoInput);
+
+    // Act
+    selectFechaInicioInput.click();
+    selectHoraInicioInput.click();
+    selectFechaFinInput.click();
+    selectHoraFinInput.click();
+    selectCorreoInput.click();
+    selectCorreoInput.value = 'empleado@gmail.com';
+
+    selectGuardarButton.click();
+    selectCancelarButton.click();
+
+    // Assert
+
+    // En el caso de las fechas pueden cambiar en función del día, se revisa que NO sean null
+    expect(selectFechaInicioInput).not.toBeNull();
+    expect(selectFechaInicioInput.value).not.toBeNull();
+    
+    expect(selectHoraInicioInput).not.toBeNull();
+    expect(selectHoraInicioInput.value).not.toBeNull();
+    
+    expect(selectFechaFinInput).not.toBeNull();
+    expect(selectFechaFinInput.value).not.toBeNull();
+
+    expect(selectHoraFinInput).not.toBeNull();
+    expect(selectHoraFinInput.value).not.toBeNull();
+
+    expect(selectCorreoInput).not.toBeNull();
+    expect(selectCorreoInput.value).toBe('empleado@gmail.com');
+
+    expect(selectCancelarButton).not.toBeNull();
+    expect(selectGuardarButton).not.toBeNull();
+
+  });
+
+  it('Formulario de reserva, se pulsa el botón de cancelar', async () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectCancelarButton = compiled.querySelector('.form__button--cancelar') as HTMLButtonElement;
+
+    // Act
+    selectCancelarButton.click();
+
+    // Assert
+    expect(selectCancelarButton).not.toBeNull();
+  });
 
 });
