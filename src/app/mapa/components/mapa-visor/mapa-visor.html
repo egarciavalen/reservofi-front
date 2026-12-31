@@ -8,11 +8,7 @@
       @if(administrador()) {
         <div class='mapa__contenedor--edicion'>
           <p class='mapa__subtitle'>Pulse en el botón para entrar en el modo de edición de salas</p>
-          @if(!modoEdicion) {
-            <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>
-          } @else if (modoEdicion) {
-            <button class='mapa__boton' matButton (click)='alternarModoEdicion()'>Modo edición</button>  
-          }
+          <button class='mapa__boton' aria-label='Modo edición' matButton (click)='alternarModoEdicion()'>Modo edición</button>
         </div>
       }
 
@@ -31,9 +27,9 @@
     @if (modoEdicion) {
      <div class='mapa__advertencia'>
       @if (mapaDTO.nombreSala) {
-        <p>Modo edición activado - {{mapaDTO.nombreSala}}</p>
+        <p class='mapa__advertencia--parrafo'>Modo edición activado - {{mapaDTO.nombreSala}}</p>
       } @else {
-        <p>Modo edición activado</p>
+        <p class='mapa__advertencia--parrafo'>Modo edición activado</p>
       }
      </div>     
     }
@@ -90,7 +86,7 @@
             <td class='mapa__td' mat-cell *matCellDef='let puestoDTO'>
               <button matButton (click)='abrirFormularioReserva(puestoDTO)' 
                 [class]='asignarPuestoListadoClass(puestoDTO)' 
-                aria-label='Abrir diálogo de reserva'>
+                aria-label='Abrir diálogo de reserva panel'>
                 {{puestoDTO.nombre}}
               </button>
             </td>

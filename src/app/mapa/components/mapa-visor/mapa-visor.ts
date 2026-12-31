@@ -259,14 +259,13 @@ export class MapaVisor implements OnInit {
   }
 
   abrirFormularioReserva(puestoDTO: PuestoConsultaDTO): void {
+
     // Se muestra como un diálogo independiente
 
-    // Para evitar confusiones, el usuario tendrá que desactivar primero el modo edición
-
-      const dialogRef = this.dialog.open(ReservaFormDialog, {
-        panelClass: 'dialogoReserva',
-        data: {idPuesto: puestoDTO.id, nombrePuesto: puestoDTO.nombre, nombreSala: this.mapaDTO.nombreSala }
-      });
+    const dialogRef = this.dialog.open(ReservaFormDialog, {
+      panelClass: 'dialogoReserva',
+      data: {idPuesto: puestoDTO.id, nombrePuesto: puestoDTO.nombre, nombreSala: this.mapaDTO.nombreSala }
+    });
 
       dialogRef.afterClosed().subscribe(() => {
         // No aplica ninguna acción adicional, se gestiona todo desde las reservas
