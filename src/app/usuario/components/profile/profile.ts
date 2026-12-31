@@ -152,7 +152,7 @@ export class Profile implements OnInit {
         // NO se rellena la contraseña
         this.profileForm.patchValue({
           nombre: usuarioData.nombre,
-          primerApellido: usuarioData.segundoApellido,
+          primerApellido: usuarioData.primerApellido,
           segundoApellido: usuarioData.segundoApellido ?? '',
         });
 
