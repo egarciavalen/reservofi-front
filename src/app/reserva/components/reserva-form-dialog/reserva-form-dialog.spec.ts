@@ -90,12 +90,6 @@ describe('ReservaFormDialog', () => {
     const selectCancelarButton = compiled.querySelector('.form__button--cancelar') as HTMLButtonElement;
     const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
 
-    console.log(selectFechaInicioInput);
-    console.log(selectHoraInicioInput);
-    console.log(selectFechaFinInput);
-    console.log(selectHoraFinInput);
-    console.log(selectCorreoInput);
-
     // Act
     selectFechaInicioInput.click();
     selectHoraInicioInput.click();

@@ -33,6 +33,5 @@ describe('MapaVisor', () => {
     expect(component).toBeTruthy();
   });
 
-  // TODO: pendiente
   
 });
