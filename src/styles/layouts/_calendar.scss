@@ -16,10 +16,11 @@ mat-datepicker-toggle .mat-mdc-icon-button:focus-visible  {
   outline-offset: -0.4rem;
 }
 
-
 mat-datepicker-toggle .mat-mdc-icon-button {
   // Permite que cuando se pase el ratón por encima, no salga el fondo oscuro
   --mat-icon-button-hover-state-layer-opacity: 0;
+  // Permite que al pulsar el botón del calendario no aparezca el fondo oscuro
+  --mat-icon-button-pressed-state-layer-opacity: 0;
 }
 
 .mat-datepicker-content  {
@@ -28,9 +29,11 @@ mat-datepicker-toggle .mat-mdc-icon-button {
   
   @include mat.datepicker-overrides((
     calendar-date-selected-state-background-color: variables.$color-accion-principal,
-  ));
+    calendar-date-hover-state-background-color: variables.$color-seleccion,
+    calendar-date-selected-state-text-color: variables.$color-superficie,
+    calendar-date-focus-state-background-color: variables.$color-accion-principal,
+   ));
 }
-
 // Para el timepicker
 div.mat-timepicker-panel, div.mat-mdc-autocomplete-panel  {
   background-color: variables.$color-superficie;

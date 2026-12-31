@@ -27,7 +27,6 @@ button {
   // Valor por defecto para el icono del ojo
   background-color: variables.$color-superficie;
 }
-
 button:focus-visible { // Accesibilidad por teclado
   outline: 0.2rem solid variables.$color-seleccion;
   // Para establecer el recuadro más pegado al texto
