@@ -75,7 +75,7 @@ describe('SalaList', () => {
 
     //Arrange
     const buttonEdicion = fixture.nativeElement.querySelector('.listado__boton--editar') as HTMLButtonElement;
-    
+
     // Act
     buttonEdicion.click();
 
@@ -113,4 +113,20 @@ describe('SalaList', () => {
     expect(title.textContent).toBe('No se han encontrado salas');
     expect(subtitle.textContent).toBe('Por favor, revise la existencia de salas en el sistema o los filtros incluidos.');
   });
+
+
+  it('Se modifican los filtros en la vista', () => {
+
+    //Arrange 
+    const selectorSala = fixture.nativeElement.querySelector('input[aria-label="Búsqueda por sala"') as HTMLInputElement;
+
+    // Act
+    selectorSala.value ='Sala no existe';
+    selectorSala.dispatchEvent(new Event('input'));
+	    
+    // Assert
+    expect(selectorSala).not.toBeNull();
+    expect(component.salaVistaDTOList()).toHaveLength(0); // Se comprueba que ya NO queden salas
+  });
+
 });
