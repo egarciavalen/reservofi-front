@@ -82,4 +82,42 @@ describe('PuestoForm', () => {
     expect(puestoService.update).not.toHaveBeenCalled();
   });
 
+ it('Formulario de puesto, se comprueba que existan los elementos', async () => {
+
+    // Arrange
+ 
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectBorrarButton = compiled.querySelector('.form__button--borrar') as HTMLButtonElement;
+    const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Sala 1';
+
+    selectGuardarButton.click();
+    selectBorrarButton.click();
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Sala 1');
+
+    expect(selectBorrarButton).not.toBeNull();
+    expect(selectGuardarButton).not.toBeNull();
+
+  });
+
+ it('Formulario de puesto, se pulsa el botón de marcha atrás', async () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectAtrasButton = compiled.querySelector('.form__button--atras') as HTMLButtonElement;
+
+    // Act
+    selectAtrasButton.click();
+
+    // Assert
+    expect(selectAtrasButton).not.toBeNull();
+  });
+
 });

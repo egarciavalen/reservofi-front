@@ -6,6 +6,7 @@ import { PuestoService } from '../../services/puesto-service';
 import { of } from 'rxjs';
 import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
 import { Mock } from 'vitest';
+import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
 
 describe('PuestoFormDialog', () => {
   let component: PuestoFormDialog;
@@ -22,7 +23,7 @@ describe('PuestoFormDialog', () => {
 
       // Es importante indicar el mock del método close del dialog para evitar problemas 
       providers: [
-        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DIALOG_DATA, useValue: { puesto: new PuestoGuardadoDTO('', '', '', 0, 0, 0, 0), nombreSala: 'Sala 1' }},
         { provide: MatDialogRef, useValue: { close : vi.fn()} }     
       ],
 
@@ -43,7 +44,7 @@ describe('PuestoFormDialog', () => {
     expect(component).toBeTruthy();
   });
 
-  /** 
+
   it('Formulario de creación de puestos enviado correctamente', () => {
 
     //Arrange
@@ -72,6 +73,42 @@ describe('PuestoFormDialog', () => {
     expect(puestoService.create).not.toHaveBeenCalled();
   });
 
-  **/
+it('Formulario de puesto, se comprueba que existan los elementos', async () => {
+
+    // Arrange
+ 
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectCancelarButton = compiled.querySelector('.form__button--cancelar') as HTMLButtonElement;
+    const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Sala 1';
+
+    selectGuardarButton.click();
+    selectCancelarButton.click();
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Sala 1');
+
+    expect(selectCancelarButton).not.toBeNull();
+    expect(selectGuardarButton).not.toBeNull();
+
+  });
+
+ it('Formulario de puesto, se pulsa el botón de cancelar', async () => {
+
+    // Arrange
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectCancelarButton = compiled.querySelector('.form__button--cancelar') as HTMLButtonElement;
+
+    // Act
+    selectCancelarButton.click();
+
+    // Assert
+    expect(selectCancelarButton).not.toBeNull();
+  });
 
 });
