@@ -5,11 +5,16 @@ import { SalaService } from '../../services/sala-service';
 import { SalaConsultaDTO } from '../../models/sala-consulta.dto';
 import { of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { NavigationBehaviorOptions, Router, UrlTree } from '@angular/router';
+import { Mock } from 'vitest';
+import { spyOn } from '@vitest/spy';
 
 describe('SalaList', () => {
   let component: SalaList;
   let fixture: ComponentFixture<SalaList>;
   let salaService: SalaService;
+  let router: Router;
+  let routerSpy: Mock<(url: string | UrlTree, extras?: NavigationBehaviorOptions) => Promise<boolean>>;
 
   beforeEach(async () => {
     
@@ -30,6 +35,10 @@ describe('SalaList', () => {
 
     salaService = TestBed.inject(SalaService);
     vi.spyOn(salaService, 'findAll').mockReturnValue(of(salaResponseMockList));
+
+    // Se inyecta el router para poder mockear la llamada de salida
+    router = TestBed.inject(Router);
+    routerSpy = spyOn(router, 'navigateByUrl').mockResolvedValue(true);
 
     fixture = TestBed.createComponent(SalaList);
     component = fixture.componentInstance;
@@ -62,5 +71,46 @@ describe('SalaList', () => {
     expect(salasList[1].nombreImagen).toBe('imagenNombre');
   });
 
+  it('Se pulsa en el botón de edición de una sala', () => {
 
+    //Arrange
+    const buttonEdicion = fixture.nativeElement.querySelector('.listado__boton--editar') as HTMLButtonElement;
+    
+    // Act
+    buttonEdicion.click();
+
+    // Assert
+    expect(buttonEdicion).not.toBeNull();
+    expect(routerSpy).toHaveBeenCalled();
+  });
+
+
+  it('Se pulsa en el botón de creación de una sala', () => {
+
+    //Arrange
+    const buttonCreacion = fixture.nativeElement.querySelector('.listado__boton--crear') as HTMLButtonElement;
+
+    // Act
+    buttonCreacion.click();
+
+    // Assert
+    expect(buttonCreacion).not.toBeNull();
+    expect(routerSpy).toHaveBeenCalled();
+  });
+
+  it('No se recuperan elementos a mostrar en las salas, se visualiza el mensaje correspondiente', () => {
+
+    //Arrange 
+    component.salaVistaDTOList.set([]);
+    fixture.detectChanges();
+
+    const title = fixture.nativeElement.querySelector('h2.listado__title') as HTMLTitleElement;
+    const subtitle = fixture.nativeElement.querySelector('p.listado__subtitle') as HTMLParagraphElement;
+
+    // Act (no hace falta hacer nada)
+
+    // Assert
+    expect(title.textContent).toBe('No se han encontrado salas');
+    expect(subtitle.textContent).toBe('Por favor, revise la existencia de salas en el sistema o los filtros incluidos.');
+  });
 });

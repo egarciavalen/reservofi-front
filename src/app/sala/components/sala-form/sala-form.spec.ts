@@ -101,4 +101,84 @@ describe('SalaForm', () => {
     expect(salaService.update).not.toHaveBeenCalled();
   });
 
+ it('Formulario de sala, se comprueba que existan los elementos en modo creación', async () => {
+
+    // Arrange
+    snapshotRouteMock.snapshot.paramMap = convertToParamMap({id: null});
+    fixture = TestBed.createComponent(SalaForm);
+    component = fixture.componentInstance;
+    await fixture.whenStable();    
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectImageButton = compiled.querySelector('.form__button--image') as HTMLButtonElement;
+    const selectBorrarButton = compiled.querySelector('.form__button--borrar') as HTMLButtonElement;
+    const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Sala 1';
+
+    selectImageButton.click();
+    selectGuardarButton.click();
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Sala 1');
+    
+    expect(selectImageButton).not.toBeNull();
+    expect(selectGuardarButton).not.toBeNull();
+    expect(selectBorrarButton).toBeNull(); // Creación -> NO debería salir el botón de borrar
+
+  });
+
+ it('Formulario de sala, se comprueba que existan los elementos en modo edición', async () => {
+
+    // Arrange
+    snapshotRouteMock.snapshot.paramMap = convertToParamMap({id: '1'});
+    fixture = TestBed.createComponent(SalaForm);
+    component = fixture.componentInstance;
+    await fixture.whenStable();    
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectNombreInput = compiled.querySelector('input[aria-label="Nombre"]') as HTMLInputElement;
+    const selectImageButton = compiled.querySelector('.form__button--image') as HTMLButtonElement;
+    const selectBorrarButton = compiled.querySelector('.form__button--borrar') as HTMLButtonElement;
+    const selectGuardarButton = compiled.querySelector('.form__button--guardar') as HTMLButtonElement;
+
+    // Act
+    selectNombreInput.click();
+    selectNombreInput.value = 'Sala 1';
+
+    selectGuardarButton.click();
+    selectBorrarButton.click();
+
+    // Assert
+    expect(selectNombreInput).not.toBeNull();
+    expect(selectNombreInput.value).toBe('Sala 1');
+    
+    expect(selectBorrarButton).not.toBeNull();
+    expect(selectGuardarButton).not.toBeNull();
+    expect(selectImageButton).toBeNull(); // Edición -> NO debería salir el botón de la imagen
+  });
+
+ it('Formulario de sala, se pulsa el botón de marcha atrás', async () => {
+
+    // Arrange
+    snapshotRouteMock.snapshot.paramMap = convertToParamMap({id: '1'});
+    fixture = TestBed.createComponent(SalaForm);
+    component = fixture.componentInstance;
+    await fixture.whenStable();    
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const selectAtrasButton = compiled.querySelector('.form__button--atras') as HTMLButtonElement;
+
+    // Act
+    selectAtrasButton.click();
+
+ 
+    // Assert
+    expect(selectAtrasButton).not.toBeNull();
+  });
+
 });
