@@ -72,6 +72,7 @@ describe('SidenavList', () => {
 
     const compiled: HTMLElement = fixture.nativeElement;
     const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
+    const button = compiled.querySelector('button') as HTMLButtonElement;
 
     // Act (no requiere hacer nada)
 
@@ -81,6 +82,9 @@ describe('SidenavList', () => {
     expect(spanList[0].textContent).toContain('Inicio');
     expect(spanList[1].textContent).toContain('Iniciar sesión');
     expect(spanList[2].textContent).toContain('Registro');
+  
+    expect(button).toBe(null); // Si todavía NO estás autenticado, no debería salir el botón
+
   });
 
   it('SidenavList muestra las opciones de usuario autenticados no administradores', async () => {
@@ -103,17 +107,21 @@ describe('SidenavList', () => {
 
     const compiled: HTMLElement = fixture.nativeElement;
     const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
+    const button = compiled.querySelector('button') as HTMLButtonElement;
 
     // Act (no requiere hacer nada)
 
     // Assert
-    expect(spanList.length).toBe(5);
+    expect(spanList.length).toBe(4);
 
     expect(spanList[0].textContent).toContain('Inicio');
     expect(spanList[1].textContent).toContain('Mapa');
     expect(spanList[2].textContent).toContain('Reservas');
     expect(spanList[3].textContent).toContain('Perfil');
-    expect(spanList[4].textContent).toContain('Cerrar sesión');
+
+    expect(button).not.toBe(null);
+    expect(button.textContent).toContain('Cerrar sesión');
+
   });
 
   it('SidenavList muestra las opciones de usuario autenticados administradores', async () => {
@@ -135,11 +143,12 @@ describe('SidenavList', () => {
 
     const compiled: HTMLElement = fixture.nativeElement;
     const spanList = compiled.querySelectorAll('.sidenav__link--span') as NodeListOf<HTMLSpanElement>;
+    const button = compiled.querySelector('button') as HTMLButtonElement;
 
     // Act (no requiere hacer nada)
 
     // Assert
-    expect(spanList.length).toBe(8);
+    expect(spanList.length).toBe(7);
     expect(spanList[0].textContent).toContain('Inicio');
     expect(spanList[1].textContent).toContain('Mapa');
     expect(spanList[2].textContent).toContain('Reservas');
@@ -147,10 +156,12 @@ describe('SidenavList', () => {
     expect(spanList[4].textContent).toContain('Salas');
     expect(spanList[5].textContent).toContain('Usuarios');
     expect(spanList[6].textContent).toContain('Perfil');
-    expect(spanList[7].textContent).toContain('Cerrar sesión');
+
+    expect(button).not.toBe(null);
+    expect(button.textContent).toContain('Cerrar sesión');
   });
 
-  it('Administrador hace click en todas las opciones incluyendo logout', async () => {
+  it('Administrador hace click en el logout', async () => {
     
     //Arrange (separado para indicar estado inicial)
     const initialState = 
@@ -169,10 +180,10 @@ describe('SidenavList', () => {
 
     const compiled: HTMLElement = fixture.nativeElement;
     const linkList = compiled.querySelectorAll('a') as NodeListOf<HTMLAnchorElement>;
+    const button = compiled.querySelector('button') as HTMLButtonElement;
 
     // Act
-    // Se pulsan los enlaces
-    // buttonList[7] = logout
+    // Se pulsa en todos los enlaces
     linkList[0].click();
     linkList[1].click();
     linkList[2].click();
@@ -180,7 +191,9 @@ describe('SidenavList', () => {
     linkList[4].click();
     linkList[5].click();
     linkList[6].click();
-    linkList[7].click();
+
+    // Se pulsa en el botón de salida
+    button.click();
 
     // Assert
     expect(linkList[0].getAttribute('href')).toBe('/home');
@@ -188,8 +201,9 @@ describe('SidenavList', () => {
     expect(linkList[2].getAttribute('href')).toBe('/reserva');
     expect(linkList[3].getAttribute('href')).toBe('/puesto');
     expect(linkList[4].getAttribute('href')).toBe('/sala');
-    expect(linkList[5].getAttribute('href')).toBe('/usuario');
-    expect(linkList[6].getAttribute('href')).toBe('/perfil');
+    expect(linkList[5].getAttribute('href')).toBe('/usuario')
+
+    // Assert
     expect(component.administrador()).toBe(false);
     expect(component.autenticado()).toBe(false);
   });
@@ -216,7 +230,6 @@ describe('SidenavList', () => {
 
     // Act
     // Se pulsan los enlaces
-    // buttonList[7] = logout
     linkList[0].click();
     linkList[1].click();
     linkList[2].click();
