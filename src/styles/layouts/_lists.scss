@@ -31,7 +31,7 @@
   @include mixins.base-flex;
   flex-wrap: wrap;
   flex-direction: column;
-  justify-content: start; // Tiene que ser start para cuando haya múltiples elementos a la vez que queden a la izquierda
+  justify-content: space-evenly; // Tiene que ser space-evenly para cuando haya múltiples elementos a la vez que queden bien encajados
   gap: 2rem;
 
   // Márgenes con el título y el botón de borrado de reservas

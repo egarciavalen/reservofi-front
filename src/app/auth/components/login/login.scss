@@ -3,6 +3,12 @@
 @use '@angular/material' as mat;
 
 // CSS adicional que no encaja bien a nivel global
+
+.form {
+  // Margen con el título de Reservofi
+  margin-top: 1rem;
+}
+
 .mat-mdc-button {
   // Ajustes de los botones
   padding-block: 1.5rem;
