@@ -1,5 +1,6 @@
 
 @use './variables' as variables;
+@use './mixins' as mixins;
 
 html {
   height: 100%;
@@ -15,4 +16,15 @@ html {
   background-color: variables.$color-superficie;
   color: variables.$color-accion-principal;
   border: 0.1rem solid variables.$color-accion-principal;
+}
+
+mat-checkbox:has(input:focus-visible)  {
+  // Ajusta el outline del checkbox para que sea más visible con navegación por teclado
+  outline: 0.2rem solid variables.$color-texto-principal;
+
+  @include mixins.computer {
+    // En la versión de ordenador se expande para que se vea mejor y ocupe el texto del filtro de usuario
+    outline: 0.2rem solid variables.$color-texto-principal;
+    outline-offset: 0rem;
+  }
 }

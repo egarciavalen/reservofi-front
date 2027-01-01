@@ -40,6 +40,17 @@
   color: variables.$color-texto-principal;
 }
 
+.mapa__puesto--libre:hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-texto-principal;
+}
+
+.mapa__puesto--ocupado:hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-texto-principal;
+}
+
+
 .mapa__puesto--libre:focus {
   outline: 0.2rem solid variables.$color-texto-principal;
 }
