@@ -18,6 +18,21 @@
   @include mixins.computer {
     font-size: variables.$mapa-nombre-puesto-font-size-computer;
   }
+
+  // En versión móvil, se desplaza un poco a la izquierda para compensar el desajuste por el %
+  // Si NO estuviera esto, al pasar a la versión móvil los puestos se verían desplazados
+  margin-left: 0.1rem;
+
+  @include mixins.not-mobile {
+    margin-left: initial;
+  }
+}
+
+button {
+  // Alineamiento global del contenido de los botones
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .mapa__puesto--listado {
