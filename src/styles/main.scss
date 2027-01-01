@@ -1,16 +1,28 @@
 // El archivo main.scss actúa como "punto común" entre los diferentes parciales
 
-@use 'layouts/general'; // Elementos CSS generales
-@use 'layouts/form'; // Formularios en la aplicación
-@use 'layouts/card'; // Cards en la aplicación
-@use 'layouts/lists'; // Listados en la aplicación
-@use 'layouts/table'; // Tablas en la aplicación
-@use 'layouts/dialogs'; // Diálogos en la aplicación
-@use 'layouts/mapa'; // Gestión del mapa
-@use 'layouts/footer'; // Gestión del footer
-@use 'layouts/header'; // Gestión del header
-@use 'layouts/sidenav'; // Gestión de la navegación lateral
-@use 'layouts/home'; // CSS adicional para el home
-@use 'layouts/calendar'; // Gestión de calendarios
+// Primero se colocan los archivos material, empezando por el general
+@use 'layouts/material/material_html';
+@use 'layouts/material/material_button';
+@use 'layouts/material/material_calendar';
+@use 'layouts/material/material_card';
+@use 'layouts/material/material_checkbox';
+@use 'layouts/material/material_dialog';
+@use 'layouts/material/material_form';
+@use 'layouts/material/material_icon';
+@use 'layouts/material/material_tooltip';
 
-@use 'layouts/material_cambios'; // Cambios aplicados sobre Angular Material
+// Luego se colocan el resto de elementos, empezando por el general
+
+@use 'layouts/general';
+@use 'layouts/dialogs';
+@use 'layouts/footer';
+@use 'layouts/form';
+@use 'layouts/header';
+@use 'layouts/home';
+@use 'layouts/lists';
+@use 'layouts/mapa';
+@use 'layouts/sidenav';
+@use 'layouts/usuarios';
+
+
+// mixins y variables NO have falta incluirlos

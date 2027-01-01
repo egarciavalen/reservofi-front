@@ -1,0 +1,28 @@
+@use './../variables' as variables;
+@use './../mixins' as mixins;
+@use '@angular/material' as mat;
+
+mat-form-field {
+  /* Margen entre los campos de un formulario*/
+  margin-top: 1.5rem;
+  max-width: variables.$input-width-mobile;
+
+  // Ajustar tamaños de los inputs
+  --mat-form-field-container-text-size: 1rem;
+  --mat-form-field-subscript-text-size: 1rem;
+
+  @include mixins.not-mobile {
+    max-width: initial;  
+    --mat-form-field-container-text-size: 1.2rem;
+    --mat-form-field-subscript-text-size: 1.2rem;
+  }
+  @include mat.form-field-overrides((
+    error-text-color: variables.$color-error-ocupado
+  ));
+}
+
+.mdc-text-field {
+  @include mixins.not-mobile {
+    min-width: 27.5rem;
+  }
+}

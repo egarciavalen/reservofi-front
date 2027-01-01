@@ -11,7 +11,6 @@ $color-exito-dialogo: #9ADFAF;
 $color-error-dialogo: #FA9494;
 $color-advertencia: #F5C06B;
 $color-error-ocupado: #90273B;
-$color-borde-puesto: #000000;
 
 // Tipografía
 $tipografia-base: 'Lato', sans-serif;
@@ -56,14 +55,8 @@ $mapa-nombre-puesto-font-size-computer: 1.8rem;
 
 $content-min-height: 75vh; // Especifica lo mínimo que ocupará el contenido principal
 $input-width-mobile: 15rem;
-$canvas-max-width-mobile: 18rem;
 
 $dialog-min-width-mobile: 1rem;
 $dialog-max-width-mobile: 15rem;
 $dialog-min-width-not-mobile: 20rem;
 $dialog-max-width-not-mobile: 15rem;
-
-$dialog-reserva-min-width-mobile: 1rem;
-$dialog-reserva-max-width-mobile: 10rem;
-$dialog-reserva-min-width-not-mobile: 30rem;
-$dialog-reserva-max-width-not-mobile: 40rem;

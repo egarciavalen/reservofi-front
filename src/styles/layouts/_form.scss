@@ -4,41 +4,6 @@
 
 /* CSS relativo a los formularios */
 
-mat-form-field {
-  /* Margen entre los campos de un formulario*/
-  margin-top: 1.5rem;
-  max-width: variables.$input-width-mobile;
-
-  // Ajustar tamaños de los inputs
-  --mat-form-field-container-text-size: 1rem;
-  --mat-form-field-subscript-text-size: 1rem;
-
-  @include mixins.not-mobile {
-    max-width: initial;  
-    --mat-form-field-container-text-size: 1.2rem;
-    --mat-form-field-subscript-text-size: 1.2rem;
-  }
-  @include mat.form-field-overrides((
-    error-text-color: variables.$color-error-ocupado
-  ));
-}
-
-button {
-  // Valor por defecto para el icono del ojo
-  background-color: variables.$color-superficie;
-}
-
-button:focus-visible { // Accesibilidad por teclado
-  outline: 0.2rem solid variables.$color-seleccion;
-  // Para establecer el recuadro más pegado al texto
-  outline-offset: -0.4rem;
-}
-
-button:focus-visible mat-icon {
-  // Para la accesibilidad al pulsar el botón del ojo
-  outline: 0.2rem solid variables.$color-seleccion;
-}
-
 .container__form {
   background-color: variables.$color-superficie;
   padding-inline: 2rem;
@@ -114,7 +79,6 @@ button:focus-visible mat-icon {
   }
 }
 
-
 .form__container--button {
   @include mixins.base-flex;
   flex-direction: column;
@@ -130,14 +94,6 @@ button:focus-visible mat-icon {
   }
 }
 
-// Para la gestión del ancho de inputs en formularios
-.mdc-text-field {
-
-  @include mixins.not-mobile {
-    min-width: 27.5rem;
-  }
-
-}
 
 .form__image {
   max-width: variables.$form-max-width-mobile;
@@ -162,6 +118,7 @@ button:focus-visible mat-icon {
     gap: 1rem;
   }
 }
+
 .form__container--link {
   margin-block: 1rem;
   display: flex;
@@ -236,7 +193,6 @@ button:focus-visible mat-icon {
 }
 
 .form__section--mobile {
-
   // Para evitar que ciertos inputs queden mal encajados en la versión móvil
   margin-right: 1.5rem;
 
@@ -245,7 +201,7 @@ button:focus-visible mat-icon {
   }
 }
 
-// Contenedro del botón para subir la imagen
+// Contenedor del botón para subir la imagen
 .form__container--image {
   margin-top: 1rem;
   @include mixins.base-flex;
@@ -271,25 +227,4 @@ button:focus-visible mat-icon {
   @include mixins.not-mobile {
     font-size: 1.1rem;
   }
-}
-
-button.form__button--image.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
-  margin-top: 1rem;
-  padding-bottom: 2.5rem;
-  background-color: variables.$color-fondo;
-  // Aplicación de una sombra debajo de los contenedores del formulario
-  box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
-}
-
-// Outline para la navegación por teclado
-.form__button--image:focus-visible {
-  outline: 0.2rem solid variables.$color-texto-principal;
-  // Para establecer el recuadro más pegado al texto
-  outline-offset: -0.4rem;
-}
-
-.form__image--temporal {
-  margin-top: 1rem;
-  // Se reduce el ancho para que no ocupe el botón entero
-  width: 14rem;
 }

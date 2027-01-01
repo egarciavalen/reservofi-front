@@ -2,46 +2,14 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
+/* Elementos principales */
 
 html {
-
   height: 100%;
   background-color: variables.$color-fondo;
   font-family: variables.$tipografia-base;
   color: variables.$color-texto-principal;
-  
-  @include mat.button-overrides((
-    filled-container-color: variables.$color-accion-principal,
-    filled-label-text-color: variables.$color-superficie
-  ));
-
-  @include mat.autocomplete-overrides((
-    background-color: variables.$color-fondo
-  ));
-
-  @include mat.option-overrides((
-    hover-state-layer-color: variables.$color-seleccion,
-    focus-state-layer-color: variables.$color-seleccion
-  ));
-
-  // Nuevas opciones datepicker
-  @include mat.datepicker-overrides((
-    calendar-container-background-color: variables.$color-superficie,
-    calendar-date-hover-state-background-color: variables.$color-cabecera,
-    calendar-date-focus-state-background-color: variables.$color-cabecera,
-    calendar-period-button-text-color: variables.$color-superficie,
-    calendar-navigation-button-icon-color: variables.$color-superficie,
-    calendar-date-selected-state-text-color: variables.$color-superficie,    
-    calendar-date-selected-state-background-color: variables.$color-cabecera,
-    calendar-period-button-icon-color: variables.$color-superficie,
-  ));
-
-  // Redondear los diálogos
-  @include mat.dialog-overrides((
-    container-shape: 2rem,
-  ));
 }
-
 
 body {
   // Reset
@@ -49,8 +17,12 @@ body {
   height: 100%;
 }
 
+.main {
+  // Tamaño mínimo que ocupan los contenidos
+  min-height: variables.$content-min-height;
+  padding: 1rem;
+}
 
-/* Contenedor global para los contenidos CSS */
 .container {
   display: flex;
   flex-direction: column;
@@ -59,7 +31,8 @@ body {
   margin-top: 1rem;
 }
 
-/* Elementos globales */
+/* Resto de elementos */
+
 
 h1 {
   font-size: variables.$h1-font-size-mobile;
@@ -97,12 +70,25 @@ span {
   }
 }
 
-// Indicar el color del mat-icon
-mat-icon {
-  color: white;
+button {
+  // Alineamiento global del contenido de los botones
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // Valor por defecto para el icono del ojo
+  background-color: variables.$color-superficie;
 }
 
-// Accesibilidad por teclado
+button:focus-visible { // Accesibilidad por teclado
+  outline: 0.2rem solid variables.$color-seleccion;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+}
+
+button:focus-visible mat-icon {
+  // Para la accesibilidad al pulsar el botón del ojo
+  outline: 0.2rem solid variables.$color-seleccion;
+}
 
 a[href]:focus-visible {
   outline: 0.2rem solid variables.$color-seleccion;
@@ -110,44 +96,9 @@ a[href]:focus-visible {
   outline-offset: -0.4rem;
 }
 
-// Accesibilidad por teclado (input type checkbox)
-mat-checkbox:has(input:focus-visible) {
-  outline: 0.2rem solid variables.$color-seleccion;
-  // Para establecer el recuadro más pegado al texto
-  outline-offset: -0.4rem;
-}
 
-// Mat icon de marcha atrás en la edición
+// Otros elementos
+
 .atras:hover {
   color: variables.$color-cabecera;
-}
-
-// Gestión de los tooltips en la aplicaicón
-.mat-mdc-tooltip .mdc-tooltip__surface {
-  background-color: variables.$color-accion-principal;
-  color: variables.$color-superficie;
-}
-
-
-button {
-  // Alineamiento global del contenido de los botones
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-:root {
-  // Por defecto, se asume que los snackbar serán de errores
-  @include mat.snack-bar-overrides((
-    container-color: variables.$color-error-dialogo,
-    supporting-text-size: 1.2rem
-  ));
-}
-
-
-
-.main {
-  // Tamaño mínimo que ocupan los contenidos
-  min-height: variables.$content-min-height;
-  padding: 1rem;
 }

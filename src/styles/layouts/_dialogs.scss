@@ -2,30 +2,16 @@
 @use './mixins' as mixins;
 @use './variables' as variables;
 
-mat-dialog {
-  --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
-  --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
-  @include mixins.not-mobile {
-    --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
-    --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
-  } 
-}
-
-.mat-mdc-dialog-container {
-  // Eliminar la sombra por defecto para poder redondear los mensajes
-  box-shadow: none;
-  max-width: 30rem;
-}
 
 // Gestión de los diferentes tipos de diálogos
 
 .dialogoReserva {
-  --mat-dialog-container-min-width: variables.$dialog-mix-width-mobile;
+  --mat-dialog-container-min-width: variables.$dialog-min-width-mobile;
   --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
 
   // Limitación del ancho del diálogo de reserva en el ordenador
   @include mixins.computer {
-    --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
+    --mat-dialog-container-min-width: variables.$dialog-min-width-not-mobile;
     --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
   }
 }

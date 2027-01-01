@@ -1,0 +1,17 @@
+@use './../variables' as variables;
+@use './../mixins' as mixins;
+
+mat-dialog {
+  --mat-dialog-container-min-width: variables.$dialog-min-width-mobile;
+  --mat-dialog-container-max-width: variables.$dialog-max-width-mobile;
+  @include mixins.not-mobile {
+    --mat-dialog-container-min-width: variables.$dialog-mix-width-not-mobile;
+    --mat-dialog-container-max-width: variables.$dialog-max-width-not-mobile;
+  } 
+}
+
+.mat-mdc-dialog-container {
+  // Eliminar la sombra por defecto para poder redondear los mensajes
+  box-shadow: none;
+  max-width: 30rem;
+}

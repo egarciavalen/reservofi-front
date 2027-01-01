@@ -1,0 +1,12 @@
+@use './../variables' as variables;
+
+.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-accion-principal;
+  color: variables.$color-superficie;
+}
+
+.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  background-color: variables.$color-superficie;
+  color: variables.$color-accion-principal;
+  border: 0.1rem solid variables.$color-accion-principal;
+}

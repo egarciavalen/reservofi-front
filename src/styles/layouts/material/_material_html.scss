@@ -1,0 +1,44 @@
+@use './../variables' as variables;
+@use '@angular/material' as mat;
+
+// Aplicación de overrides sobre el html
+
+html {
+
+  @include mat.button-overrides((
+    filled-container-color: variables.$color-accion-principal,
+    filled-label-text-color: variables.$color-superficie
+  ));
+
+  @include mat.autocomplete-overrides((
+    background-color: variables.$color-fondo
+  ));
+
+  @include mat.option-overrides((
+    hover-state-layer-color: variables.$color-seleccion,
+    focus-state-layer-color: variables.$color-seleccion
+  ));
+
+  // Nuevas opciones datepicker
+  @include mat.datepicker-overrides((
+    calendar-container-background-color: variables.$color-superficie,
+    calendar-date-hover-state-background-color: variables.$color-cabecera,
+    calendar-date-focus-state-background-color: variables.$color-cabecera,
+    calendar-period-button-text-color: variables.$color-superficie,
+    calendar-navigation-button-icon-color: variables.$color-superficie,
+    calendar-date-selected-state-text-color: variables.$color-superficie,    
+    calendar-date-selected-state-background-color: variables.$color-cabecera,
+    calendar-period-button-icon-color: variables.$color-superficie,
+  ));
+
+  // Redondear los diálogos
+  @include mat.dialog-overrides((
+    container-shape: 2rem,
+  ));
+
+  // Gestión de snackbars
+  @include mat.snack-bar-overrides((
+    container-color: variables.$color-error-dialogo,
+    supporting-text-size: 1.2rem
+  ));
+}

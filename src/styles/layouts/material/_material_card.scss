@@ -1,6 +1,8 @@
 @use '@angular/material' as mat;
-@use './mixins' as mixins;
-@use './variables' as variables;
+@use './../mixins' as mixins;
+@use './../variables' as variables;
+
+// Para la gestión de las cards
 
 mat-card-title {
   font-size: variables.$card-title-font-size-mobile;
@@ -24,4 +26,19 @@ mat-card-content p {
   @include mixins.computer {
     font-size: variables.$card-content-font-size-computer;
   }
+}
+
+mat-card-header {
+  // Centrar el título
+  justify-content: center;
+  // Margen entre el título y la fotografía
+  margin-bottom: 1rem;
+}
+
+mat-card-content {
+  text-align: left;
+}
+
+mat-card-actions {
+  justify-content: center;
 }

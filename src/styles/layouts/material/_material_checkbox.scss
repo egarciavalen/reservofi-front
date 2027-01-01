@@ -1,0 +1,15 @@
+@use './../variables' as variables;
+@use './../mixins' as mixins;
+
+mat-checkbox:has(input:focus-visible)  {
+  // Ajusta el outline del checkbox para que sea más visible con navegación por teclado
+  outline: 0.2rem solid variables.$color-texto-principal;
+  // Para establecer el recuadro más pegado al texto
+  outline-offset: -0.4rem;
+
+  @include mixins.computer {
+    // En la versión de ordenador se expande para que se vea mejor y ocupe el texto del filtro de usuario
+    outline: 0.2rem solid variables.$color-texto-principal;
+    outline-offset: 0rem;
+  }
+}

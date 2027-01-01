@@ -59,7 +59,6 @@ a.header__element:hover {
   background-color: red;
 }
 
-
 a.header__element.active-link:not(:disabled)::after {
   content: '';
   background-color: variables.$color-seleccion;
