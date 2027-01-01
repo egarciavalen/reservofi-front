@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { DateAdapter } from '@angular/material/core';
 import {MatInputModule} from '@angular/material/input';
 import {MatTimepickerModule} from '@angular/material/timepicker';
 @Component({
@@ -8,7 +9,14 @@ import {MatTimepickerModule} from '@angular/material/timepicker';
   templateUrl: './input-date-time.html',
   styleUrl: './input-date-time.scss',
 })
-export class InputDateTime {
+export class InputDateTime implements OnInit {
+
+  private readonly _adapter = inject<DateAdapter<unknown, unknown>>(DateAdapter);
+
+  ngOnInit(): void {
+    // Necesario para que se vea la hora en formato local español
+    this._adapter.setLocale('es-ES');
+  }
 
   // Inputs
   @Input() label!: String;

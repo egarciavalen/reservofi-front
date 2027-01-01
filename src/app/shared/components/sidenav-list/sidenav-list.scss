@@ -1,0 +1,23 @@
+@use './../../../../styles/layouts/variables' as variables;
+
+
+.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-cabecera;
+  color: variables.$color-superficie;
+  // Margen para que quede alineado con el resto de los elementos
+  margin-left: -0.5rem;
+}
+
+.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  border: none;
+}
+
+.sidenav__button.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+  font-weight: bold;
+}
+
+.sidenav__button:focus-visible {
+  // Cambios en el offset para que se vea el recuadro entero
+  // Está relacionado con el margin-left definido arriba
+  outline-offset: -0.7rem;
+}

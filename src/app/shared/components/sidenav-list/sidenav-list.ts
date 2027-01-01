@@ -3,11 +3,11 @@ import { MatListModule } from '@angular/material/list';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { logout } from '../../../auth/state/actions';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-sidenav-list',
-  imports: [MatListModule, RouterLink, RouterLinkActive],
+  imports: [MatListModule, RouterLink, RouterLinkActive, MatButtonModule],
   templateUrl: './sidenav-list.html',
   styleUrl: './sidenav-list.scss',
 })

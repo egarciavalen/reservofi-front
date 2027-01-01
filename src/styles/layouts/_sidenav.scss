@@ -4,6 +4,10 @@
   color: variables.$color-superficie; 
 }
 
+.sidenav__link:hover {
+  font-weight: bold;
+}
+
 a.sidenav__link.active-link {
   background-color: variables.$color-accion-principal;
   border-radius: 0.3rem;

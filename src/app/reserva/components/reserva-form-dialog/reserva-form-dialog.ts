@@ -135,7 +135,10 @@ export class ReservaFormDialog implements OnInit {
 
     // Guardar el formato de las fechas
     fechaInicio.setHours(horaInicio.getHours());
+    fechaInicio.setMinutes(horaInicio.getMinutes());
+
     fechaFin.setHours(horaFin.getHours());
+    fechaFin.setMinutes(horaFin.getMinutes());
 
     this.reservaDTO.fechaInicio = formatDate(fechaInicio, 'yyyy-MM-ddTHH:mm', 'en');
     this.reservaDTO.fechaFin = formatDate(fechaFin, 'yyyy-MM-ddTHH:mm', 'en');
