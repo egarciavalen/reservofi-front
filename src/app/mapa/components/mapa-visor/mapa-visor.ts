@@ -176,6 +176,9 @@ export class MapaVisor implements OnInit {
   pulsarRaton(e: MouseEvent) {
     if (this.modoEdicion) {
 
+          console.log('def');
+
+
       // Se activa el modo creación
       this.ratonPulsado = true;
       // Es necesario marcar cual sería la coordenada de origen
@@ -268,6 +271,13 @@ export class MapaVisor implements OnInit {
 
   abrirFormularioReserva(puestoDTO: PuestoConsultaDTO): void {
 
+    if (this.modoEdicion) {
+      this.sharedDialogs.abrirDialogoMensajeSinRedireccion(
+        'Es necesario desactivar el modo edición primero si quiere crear una reserva.', 'dialogError'
+      );
+      return;
+    }
+
     // Se muestra como un diálogo independiente
 
     const dialogRef = this.dialog.open(ReservaFormDialog, {
@@ -279,5 +289,5 @@ export class MapaVisor implements OnInit {
         // No aplica ninguna acción adicional, se gestiona todo desde las reservas
       });
     }
-  }
+}
 
