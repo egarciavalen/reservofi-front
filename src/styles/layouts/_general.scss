@@ -140,5 +140,6 @@ button {
   // Por defecto, se asume que los snackbar serán de errores
   @include mat.snack-bar-overrides((
     container-color: variables.$color-error-dialogo,
+    supporting-text-size: 1.2rem
   ));
 }
