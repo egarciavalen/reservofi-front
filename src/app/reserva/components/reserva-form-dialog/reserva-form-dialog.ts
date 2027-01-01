@@ -20,6 +20,7 @@ import { InputDateTime } from '../../../shared/components/form-controls/input-da
 import { HttpErrorResponse } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { SharedDialogs } from '../../../shared/service/shared-dialogs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 type ReservaFormModel = {
   fechaInicio: FormControl<Date>;
@@ -48,6 +49,7 @@ export class ReservaFormDialog implements OnInit {
   private readonly usuarioService = inject(UsuarioService);
   private readonly sharedDialogs = inject(SharedDialogs);
   private readonly store = inject(Store);
+  private readonly snackBar = inject(MatSnackBar); // Para que salga el SnackBar
 
   private idUsuario: string | null = null;
   private isAdmin: boolean = false;
@@ -68,6 +70,9 @@ export class ReservaFormDialog implements OnInit {
   // Referente a los diálogos
   readonly data = inject<ReservaDataModel>(MAT_DIALOG_DATA);
   readonly dialogRef = inject(MatDialogRef<ReservaFormDialog>);
+
+  // Para mostrar el mensaje de error en el formulario
+  error_message: string | null = null;
 
   fechaInicio = new FormControl(new Date(new Date().setHours(0, 0, 0)), {
     nonNullable: true,
@@ -153,9 +158,8 @@ export class ReservaFormDialog implements OnInit {
         this.cerrarDialogo();
       },
       error: (error: HttpErrorResponse) => {
-        this.sharedDialogs.abrirDialogoMensajeSinRedireccion(error.error, 'dialogError');
-        // Para que cuando salte una validación no se cierre el recuadro de reserva
-        //this.cerrarDialogo();
+        // Se incluye un snackbar debajo del mensaje de reserva en vez de una ventana aparte
+        this.snackBar.open(error.error, '', { duration: 5000 });
       }}
     );
   }
