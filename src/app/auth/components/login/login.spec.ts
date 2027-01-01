@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { Login } from './login';
 import {Mock, vi} from 'vitest';
-import { LoginResponseDTO } from '../../models/login-response.dto';
 import { Store } from '@ngrx/store';
 import { provideRouter } from '@angular/router';
 

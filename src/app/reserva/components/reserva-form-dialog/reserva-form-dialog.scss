@@ -9,6 +9,7 @@
   margin-top: -1rem;
 }
 
+// Botón de cancelar
 .form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-superficie;
   color: variables.$color-texto-principal;
@@ -28,10 +29,6 @@
   color: variables.$color-superficie;
 }
 
-.form__title {
-  // Se reinicia el margen superior
-  margin-top: initial;
-}
 
 .form__button--cancelar {
   @include mixins.computer {
@@ -39,12 +36,14 @@
   }
 }
 
+// Botón de guardar
 .form__button--guardar {
   @include mixins.computer {
     flex: 2;
   }
 }
 
+// Referente a la sección del usuario
 .form__section--usuario {
   // Para que no haya tanta separación con las fechas
   margin-top: -1rem;

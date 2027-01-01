@@ -5,7 +5,6 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { PuestoService } from '../../services/puesto-service';
 import { of } from 'rxjs';
 import { PuestoConsultaDTO } from '../../models/puesto-consulta.dto';
-import { Mock } from 'vitest';
 import { PuestoGuardadoDTO } from '../../models/puesto-guardado.dto';
 
 describe('PuestoFormDialog', () => {

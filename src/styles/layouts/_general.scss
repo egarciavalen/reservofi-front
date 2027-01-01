@@ -143,3 +143,11 @@ button {
     supporting-text-size: 1.2rem
   ));
 }
+
+
+
+.main {
+  // Tamaño mínimo que ocupan los contenidos
+  min-height: variables.$content-min-height;
+  padding: 1rem;
+}

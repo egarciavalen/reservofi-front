@@ -1,6 +1,6 @@
 @use './../../../../styles/layouts/variables' as variables;
 
-
+// Este CSS es por el botón de logout
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-cabecera;
   color: variables.$color-superficie;
@@ -12,11 +12,11 @@
   border: none;
 }
 
-.sidenav__button.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
+.mat-mdc-button-base.mat-unthemed:hover:not(:disabled) {
   font-weight: bold;
 }
 
-.sidenav__button:focus-visible {
+.mat-mdc-button-base.mat-unthemed:focus-visible {
   // Cambios en el offset para que se vea el recuadro entero
   // Está relacionado con el margin-left definido arriba
   outline-offset: -0.7rem;

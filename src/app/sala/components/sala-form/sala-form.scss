@@ -1,17 +1,26 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
-// En el archivo CSS global no lo reconoce
+// En el archivo CSS global me da problemas
 
-button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
-  background-color: variables.$color-error-ocupado;
-}
 .mat-mdc-button {
   width: 12rem;
   padding-block: 1.5rem;
   border-radius: 0.5rem;
 }
 
+// Referente al botón de borrar
+button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
+  background-color: variables.$color-error-ocupado;
+}
+
+button.form__button--borrar.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-error-ocupado;
+  border: 0.1rem solid variables.$color-error-ocupado;
+}
+
+// Imagen a mostrar en el botón para subir la imagen
 .form__button--image {
 
   // Para poder adaptar la imagen
@@ -27,10 +36,4 @@ button.form__button--borrar.mat-mdc-button.mat-mdc-button-base.mat-unthemed {
   @include mixins.computer {
     min-width: 25rem;
   }
-}
-
-button.form__button--borrar.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
-  background-color: variables.$color-superficie;
-  color: variables.$color-error-ocupado;
-  border: 0.1rem solid variables.$color-error-ocupado;
 }

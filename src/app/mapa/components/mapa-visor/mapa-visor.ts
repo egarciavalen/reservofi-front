@@ -204,9 +204,6 @@ export class MapaVisor implements OnInit {
       // En este punto lo que hay que hacer es actualizar las coordenadas del puesto creado
       const ubicacionActual = this.ubicacionActual(e);
 
-      console.log(ubicacionActual.coordenadaX);
-      console.log(ubicacionActual.coordenadaY);
-
       // Primero se revisan las coordenadas X e Y para determinar cuál es el origen real
       // Esto es porque si coges el ratón y arrastras por encima del punto de origen, debería poder crearte el rectángulo
       const nuevaCoordenadaX = Math.min(this.origenDTO.coordenadaX, ubicacionActual.coordenadaX);

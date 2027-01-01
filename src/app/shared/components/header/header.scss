@@ -2,6 +2,7 @@
 @use './../../../../styles/layouts/variables' as variables;
 
 // CSS que tengo que indicar aquí porque si no Angular Material lo sobreescribe
+
 .header__element {
   // Por defecto se toma como referencia el formato de móvil
   display: none;

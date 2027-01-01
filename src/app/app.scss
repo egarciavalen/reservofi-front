@@ -1,11 +1,7 @@
 @use './../styles/layouts/mixins' as mixins;
 @use './../styles/layouts/variables' as variables;
 
-
-// Contenido sidenav
-mat-sidenav-container, mat-sidenav-content, mat-sidenav {
-  height: 100%;
-}
+// Contenido CSS que me da problemas en el archivo global
 
 mat-sidenav {
   width: 15em;
@@ -14,8 +10,3 @@ mat-sidenav {
 
 }
 
-.main {
-  // Tamaño mínimo que ocupan los contenidos
-  min-height: variables.$content-min-height;
-  padding: 1rem;
-}

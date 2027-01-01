@@ -4,6 +4,18 @@
 
 // CSS que no me funciona bien desde el archivo global
 
+mat-card-title {
+  font-size: variables.$card-title-font-size-mobile;
+
+  @include mixins.tablet {
+    font-size: variables.$card-title-font-size-tablet;
+  }
+
+  @include mixins.computer {
+    font-size: variables.$card-title-font-size-computer;
+  }
+}
+
 .listado__cards--card {
   background-color: variables.$color-superficie;
   padding-block: 1rem;
@@ -13,6 +25,7 @@
   box-shadow: 0 0.3rem 0.5rem 0.6rem rgba(32, 44, 64, .08);
 }
 
+// Botón para borrar
 .listado__boton--borrar {
   // Margen superior con el texto
   margin-top: 1rem ;
@@ -20,42 +33,22 @@
   padding-left: 1.8rem;
 }
 
-.listado__boton--crear {
-  margin: 1rem;
-  padding-inline: 4rem;
-  padding-block: 1.5rem;
-  border-radius: 0.3rem;
-
-  font-size: variables.$card-btn-create-font-size-mobile;
-  @include mixins.tablet {
-    font-size: variables.$card-btn-create-font-size-tablet;
-  }
-
-  @include mixins.computer {
-    font-size: variables.$card-btn-create-font-size-computer;
-  }
+.listado__boton--borrar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed  {
+  background-color: variables.$color-error-ocupado;
 }
 
-mat-card-title {
-  font-size: 1.5rem;
+.listado__boton--borrar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-error-ocupado;
+  border: 0.1rem solid variables.$color-error-ocupado;
 }
 
-button:focus-visible mat-icon {
+.listado__boton--borrar:focus-visible mat-icon {
   // En este caso no es necesario que se marque el borde al navegar por teclado
   outline: none;
 }
 
-
 .listado__cards--margin {
+  // Esto es para que no quede tan a la izquiera el texto de la reserva
   margin-left: 1rem;
-}
-
-button.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed  {
-  background-color: variables.$color-error-ocupado;
-}
-
-button.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
-  background-color: variables.$color-superficie;
-  color: variables.$color-error-ocupado;
-  border: 0.1rem solid variables.$color-error-ocupado;
 }

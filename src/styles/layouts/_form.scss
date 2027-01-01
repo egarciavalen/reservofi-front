@@ -62,8 +62,8 @@ button:focus-visible mat-icon {
   margin-bottom: -0.5rem;
 }
 
-
 .form__title {
+  margin-top: initial;
   margin-bottom: -1rem;
   color: variables.$color-texto-principal;
 }

@@ -1,7 +1,10 @@
 @use './../../../../styles/layouts/mixins' as mixins;
 @use './../../../../styles/layouts/variables' as variables;
 
+// CSS adicional sobre el mapa que me da problemas sobre los archivos globales
+
 .mapa__boton, .mapa__puesto--listado {
+  // Gestión del padding, radio y fondo del botón
   padding-block: 1.5rem;
   padding-inline: 3rem;
   border-radius: 0.5rem;
@@ -9,6 +12,7 @@
 }
 
 .mapa__puesto {
+  // Referente a tamaños de letra y margen
   font-size: variables.$mapa-nombre-puesto-font-size-mobile;
 
   @include mixins.tablet {
@@ -28,48 +32,14 @@
   }
 }
 
-button {
-  // Alineamiento global del contenido de los botones
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .mapa__puesto--listado {
-  padding-block: 1.5rem;
-  padding-inline: 3rem;
+  // Botones del listado accesible
   margin-block: 1rem;
-  border-radius: 0.5rem;
-  border: 0.1rem solid variables.$color-texto-principal;
-}
-
-.mapa__puesto--listado.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover  {
-  color: variables.$color-texto-principal;  
-  background-color: variables.$color-superficie;
   border: 0.1rem solid variables.$color-texto-principal;
 }
 
 
-.mapa__puesto--libre {
-  background-color: variables.$color-exito-dialogo;
-  color: variables.$color-texto-principal;
-}
-
-.mapa__puesto--libre:hover {
-  background-color: variables.$color-superficie;
-  color: variables.$color-texto-principal;
-}
-
-.mapa__puesto--ocupado:hover {
-  background-color: variables.$color-superficie;
-  color: variables.$color-texto-principal;
-}
-
-
-.mapa__puesto--libre:focus {
-  outline: 0.2rem solid variables.$color-texto-principal;
-}
-
+// Colores de fondo referentes al listado
 .mapa__puesto--listado.mapa__puesto--libre {
   background-color: variables.$color-exito-dialogo;
   color: variables.$color-texto-principal;
@@ -79,22 +49,13 @@ button {
   background-color: variables.$color-error-ocupado;
 }
 
-.mapa__puesto--ocupado {
-  background-color: variables.$color-error-ocupado;
-  color: variables.$color-superficie;
+
+// Estados hover y focus de los puestos que cambian respecto a lo normal
+.mapa__puesto--ocupado:hover {
+  background-color: variables.$color-superficie;
+  color: variables.$color-texto-principal;
 }
 
-.mapa__advertencia--ocultarOrdenador {
-  margin-bottom: 2rem;
-  @include mixins.computer {
-    display: none;
-  }
-}
-
-.mapa__advertencia--ocultarNoOrdenador {
-
-  display: none;
-  @include mixins.computer {
-    display: initial;
-  }
+.mapa__puesto--libre:focus {
+  outline: 0.2rem solid variables.$color-texto-principal;
 }

@@ -6,8 +6,7 @@ import { PuestoService } from '../../../puesto/services/puesto-service';
 import { SalaConsultaDTO } from '../../../sala/models/sala-consulta.dto';
 import { of } from 'rxjs';
 import { PuestoConsultaDTO } from '../../../puesto/models/puesto-consulta.dto';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDialog } from '@angular/material/dialog';
 
 describe('MapaVisor', () => {
   let component: MapaVisor;

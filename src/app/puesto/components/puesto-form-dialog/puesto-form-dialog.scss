@@ -1,12 +1,13 @@
 @use './../../../../styles/layouts/variables' as variables;
 
-
 .mat-mdc-button {
   width: 12rem;
   padding-block: 1.5rem;
   border-radius: 0.5rem;
 }
 
+// Cambios referentes al botón de cancelar
+// Debido a Angular Material, necesito aumentar la especificidad para aplicar los cambios
 .form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-superficie;
   color: variables.$color-texto-principal;
@@ -16,10 +17,4 @@
 .form__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
   background-color: variables.$color-texto-principal;
   color: variables.$color-superficie;
-}
-
-
-.form__title {
-  // Se reinicia el margen superior
-  margin-top: initial;
 }

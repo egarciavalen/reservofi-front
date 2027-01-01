@@ -4,11 +4,13 @@
 
 // CSS adicional que no encaja bien a nivel global
 .mat-mdc-button {
+  // Ajustes de los botones
   padding-block: 1.5rem;
   padding-inline: 3rem;
   border-radius: 0.5rem;
 }
 
 .form__link:focus {
+  // Outline al recibir el foco
   outline: 0.2rem solid variables.$color-accion-principal;
 }

@@ -4,7 +4,6 @@
 // Estilos CSS que no me funcionan desde el CSS global
 
 .mat-mdc-dialog-content {
-
   font-size: variables.$dialog-font-size-mobile;
   color: variables.$color-texto-principal;
   font-weight: bold;
@@ -18,6 +17,12 @@
   }
 }
 
+// Radio de los botones
+button {
+  border-radius: 0.5rem;
+}
+
+// Referente al gestión de los estados del botón cancelar
 .message__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   background-color: variables.$color-superficie;
   color: variables.$color-texto-principal;
@@ -32,8 +37,4 @@
 .message__button--cancelar.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed:hover:not(:disabled):hover {
   background-color: variables.$color-texto-principal;
   color: variables.$color-superficie;
-}
-
-.mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
-  border-radius: 0.3rem;
 }

@@ -18,13 +18,14 @@
   }
 }
 
+// Para el botón de aceptar
 .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   border-radius: 0.3rem;
   color: variables.$color-superficie;
   background-color: variables.$color-texto-principal;
 }
 
-button.message__button--aceptar:hover:not(:disabled) {
+.message__button--aceptar:hover:not(:disabled) {
   background-color: variables.$color-superficie;
   color: variables.$color-texto-principal;
   border: 0.1rem solid variables.$color-texto-principal;

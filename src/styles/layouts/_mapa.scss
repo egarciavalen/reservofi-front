@@ -219,3 +219,35 @@
     font-size: variables.$table-font-size-computer;
   }
 }
+
+.mapa__boton, .mapa__puesto--listado {
+  padding-block: 1.5rem;
+  padding-inline: 3rem;
+  border-radius: 0.5rem;
+  background-color: variables.$color-accion-principal;
+}
+
+
+.mapa__puesto--listado {
+  padding-block: 1.5rem;
+  padding-inline: 3rem;
+  margin-block: 1rem;
+  border-radius: 0.5rem;
+  border: 0.1rem solid variables.$color-texto-principal;
+}
+
+
+.mapa__advertencia--ocultarOrdenador {
+  margin-bottom: 2rem;
+  @include mixins.computer {
+    display: none;
+  }
+}
+
+.mapa__advertencia--ocultarNoOrdenador {
+
+  display: none;
+  @include mixins.computer {
+    display: initial;
+  }
+}
